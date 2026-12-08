@@ -1,0 +1,7397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mouse Records</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop with a collector's warmth
+   IDEA a record-store bin: sleeves you flip through, price stickers, one turntable spinning
+   PICTURE a turntable from above playing a record whose label is the mouse logo
+   COLOUR logo turquoise ground, black ink, Instagram green as price-sticker accent
+   TYPE Archivo Black + Archivo
+   LAYOUT turquoise hero band, then the shop bin as a grid; phone stacks title, turntable, shop */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a1d);--ink:light-dark(#111414,#eef6f6);--soft:light-dark(#5a6668,#9fb3b5);--tq:#1aa6b7;--tqd:light-dark(#0f7f8d,#5fd0dd);--gr:#2fc24a;--card:light-dark(#f3f8f8,#132629);--line:light-dark(#d6e3e4,#24393c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px)}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:#111414;color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Archivo Black";font-size:19px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
+nav ul a{display:block;padding:10px 12px;text-decoration:none;border-radius:8px;font-weight:600}
+nav ul a:hover,nav ul a:focus-visible{background:#ffffff1f}
+.hero{background:var(--tq);color:#0a1112}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero p{font-size:18px;max-width:34ch;margin:18px 0 26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:2px solid #111414;background:#111414;color:#fff;font:700 16px Archivo,sans-serif;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:#111414}
+.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--gr);outline-offset:2px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:26px;font-weight:600}
+.facts span{white-space:nowrap}
+.tt{width:100%;aspect-ratio:1/0.82;display:block}
+.disc{transform-origin:212px 208px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.disc{animation:none}html{scroll-behavior:auto}}
+.shophead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.shophead p{margin:6px 0 0;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tools input{font:16px Archivo,sans-serif;min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);width:min(260px,100%)}
+.tabs{display:flex;gap:0;border-bottom:3px solid var(--ink);margin-bottom:14px;flex-wrap:wrap}
+.tab{min-height:48px;padding:0 22px;border:0;background:none;color:var(--ink);font:22px "Archivo Black",sans-serif;cursor:pointer;border-radius:10px 10px 0 0}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.gen{margin-bottom:22px}
+.chip small{font-weight:400;opacity:.7;margin-left:4px}
+.who{border:0;background:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px Archivo,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:22px}
+.item{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px;position:relative}
+.sleeve{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 2px 0 #0002}
+.sleeve svg{width:100%;height:100%;display:block}
+.tag{position:absolute;top:10px;left:10px;background:#fff;color:#111;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.price{position:absolute;right:-6px;bottom:-6px;background:var(--gr);color:#08210d;font:16px "Archivo Black";padding:12px 10px;border-radius:50%;width:74px;height:74px;display:grid;place-items:center;transform:rotate(-10deg);white-space:nowrap}
+.price.ask{font:700 13px/1.1 Archivo,sans-serif;text-align:center}
+.item h3{font-size:18px}
+.flip{display:flex;gap:8px;margin-top:8px}.flip button{flex:1;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px Archivo,sans-serif;cursor:pointer}.flip button[aria-pressed=true]{border-color:var(--ink)}
+.tl{margin:0 0 14px;padding:0;list-style:none;columns:2;column-gap:18px;font-size:14px}.tl li{break-inside:avoid;padding:2px 0}
+.nt{margin:0 0 14px;font-size:15px}
+.item .alb{margin:2px 0 0;font-weight:600}
+.item .cop{margin:4px 0 0;font-size:14px;font-weight:700;color:var(--tqd)}
+.item .ed{margin:0;color:var(--soft);font-size:14px}
+.item .more{margin-top:auto;min-height:40px;border:0;background:none;color:var(--tqd);font:700 15px Archivo,sans-serif;cursor:pointer;text-align:left;padding:0;text-decoration:underline}
+.add{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer}
+.add[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.how{background:#111414;color:#eef6f6}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;list-style:none;padding:0}
+.steps li{border-top:3px solid var(--tq);padding-top:14px}
+.steps b{display:block;font:22px "Archivo Black";margin-bottom:6px}
+.steps p{margin:0;color:#c3d3d4}
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.about p{font-size:17px;max-width:66ch;margin:0 0 16px}
+.about svg{width:100%;max-width:360px;display:block}
+.contact{background:var(--tq);color:#0a1112}
+.contact .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.contact .box{background:#ffffffd9;border-radius:14px;padding:20px}
+.contact .box b{display:block;font:20px "Archivo Black";margin-bottom:4px}
+.contact .box p{margin:0 0 12px}
+footer{background:#111414;color:#9fb3b5;padding:22px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+.cart{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:none;align-items:center;gap:14px;flex-wrap:wrap;background:#111414;color:#fff;padding:10px 10px 10px 20px;border-radius:999px;box-shadow:0 6px 24px #0005;max-width:calc(100% - 24px)}
+.cart.on{display:flex}
+.cart .btn{background:var(--gr);border-color:var(--gr);color:#08210d}
+.modal{position:fixed;inset:0;z-index:9;background:#000a;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.sheet{background:var(--bg);color:var(--ink);border-radius:16px;max-width:640px;width:100%;max-height:calc(100% - 16px);overflow:auto;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:20px;padding:20px;position:relative}
+.sheet h3{font-size:26px;padding-right:44px}
+.sheet .alb{font-size:18px;font-weight:600;margin:4px 0 12px}
+.sheet dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0 0 14px}
+.sheet dt{color:var(--soft)}.sheet dd{margin:0;font-weight:600}
+.sheet .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font-size:22px;cursor:pointer}
+.src{font-size:13px;color:var(--soft);margin:10px 0 0}
+@media(max-width:560px){.sheet{grid-template-columns:minmax(0,1fr)}.sheet .sleeve{max-width:180px}}
+@media(max-width:820px){.hero .wrap,.about .wrap{grid-template-columns:minmax(0,1fr)}.steps,.contact .wrap{grid-template-columns:minmax(0,1fr)}.about svg{max-width:240px}}
+@media(max-width:600px){nav ul{margin:0;width:100%}nav ul a{padding:8px 10px}.cart{border-radius:18px;padding:12px;justify-content:center}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="mouse" viewBox="0 0 100 100">
+   <circle cx="22" cy="24" r="19" fill="#111"/><circle cx="22" cy="24" r="6" fill="#1aa6b7"/><circle cx="22" cy="24" r="2" fill="#111"/>
+   <circle cx="78" cy="24" r="19" fill="#111"/><circle cx="78" cy="24" r="6" fill="#1aa6b7"/><circle cx="78" cy="24" r="2" fill="#111"/>
+   <circle cx="50" cy="60" r="32" fill="#111"/>
+  </symbol>
+ </defs>
+</svg>
+
+<nav aria-label="Principal"><div class="wrap">
+ <a class="brand" href="#inicio"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#1aa6b7"/><use href="#mouse" x="14" y="12" width="72" height="72"/></svg>Mouse Records</a>
+ <ul>
+  <li><a href="#tienda">Tienda</a></li>
+  <li><a href="#como">Cómo comprar</a></li>
+  <li><a href="#sobre">Sobre nosotros</a></li>
+  <li><a href="#contacto">Contacto</a></li>
+ </ul>
+</div></nav>
+
+<header class="hero band" id="inicio"><div class="wrap">
+ <div>
+  <h1>Vinilos probados, listos para llevar</h1>
+  <p>Discos nuevos y usados que tenemos hoy en Montevideo. Elegí el tuyo y lo coordinamos por WhatsApp.</p>
+  <a class="btn" href="#tienda">Ver los discos</a>
+  <a class="btn alt" href="#como">Cómo comprar</a>
+  <div class="facts"><span>Cada disco se prueba</span><span>Usados limpiados con ultrasonido</span><span>Envíos a todo el país</span></div>
+ </div>
+ <svg class="tt" viewBox="0 0 520 426" role="img" aria-label="Tocadiscos con un vinilo girando, con el ratón de Mouse Records en la etiqueta">
+  <rect x="14" y="22" width="492" height="390" rx="26" fill="#0a1112" opacity=".25"/>
+  <rect x="4" y="8" width="492" height="390" rx="26" fill="#111414"/>
+  <rect x="4" y="8" width="492" height="10" rx="5" fill="#ffffff22"/>
+  <circle cx="212" cy="208" r="178" fill="#1d2324"/>
+  <g class="disc">
+   <circle cx="212" cy="208" r="170" fill="#0b0c0c"/>
+   <g fill="none" stroke="#ffffff14" stroke-width="1.4">
+    <circle cx="212" cy="208" r="160"/><circle cx="212" cy="208" r="148"/><circle cx="212" cy="208" r="136"/><circle cx="212" cy="208" r="122"/><circle cx="212" cy="208" r="110"/><circle cx="212" cy="208" r="96"/><circle cx="212" cy="208" r="84"/>
+   </g>
+   <path d="M212 38 A170 170 0 0 1 360 120" stroke="#ffffff30" stroke-width="10" fill="none" stroke-linecap="round"/>
+   <circle cx="212" cy="208" r="66" fill="#1aa6b7"/>
+   <use href="#mouse" x="170" y="166" width="84" height="84"/>
+   <circle cx="212" cy="208" r="4" fill="#ddd"/>
+  </g>
+  <circle cx="432" cy="76" r="30" fill="#2a3132"/><circle cx="432" cy="76" r="14" fill="#5b6566"/>
+  <path d="M432 76 L452 250 L380 318" stroke="#c9d1d2" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="362" y="306" width="34" height="22" rx="4" fill="#c9d1d2" transform="rotate(-40 379 317)"/>
+  <rect x="420" y="352" width="56" height="20" rx="10" fill="#2fc24a"/>
+  <circle cx="48" cy="370" r="12" fill="#2a3132"/><circle cx="84" cy="370" r="12" fill="#2a3132"/>
+ </svg>
+</div></header>
+
+<main>
+<section class="band" id="tienda"><div class="wrap">
+ <div class="shophead">
+  <div><h2>Discos en stock</h2><p id="count"></p></div>
+  <div class="tools">
+   <input id="q" type="search" placeholder="Buscar artista o disco" aria-label="Buscar artista o disco">
+  </div>
+ </div>
+ <div class="tabs" aria-label="Estado">
+  <button class="tab" data-e="todos" aria-pressed="true">Todos</button>
+  <button class="tab" data-e="Nuevo" aria-pressed="false">Nuevos</button>
+  <button class="tab" data-e="Usado" aria-pressed="false">Usados</button>
+ </div>
+ <div class="tools gen" id="gens" aria-label="Géneros"></div>
+ <div class="grid" id="grid"></div>
+ <p class="note" hidden>Discos y precios de ejemplo para el diseño. El de Jeff Buckley ya es real, con datos de Discogs.</p>
+</div></section>
+
+<section class="band how" id="como"><div class="wrap">
+ <h2>Cómo comprar</h2>
+ <ol class="steps">
+  <li><b>Elegí tus discos</b><p>Tocá "Lo quiero" en todos los que te interesen. Se van sumando a tu pedido.</p></li>
+  <li><b>Mandá el pedido</b><p>Se abre WhatsApp con la lista ya escrita. Te confirmo que estén disponibles.</p></li>
+  <li><b>Pagá y recibí</b><p>Pagás en efectivo o por transferencia y coordinamos la entrega por WhatsApp: retiro (pick up), envío o entrega en Montevideo, o envío al interior.</p></li>
+ </ol>
+</div></section>
+
+<section class="band about" id="sobre"><div class="wrap">
+ <svg viewBox="0 0 100 100" role="img" aria-label="Logo de Mouse Records"><circle cx="50" cy="50" r="50" fill="#1aa6b7"/><use href="#mouse" x="14" y="12" width="72" height="72"/></svg>
+ <div>
+  <h2 style="margin-bottom:20px">Sobre Mouse Records</h2>
+  <p>Mouse Records nació en 2023 de la mano de Andrés Myszka, un coleccionista al que la música lo acompañó toda la vida. Más de una vez se llevó una mala experiencia comprando discos: ediciones que sonaban mal, vinilos que llegaban en mal estado y nadie que supiera decirle qué estaba comprando. De ahí surgió la idea de crear una forma distinta de comprar vinilos.</p>
+  <p>Cada disco se prueba antes de entregarse y los usados pasan por una limpieza con ultrasonido, porque la calidad no se negocia. Traemos vinilos nuevos de Estados Unidos, ediciones argentinas y joyas usadas de Europa, siempre al mejor precio. Y, sobre todo, apostamos al vínculo con cada comprador: escuchar lo que busca y acompañarlo hasta que el disco llega a sus manos. Así se fue formando una comunidad que comparte recomendaciones, reseñas y la misma pasión por los vinilos.</p>
+ </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap" style="display:block">
+ <h2>Contacto</h2>
+ <div class="wrap" style="padding:0">
+  <div class="box"><b>WhatsApp</b><p>Para comprar un disco o consultar por uno que buscás.</p><p id="wanum">099 581 120</p><a class="btn" id="walink" href="#">Escribir por WhatsApp</a></div>
+  <div class="box"><b>Grupo de WhatsApp</b><p>Sumate a la comunidad: novedades, cajas que llegan, preventas y reseñas de ediciones entre amantes de los vinilos.</p><a class="btn" id="grplink" href="https://chat.whatsapp.com/HbqUcvYJPv5C5nhsKTpxZS">Unirme al grupo</a></div>
+  <div class="box"><b>Instagram</b><p>Seguinos en @mouserecordsuy para ver los discos que van llegando.</p><a class="btn" href="https://www.instagram.com/mouserecordsuy/">Ver Instagram</a></div>
+  <div class="box"><b>Entrega y pago</b><p>La entrega se coordina por WhatsApp:</p><ul style="margin:0 0 12px;padding-left:20px"><li>Retiro (pick up)</li><li>Envío o entrega coordinada en Montevideo</li><li>Envíos al interior</li></ul><p>Pago en efectivo o por transferencia.</p></div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Mouse Records · Amamos los vinilos</span><span>Montevideo, Uruguay</span></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet" id="sheet"></div></div>
+<div class="cart" id="cart" aria-live="polite"><span id="carttxt"></span><a class="btn" id="cartbtn" href="#">Pedir por WhatsApp</a></div>
+
+<script>
+{
+const WA='59899581120';
+const stock=[
+{
+"a": "Jeff Buckley",
+"t": "Live à L'Olympia",
+"e": "Nuevo",
+"ed": "Columbia / Legacy, Record Store Day 2026",
+"p": null,
+"g": "Rock",
+"se": "Columbia / Legacy (19958414501)",
+"pa": "Estados Unidos",
+"an": "18 de abril de 2026",
+"fo": "2 LP, Record Store Day, edición limitada de 15.400 copias",
+"bc": "199584145013",
+"nt": "Primera vez en vinilo. Grabado en vivo en L'Olympia, París, en julio de 1995.",
+"dg": "https://www.discogs.com/release/37098891",
+"im": [
+"img/jeff-buckley-olympia-frente.jpg",
+"img/jeff-buckley-olympia-dorso.jpg"
+],
+"tl": [
+"A1 Lover, You Should've Come Over",
+"A2 Dream Brother",
+"B1 Eternal Life",
+"B2 Kick Out The Jams",
+"B3 Lilac Wine",
+"C1 Grace",
+"C2 That's All I Ask",
+"C3 Kashmir",
+"C4 Je n'en connais pas la fin",
+"D1 Hallelujah",
+"D2 What Will You Say (con Alim Qasimov)"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Jeff Buckley",
+"t": "Grace",
+"e": "Nuevo",
+"ed": "Columbia / Legacy, reedición 180 g, hecha en Francia",
+"p": null,
+"g": "Rock",
+"se": "Columbia / Legacy (88697779831)",
+"pa": "Francia",
+"an": "Reedición con © 2010 (sin fecha exacta)",
+"fo": "LP, 180 gramos, reedición",
+"bc": "886977798313",
+"nt": "El único disco de estudio de Jeff Buckley, en vinilo de 180 gramos con la tapa original y un inserto impreso.",
+"dg": "https://www.discogs.com/release/39055214",
+"im": [
+"img/jeff-buckley-grace.jpg"
+],
+"tl": [
+"A1 Mojo Pin",
+"A2 Grace",
+"A3 Last Goodbye",
+"A4 Lilac Wine",
+"A5 So Real",
+"B1 Hallelujah",
+"B2 Lover, You Should've Come Over",
+"B3 Corpus Christi Carol",
+"B4 Eternal Life",
+"B5 Dream Brother"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Joy Division",
+"t": "Closer",
+"e": "Nuevo",
+"ed": "Factory, reedición 180 g",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Factory (FACT XXV)",
+"pa": "Europa",
+"an": "2015",
+"fo": "LP, 180 gramos, reedición",
+"bc": "825646183913",
+"nt": "Reedición en vinilo de 180 gramos con la tapa original, cortada desde las remasterizaciones de 2007.",
+"dg": "https://www.discogs.com/release/7132429",
+"im": [
+"img/joy-division-closer.jpg"
+],
+"tl": [
+"A1 Atrocity Exhibition",
+"A2 Isolation",
+"A3 Passover",
+"A4 Colony",
+"A5 A Means To An End",
+"B1 Heart And Soul",
+"B2 Twenty Four Hours",
+"B3 The Eternal",
+"B4 Decades"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Jam",
+"t": "Sound Affects",
+"e": "Nuevo",
+"ed": "Polydor, reedición 180 g",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Polydor (0602537459124)",
+"pa": "Reino Unido (hecho en la UE)",
+"an": "2014",
+"fo": "LP, 180 gramos, reedición",
+"bc": "602537459124",
+"nt": "Reedición del clásico de 1980, en vinilo de 180 gramos.",
+"dg": "https://www.discogs.com/release/5745562",
+"im": [
+"img/jam-sound-affects.jpg"
+],
+"tl": [
+"A1 Pretty Green",
+"A2 Monday",
+"A3 But I'm Different Now",
+"A4 Set The House Ablaze",
+"A5 Start!",
+"A6 That's Entertainment",
+"B1 Dream Time",
+"B2 Man In The Corner Shop",
+"B3 Music For The Last Couple",
+"B4 Boy About Town",
+"B5 Scrape Away"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Joan Jett & The Blackhearts",
+"t": "Acoustics",
+"e": "Nuevo",
+"ed": "Blackheart / Legacy, Record Store Day 2022",
+"p": null,
+"g": "Rock",
+"se": "Blackheart Records / Legacy (19439954021)",
+"pa": "Estados Unidos",
+"an": "2022",
+"fo": "LP, Record Store Day, edición limitada de 6.550 copias",
+"bc": "194399540213",
+"nt": "Sus primeras grabaciones acústicas: cinco temas nuevos y tres inéditos en vivo.",
+"dg": "https://www.discogs.com/release/22988540",
+"im": [
+"img/joan-jett-acoustics.jpg"
+],
+"tl": [
+"A1 You Drive Me Wild",
+"A2 You Don't Know What You've Got",
+"A3 School Days",
+"A4 Good Music",
+"B1 Fresh Start",
+"B2 I Hate Myself For Loving You",
+"B3 Androgynous (en vivo)",
+"B4 Bad Reputation (en vivo)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jamiroquai",
+"t": "Live At BBC Maida Vale: 1999",
+"e": "Nuevo",
+"ed": "Sony Music, Record Store Day 2023",
+"p": null,
+"g": "Soul y funk",
+"se": "Sony Music (19658796951)",
+"pa": "Hecho en la UE",
+"an": "2023",
+"fo": "LP, vinilo azul transparente, Record Store Day, edición limitada",
+"bc": "196587969516",
+"nt": "Sesión en vivo grabada en los estudios Maida Vale de la BBC para Radio 1, en noviembre de 1999.",
+"dg": "https://www.discogs.com/release/26834498",
+"im": [
+"img/jamiroquai-maida-vale.jpg"
+],
+"tl": [
+"A1 Travelling Without Moving",
+"A2 Canned Heat",
+"B1 King For A Day",
+"B2 Soul Education / Cosmic Girl"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "John Fogerty",
+"t": "Legacy: The Creedence Clearwater Revival Years (John's Version)",
+"e": "Nuevo",
+"ed": "Concord, 2025",
+"p": null,
+"g": "Rock",
+"se": "Concord Records (CRE03076)",
+"pa": "Estados Unidos",
+"an": "2025",
+"fo": "2 LP, vinilo negro",
+"bc": "888072709737",
+"nt": "Fogerty regraba 20 clásicos de Creedence Clearwater Revival.",
+"dg": "https://www.discogs.com/release/34900760",
+"im": [
+"img/fogerty-legacy.jpg"
+],
+"tl": [
+"A1 Up Around The Bend",
+"A2 Who'll Stop The Rain",
+"A3 Proud Mary",
+"A4 Have You Ever Seen The Rain",
+"A5 Lookin' Out My Back Door",
+"B1 Born On The Bayou",
+"B2 Run Through The Jungle",
+"B3 Someday Never Comes",
+"B4 Porterville",
+"B5 Hey Tonight",
+"C1 Lodi",
+"C2 Wrote A Song For Everyone",
+"C3 Bootleg",
+"C4 Don't Look Now",
+"C5 Long As I Can See The Light",
+"D1 Down On The Corner",
+"D2 Bad Moon Rising",
+"D3 Travelin' Band",
+"D4 Green River",
+"D5 Fortunate Son"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "James",
+"t": "All The Colours Of You",
+"e": "Nuevo",
+"ed": "Virgin, 2021",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Virgin Music (NBLM001LPS)",
+"pa": "Hecho en Polonia",
+"an": "2021",
+"fo": "2 LP, vinilo salpicado (splatter)",
+"bc": "602435721514",
+"nt": "El álbum de 2021 de la banda de Manchester.",
+"dg": "https://www.discogs.com/release/19017925",
+"im": [
+"img/james-all-the-colours.jpg"
+],
+"tl": [
+"A1 Zero",
+"A2 All The Colours Of You",
+"A3 Recover",
+"B1 Beautiful Beaches",
+"B2 Wherever It Takes Us",
+"B3 Hush",
+"C1 Getting Myself Into",
+"C2 Magic Bus",
+"C3 Miss America",
+"D1 Isabella",
+"D2 XYST"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jamiroquai",
+"t": "Virtual Insanity",
+"e": "Nuevo",
+"ed": "Sony Music, 30 aniversario, 2026",
+"p": null,
+"g": "Soul y funk",
+"se": "Sony Music / Sony Soho Square (19958450821)",
+"pa": "Hecho en la UE",
+"an": "2026",
+"fo": "Maxi single 12\", 45 RPM, vinilo amarillo transparente, edición limitada 30 aniversario",
+"bc": "199584508214",
+"nt": "Edición limitada por los 30 años del clásico, con temas de la época.",
+"dg": "https://www.discogs.com/release/37666326",
+"im": [
+"img/jamiroquai-virtual-insanity.jpg"
+],
+"tl": [
+"A1 Virtual Insanity",
+"A2 Do You Know Where You're Coming From (Original Mix)",
+"B1 Bullet",
+"B2 Virtual Insanity (Album Version)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "James",
+"t": "Nothing But Love: The Definitive Best Of",
+"e": "Nuevo",
+"ed": "EMI / Mercury, 2025",
+"p": null,
+"g": "Indie y alternativo",
+"se": "EMI / Mercury / Universal (780 159-9)",
+"pa": "Hecho en Chequia",
+"an": "2025",
+"fo": "2 LP, recopilación, tapa desplegable",
+"bc": "0602478015991",
+"nt": "Lo mejor de James en un doble con tapa desplegable, con dos temas nuevos.",
+"dg": "https://www.discogs.com/release/35724766",
+"im": [
+"img/james-nothing-but-love.jpg"
+],
+"tl": [
+"A1 Getting Away With It (All Messed Up)",
+"A2 Laid",
+"A3 Tomorrow",
+"A4 Sometimes",
+"A5 Waltzing Along",
+"A6 Nothing But Love",
+"B1 Sit Down",
+"B2 Beautiful Beaches",
+"B3 She's A Star",
+"B4 Ring The Bells",
+"B5 Hallelujah Anyhow",
+"C1 Say Something",
+"C2 Just Like Fred Astaire",
+"C3 Moving On",
+"C4 Wake Up Superman",
+"C5 Sound",
+"D1 Come Home (Flood Mix)",
+"D2 Born Of Frustration",
+"D3 Out To Get You",
+"D4 Way Over Your Head",
+"D5 Hymn From A Village"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "James",
+"t": "Living In Extraordinary Times",
+"e": "Nuevo",
+"ed": "Infectious Music, 2018",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Infectious Music (INFECT438LP)",
+"pa": "Reino Unido, Europa y EE. UU.",
+"an": "2018",
+"fo": "2 LP, 180 gramos",
+"bc": "4050538393620",
+"nt": "Álbum de estudio de 2018, en doble vinilo de 180 gramos.",
+"dg": "https://www.discogs.com/release/12338749",
+"im": [
+"img/james-extraordinary-times.jpg"
+],
+"tl": [
+"A1 Hank",
+"A2 Coming Home (Pt.2)",
+"A3 Leviathan",
+"B1 Heads",
+"B2 Many Faces",
+"B3 How Hard The Day",
+"C1 Extraordinary Times",
+"C2 Picture Of This Place",
+"C3 Hope To Sleep",
+"D1 Better Than That",
+"D2 Mask",
+"D3 What's It All About"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "John Lee Hooker",
+"t": "That's My Story: John Lee Hooker Sings The Blues",
+"e": "Nuevo",
+"ed": "Craft Recordings / Riverside, 2026",
+"p": null,
+"g": "Blues",
+"se": "Craft Recordings / Riverside (CR00977)",
+"pa": "Estados Unidos",
+"an": "2026",
+"fo": "LP, 180 gramos, reedición",
+"bc": "888072738379",
+"nt": "Grabado en Nueva York en 1960. Cortado en analógico desde las cintas originales y prensado en QRP.",
+"dg": "https://www.discogs.com/release/37038648",
+"im": [
+"img/john-lee-hooker-thats-my-story.jpg"
+],
+"tl": [
+"A1 I Need Some Money",
+"A2 Come On And See About Me",
+"A3 I'm Wanderin'",
+"A4 Democrat Man",
+"A5 I Want To Talk About You",
+"A6 Gonna Use My Rod",
+"B1 Wednesday Evenin' Blues",
+"B2 No More Doggin'",
+"B3 One Of These Days",
+"B4 I Believe I'll Go Back Home",
+"B5 You're Leavin' Me, Baby",
+"B6 That's My Story"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jane's Addiction",
+"t": "Ritual De Lo Habitual",
+"e": "Nuevo",
+"ed": "Warner / Rhino, 30 aniversario, 2020",
+"p": null,
+"g": "Rock",
+"se": "Warner Records (RCV1 25993)",
+"pa": "Reino Unido, Europa y EE. UU.",
+"an": "2020",
+"fo": "2 LP, vinilo perlado transparente, edición 30 aniversario",
+"bc": "603497846191",
+"nt": "Edición por los 30 años del disco de 1990, en doble vinilo perlado.",
+"dg": "https://www.discogs.com/release/15851386",
+"im": [
+"img/janes-addiction-ritual.jpg"
+],
+"tl": [
+"A1 Stop!",
+"A2 No One's Leaving",
+"A3 Ain't No Right",
+"B1 Obvious",
+"B2 Been Caught Stealing",
+"C1 Three Days",
+"C2 Then She Did...",
+"D1 Of Course",
+"D2 Classic Girl"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "John Frusciante & Josh Klinghoffer",
+"t": "A Sphere In The Heart Of Silence",
+"e": "Nuevo",
+"ed": "Record Collection, reedición europea 2023",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Record Collection (RCM 48949-1)",
+"pa": "Francia",
+"an": "2023",
+"fo": "LP, reedición",
+"bc": "093624894919",
+"nt": "Reedición europea con inserto de letras y créditos.",
+"dg": "https://www.discogs.com/release/29698381",
+"im": [
+"img/frusciante-sphere.jpg"
+],
+"tl": [
+"A1 Sphere",
+"A2 The Afterglow",
+"A3 Walls",
+"B1 Communique",
+"B2 At Your Enemies",
+"B3 Surrogate People",
+"B4 My Life"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Khruangbin & Leon Bridges",
+"t": "Texas Sun",
+"e": "Nuevo",
+"ed": "Dead Oceans / Columbia, 2023",
+"p": null,
+"g": "Soul y funk",
+"se": "Dead Oceans / Columbia / Night Time Stories (DOC214)",
+"pa": "Hecho en Chequia",
+"an": "2023",
+"fo": "EP 12\", vinilo negro",
+"bc": "656605151410",
+"nt": "EP grabado en Houston, Texas. Incluye código de descarga.",
+"dg": "https://www.discogs.com/release/27041313",
+"im": [
+"img/khruangbin-texas-sun.jpg"
+],
+"tl": [
+"A1 Texas Sun",
+"A2 Midnight",
+"B1 C-Side",
+"B2 Conversion"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Kills",
+"t": "No Wow",
+"e": "Nuevo",
+"ed": "Domino, reedición 2022",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Domino (WIGLP149)",
+"pa": "Europa",
+"an": "2022 (disco original de 2005)",
+"fo": "LP, reedición",
+"bc": "5034202114918",
+"nt": "El segundo disco del dúo de Alison Mosshart y Jamie Hince.",
+"dg": "https://www.discogs.com/release/23466029",
+"im": [
+"img/the-kills-no-wow.jpg"
+],
+"tl": [
+"A1 No Wow",
+"A2 Telephone Radio Germany",
+"A3 Love Is A Deserter",
+"A4 Dead Road 7",
+"A5 The Good Ones",
+"A6 I Hate The Way You Love",
+"A7 I Hate The Way You Love Pt. 2",
+"B1 At The Back Of The Shell",
+"B2 Sweet Cloud",
+"B3 Rodeo Town",
+"B4 Murdermile",
+"B5 Ticket Man"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Kate Bush",
+"t": "The Kick Inside",
+"e": "Nuevo",
+"ed": "Parlophone / Fish People, remasterizado 180 g",
+"p": null,
+"g": "Rock",
+"se": "Parlophone / Fish People (0190295593919)",
+"pa": "Hecho en la UE",
+"an": "2019 (disco original de 1978)",
+"fo": "LP, 180 gramos, reedición remasterizada",
+"bc": "0190295593919",
+"nt": "Su disco debut, con Wuthering Heights y The Man With The Child In His Eyes. Remasterizado en 2018.",
+"dg": "https://www.discogs.com/release/19463596",
+"im": [
+"img/kate-bush-the-kick-inside.jpg"
+],
+"tl": [
+"A1 Moving",
+"A2 The Saxophone Song",
+"A3 Strange Phenomena",
+"A4 Kite",
+"A5 The Man With The Child In His Eyes",
+"A6 Wuthering Heights",
+"B1 James And The Cold Gun",
+"B2 Feel It",
+"B3 Oh To Be In Love",
+"B4 L'Amour Looks Something Like You",
+"B5 Them Heavy People",
+"B6 Room For The Life",
+"B7 The Kick Inside"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Kraftwerk",
+"t": "Autobahn",
+"e": "Nuevo",
+"ed": "Kling Klang / Parlophone, remasterizado 180 g",
+"p": null,
+"g": "Electrónica",
+"se": "Kling Klang / Parlophone (5099996601419)",
+"pa": "Hecho en Alemania",
+"an": "2015 (disco original de 1974)",
+"fo": "LP, 180 gramos, reedición remasterizada",
+"bc": "5099996601419 / 0603497911455",
+"nt": "El clásico de 1974 que puso a Kraftwerk en el mapa, con los 22 minutos de Autobahn en el lado A.",
+"dg": "https://www.discogs.com/release/7000941",
+"im": [
+"img/kraftwerk-autobahn.jpg"
+],
+"tl": [
+"A Autobahn",
+"B1 Kometenmelodie 1",
+"B2 Kometenmelodie 2",
+"B3 Mitternacht",
+"B4 Morgenspaziergang"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Kraftwerk",
+"t": "The Man-Machine",
+"e": "Nuevo",
+"ed": "Kling Klang / Parlophone, remasterizado 180 g",
+"p": null,
+"g": "Electrónica",
+"se": "Kling Klang / Parlophone (5099996602218)",
+"pa": "Hecho en Alemania",
+"an": "2015 (disco original de 1978)",
+"fo": "LP, 180 gramos, reedición remasterizada",
+"bc": "5099996602218 / 0603497911431",
+"nt": "El disco de The Robots y The Model, de 1978.",
+"dg": "https://www.discogs.com/release/7000973",
+"im": [
+"img/kraftwerk-the-man-machine.jpg"
+],
+"tl": [
+"A1 The Robots",
+"A2 Spacelab",
+"A3 Metropolis",
+"B1 The Model",
+"B2 Neon Lights",
+"B3 The Man-Machine"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "KISS",
+"t": "Dynasty",
+"e": "Nuevo",
+"ed": "Casablanca / Mercury, reedición 180 g",
+"p": null,
+"g": "Rock",
+"se": "Casablanca / Mercury (0602537658282)",
+"pa": "Hecho en Chequia",
+"an": "2014 (disco original de 1979)",
+"fo": "LP, 180 gramos, reedición",
+"bc": "602537658282",
+"nt": "El disco de 1979 con I Was Made For Lovin' You.",
+"dg": "https://www.discogs.com/release/5563316",
+"im": [
+"img/kiss-dynasty.jpg"
+],
+"tl": [
+"A1 I Was Made For Lovin' You",
+"A2 2,000 Man",
+"A3 Sure Know Something",
+"A4 Dirty Livin'",
+"B1 Charisma",
+"B2 Magic Touch",
+"B3 Hard Times",
+"B4 X-Ray Eyes",
+"B5 Save Your Love"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Khruangbin & Leon Bridges",
+"t": "Texas Moon",
+"e": "Nuevo",
+"ed": "Dead Oceans / Columbia, 2022",
+"p": null,
+"g": "Soul y funk",
+"se": "Dead Oceans / Night Time Stories / Columbia (DOC254LP)",
+"pa": "Estados Unidos y Europa",
+"an": "2022",
+"fo": "EP 12\", vinilo negro",
+"bc": "656605155418",
+"nt": "La continuación de Texas Sun, otra vez grabada entre Houston y Texas.",
+"dg": "https://www.discogs.com/release/22185265",
+"im": [
+"img/khruangbin-leon-bridges-texas-moon.jpg"
+],
+"tl": [
+"A1 Doris",
+"A2 B-Side",
+"A3 Chocolate Hills",
+"B1 Father Father",
+"B2 Mariella"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "King Crimson",
+"t": "Beat",
+"e": "Nuevo",
+"ed": "Panegyric / DGM, edición 40 aniversario 200 g",
+"p": null,
+"g": "Rock",
+"se": "Panegyric / Discipline Global Mobile (KCLLP9)",
+"pa": "Europa",
+"an": "2022 (disco original de 1982)",
+"fo": "LP, 200 gramos, reedición remasterizada",
+"bc": "633367794611",
+"nt": "Edición 40 aniversario, con la mezcla nueva de Steven Wilson y Robert Fripp.",
+"dg": "https://www.discogs.com/release/24968086",
+"im": [
+"img/king-crimson-beat.jpg"
+],
+"tl": [
+"A1 Neal And Jack And Me",
+"A2 Heartbeat",
+"A3 Sartori In Tangier",
+"A4 Waiting Man",
+"B1 Neurotica",
+"B2 Two Hands",
+"B3 The Howler",
+"B4 Requiem"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "King Crimson",
+"t": "Three Of A Perfect Pair",
+"e": "Nuevo",
+"ed": "Panegyric / DGM, edición 40 aniversario 200 g",
+"p": null,
+"g": "Rock",
+"se": "Panegyric / Discipline Global Mobile (KCLLP10)",
+"pa": "Europa",
+"an": "2022 (disco original de 1984)",
+"fo": "LP, 200 gramos, reedición remasterizada",
+"bc": "633367794710",
+"nt": "Edición 40 aniversario, con la mezcla nueva de Steven Wilson y Robert Fripp.",
+"dg": "https://www.discogs.com/release/24973192",
+"im": [
+"img/king-crimson-three-of-a-perfect-pair.jpg"
+],
+"tl": [
+"A1 Three Of A Perfect Pair",
+"A2 Model Man",
+"A3 Sleepless",
+"A4 Man With An Open Heart",
+"A5 Nuages (That Which Passes, Passes Like Clouds)",
+"B1 Industry",
+"B2 Dig Me",
+"B3 No Warning",
+"B4 Larks' Tongues In Aspic Part III"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Keane",
+"t": "The Best Of Keane",
+"e": "Nuevo",
+"ed": "Island, reedición 2022",
+"p": null,
+"g": "Pop",
+"se": "Island Records (0602438169344)",
+"pa": "Hecho en Chequia",
+"an": "2022 (recopilación original de 2013)",
+"fo": "2 LP, tapa doble",
+"bc": "602438169344",
+"nt": "Los grandes éxitos de Keane, de Somewhere Only We Know a Sovereign Light Café.",
+"dg": "https://www.discogs.com/release/23787980",
+"im": [
+"img/keane-the-best-of-keane.jpg"
+],
+"tl": [
+"A1 Everybody's Changing",
+"A2 Somewhere Only We Know",
+"A3 Bend And Break",
+"A4 Bedshaped",
+"A5 This Is The Last Time",
+"A6 Atlantic",
+"B1 Is It Any Wonder?",
+"B2 Nothing In My Way",
+"B3 Hamburg Song",
+"B4 Crystal Ball",
+"B5 A Bad Dream",
+"B6 Try Again",
+"C1 Spiralling",
+"C2 Perfect Symmetry",
+"C3 My Shadow",
+"C4 Silenced By The Night",
+"D1 Disconnected",
+"D2 Sovereign Light Café",
+"D3 Higher Than The Sun",
+"D4 Won't Be Broken"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Korn",
+"t": "Korn",
+"e": "Nuevo",
+"ed": "Music On Vinyl, 180 g",
+"p": null,
+"g": "Metal",
+"se": "Music On Vinyl / Epic / Immortal (MOVLP1157)",
+"pa": "Hecho en Países Bajos",
+"an": "2014 (disco original de 1994)",
+"fo": "2 LP, 180 gramos, reedición",
+"bc": "8718469536375",
+"nt": "El debut de 1994 que arrancó el nu metal, con Blind.",
+"dg": "https://www.discogs.com/release/6033392",
+"im": [
+"img/korn-korn.jpg"
+],
+"tl": [
+"A1 Blind",
+"A2 Ball Tongue",
+"A3 Need To",
+"A4 Clown",
+"B1 Divine",
+"B2 Faget",
+"B3 Shoots And Ladders",
+"C1 Predictable",
+"C2 Fake",
+"C3 Lies",
+"C4 Helmet In The Bush",
+"D1 Daddy",
+"D2 Michael And Geri"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Keane",
+"t": "Hopes And Fears",
+"e": "Nuevo",
+"ed": "Island, reedición 2017",
+"p": null,
+"g": "Pop",
+"se": "Island Records (5758899)",
+"pa": "Hecho en Francia",
+"an": "2017 (disco original de 2004)",
+"fo": "LP, reedición",
+"bc": "602557588996",
+"nt": "Su disco debut, con Somewhere Only We Know y Everybody's Changing.",
+"dg": "https://www.discogs.com/release/10658192",
+"im": [
+"img/keane-hopes-and-fears.jpg"
+],
+"tl": [
+"A1 Somewhere Only We Know",
+"A2 Bend And Break",
+"A3 We Might As Well Be Strangers",
+"A4 Everybody's Changing",
+"A5 Your Eyes Open",
+"A6 She Has No Time",
+"B1 Can't Stop Now",
+"B2 Sunshine",
+"B3 This Is The Last Time",
+"B4 On A Day Like Today",
+"B5 Untitled 1",
+"B6 Bedshaped"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Keane",
+"t": "Live At Paradiso 29.11.04",
+"e": "Nuevo",
+"ed": "Island, Record Store Day 2024",
+"p": null,
+"g": "Pop",
+"se": "Island Records / Universal (5864211)",
+"pa": "Hecho en Francia",
+"an": "20 de abril de 2024",
+"fo": "2 LP, vinilo rojo y blanco, Record Store Day, edición limitada",
+"bc": "602458642117",
+"nt": "Show completo en el Paradiso de Ámsterdam, en noviembre de 2004.",
+"dg": "https://www.discogs.com/release/30450389",
+"im": [
+"img/keane-live-at-paradiso-29-11-04.jpg"
+],
+"tl": [
+"A1 Can't Stop Now",
+"A2 Everybody's Changing",
+"A3 Sunshine",
+"A4 Snowed Under",
+"B1 We Might As Well Be Strangers",
+"B2 Bend And Break",
+"B3 Nothing In My Way",
+"B4 On A Day Like Today",
+"C1 Hamburg Song",
+"C2 Your Eyes Open",
+"C3 She Has No Time",
+"C4 Somewhere Only We Know",
+"D1 Allemande",
+"D2 This Is The Last Time",
+"D3 Bedshaped"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Kendrick Lamar",
+"t": "To Pimp A Butterfly (10th Anniversary)",
+"e": "Nuevo",
+"ed": "TDE / Aftermath / Interscope, edición 10 aniversario",
+"p": null,
+"g": "Hip hop",
+"se": "Top Dawg / Aftermath / Interscope",
+"pa": "Estados Unidos",
+"an": "30 de mayo de 2025 (disco original de 2015)",
+"fo": "2 LP, vinilo metalizado, edición limitada",
+"bc": "602478091179",
+"nt": "Edición 10 aniversario de uno de los discos de hip hop más importantes de la década.",
+"dg": "https://www.discogs.com/release/34126948",
+"im": [
+"img/kendrick-lamar-to-pimp-a-butterfly-10th-anniversary.jpg"
+],
+"tl": [
+"A1 Wesley's Theory",
+"A2 For Free? (Interlude)",
+"A3 King Kunta",
+"A4 Institutionalized",
+"A5 These Walls",
+"B1 U",
+"B2 Alright",
+"B3 For Sale? (Interlude)",
+"B4 Momma",
+"C1 Hood Politics",
+"C2 How Much A Dollar Cost",
+"C3 Complexion (A Zulu Love)",
+"C4 The Blacker The Berry",
+"D1 You Ain't Gotta Lie (Momma Said)",
+"D2 I",
+"D3 Mortal Man"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lauryn Hill",
+"t": "MTV Unplugged No. 2.0",
+"e": "Nuevo",
+"ed": "Columbia / Legacy, reedición 2018",
+"p": null,
+"g": "Hip hop",
+"se": "Columbia / Legacy (19075851211)",
+"pa": "Hecho en la UE",
+"an": "2018 (disco original de 2002)",
+"fo": "2 LP, reedición",
+"bc": "190758512112",
+"nt": "Su célebre acústico para MTV, solo con guitarra y voz.",
+"dg": "https://www.discogs.com/release/13734913",
+"im": [
+"img/lauryn-hill-mtv-unplugged-no-2-0.jpg"
+],
+"tl": [
+"A1 Intro",
+"A2 Mr Intentional",
+"A3 Adam Lives In Theory",
+"A4 Interlude 1",
+"A5 Oh Jerusalem",
+"B1 Interlude 2",
+"B2 Freedom Time",
+"B3 Interlude 3",
+"B4 I Find It Hard To Say (Rebel)",
+"B5 Just Like Water",
+"B6 Interlude 4",
+"B7 Just Want You Around",
+"C1 I Gotta Find Peace Of Mind",
+"C2 Interlude 5",
+"C3 Mystery Of Iniquity",
+"D1 Interlude 6",
+"D2 I Get Out",
+"D3 Interlude 7",
+"D4 I Remember",
+"D5 So Much Things To Say",
+"D6 The Conquering Lion",
+"D7 Outro"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Kills",
+"t": "God Games",
+"e": "Nuevo",
+"ed": "Domino, 2023",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Domino (WIGLP418)",
+"pa": "Europa",
+"an": "27 de octubre de 2023",
+"fo": "LP, con libro de 16 páginas",
+"bc": "887828041817",
+"nt": "Su sexto disco de estudio, el primero en siete años.",
+"dg": "https://www.discogs.com/release/28717558",
+"im": [
+"img/the-kills-god-games.jpg"
+],
+"tl": [
+"A1 New York",
+"A2 Going To Heaven",
+"A3 LA Hex",
+"A4 Love And Tenderness",
+"A5 103",
+"A6 My Girls My Girls",
+"B1 Wasterpiece",
+"B2 Kingdom Come",
+"B3 God Games",
+"B4 Blank",
+"B5 Bullet Sound",
+"B6 Better Days"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Killers",
+"t": "Day & Age",
+"e": "Nuevo",
+"ed": "Island, reedición 2017",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (602557342765)",
+"pa": "Hecho en Chequia",
+"an": "2017 (disco original de 2008)",
+"fo": "LP, reedición",
+"bc": "602557342765",
+"nt": "El disco de Human y Spaceman.",
+"dg": "https://www.discogs.com/release/11276639",
+"im": [
+"img/the-killers-day-age.jpg"
+],
+"tl": [
+"A1 Losing Touch",
+"A2 Human",
+"A3 Spaceman",
+"A4 Joy Ride",
+"A5 A Dustland Fairytale",
+"B1 This Is Your Life",
+"B2 I Can't Stay",
+"B3 Neon Tiger",
+"B4 The World We Live In",
+"B5 Goodnight, Travel Well"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lady Gaga",
+"t": "Born This Way",
+"e": "Nuevo",
+"ed": "Streamline / Interscope, 180 g",
+"p": null,
+"g": "Pop",
+"se": "Streamline / Interscope / KonLive (0602527641263)",
+"pa": "Hecho en Chequia",
+"an": "2011",
+"fo": "2 LP, 180 gramos",
+"bc": "602527641263",
+"nt": "Su segundo disco, con Born This Way, Judas y The Edge Of Glory.",
+"dg": "https://www.discogs.com/release/4486286",
+"im": [
+"img/lady-gaga-born-this-way.jpg"
+],
+"tl": [
+"A1 Marry The Night",
+"A2 Born This Way",
+"A3 Government Hooker",
+"A4 Judas",
+"A5 Americano",
+"B1 Hair",
+"B2 Scheiße",
+"B3 Bloody Mary",
+"B4 Black Jesus † Amen Fashion",
+"C1 Bad Kids",
+"C2 Fashion Of His Love",
+"C3 Highway Unicorn (Road To Love)",
+"C4 Heavy Metal Lover",
+"D1 Electric Chapel",
+"D2 The Queen",
+"D3 Yoü And I",
+"D4 The Edge Of Glory"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Killers",
+"t": "Hot Fuss",
+"e": "Nuevo",
+"ed": "Island, reedición 180 g",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records / Universal (4785930)",
+"pa": "Hecho en Polonia",
+"an": "2022 (disco original de 2004)",
+"fo": "LP, 180 gramos, reedición",
+"bc": "602547859303",
+"nt": "Su debut, con Mr Brightside y Somebody Told Me.",
+"dg": "https://www.discogs.com/release/29018476",
+"im": [
+"img/the-killers-hot-fuss.jpg"
+],
+"tl": [
+"A1 Jenny Was A Friend Of Mine",
+"A2 Mr Brightside",
+"A3 Smile Like You Mean It",
+"A4 Somebody Told Me",
+"A5 All These Things That I've Done",
+"B1 Andy, You're A Star",
+"B2 On Top",
+"B3 Glamorous Indie Rock & Roll",
+"B4 Believe Me Natalie",
+"B5 Midnight Show",
+"B6 Everything Will Be Alright"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Leonard Cohen",
+"t": "The Best Of Leonard Cohen",
+"e": "Nuevo",
+"ed": "Columbia / Legacy, reedición 180 g",
+"p": null,
+"g": "Rock",
+"se": "Columbia / Legacy (88985435361)",
+"pa": "Hecho en la UE",
+"an": "2018 (recopilación original de 1975)",
+"fo": "LP, 180 gramos, recopilación",
+"bc": "889854353612",
+"nt": "Sus canciones de los primeros años, de Suzanne a Chelsea Hotel No. 2.",
+"dg": "https://www.discogs.com/release/11460456",
+"im": [
+"img/leonard-cohen-the-best-of-leonard-cohen.jpg"
+],
+"tl": [
+"A1 Suzanne",
+"A2 Sisters Of Mercy",
+"A3 So Long, Marianne",
+"A4 Bird On The Wire",
+"A5 Lady Midnight",
+"A6 The Partisan",
+"B1 Hey, That's No Way To Say Goodbye",
+"B2 Famous Blue Raincoat",
+"B3 Last Year's Man",
+"B4 Chelsea Hotel No. 2",
+"B5 Who By Fire",
+"B6 Take This Longing"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lenny Kravitz",
+"t": "5",
+"e": "Nuevo",
+"ed": "Virgin / UMe, reedición 180 g",
+"p": null,
+"g": "Rock",
+"se": "Virgin / UMe (00602567581925)",
+"pa": "Europa",
+"an": "2018 (disco original de 1998)",
+"fo": "2 LP, 180 gramos, tapa doble",
+"bc": "602567581925",
+"nt": "Primera vez en vinilo, con Fly Away y American Woman.",
+"dg": "https://www.discogs.com/release/12546962",
+"im": [
+"img/lenny-kravitz-5.jpg"
+],
+"tl": [
+"A1 Live",
+"A2 Supersoulfighter",
+"A3 I Belong To You",
+"A4 Black Velveteen",
+"B1 If You Can't Say No",
+"B2 Thinking Of You",
+"B3 Take Time",
+"C1 Fly Away",
+"C2 It's Your Life",
+"C3 Straight Cold Player",
+"C4 Little Girl's Eyes",
+"D1 You're My Flavor",
+"D2 Can We Find A Reason",
+"D3 American Woman (bonus)",
+"D4 Without You (bonus)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Linkin Park",
+"t": "Meteora",
+"e": "Nuevo",
+"ed": "Warner Records, reedición 2023",
+"p": null,
+"g": "Metal",
+"se": "Warner Records / Machine Shop (093624853343)",
+"pa": "Estados Unidos",
+"an": "2023 (disco original de 2003)",
+"fo": "LP, reedición",
+"bc": "093624853343",
+"nt": "El segundo disco, con Numb, Faint y Somewhere I Belong.",
+"dg": "https://www.discogs.com/release/28403278",
+"im": [
+"img/linkin-park-meteora.jpg"
+],
+"tl": [
+"A1 Foreword",
+"A2 Don't Stay",
+"A3 Somewhere I Belong",
+"A4 Lying From You",
+"A5 Hit The Floor",
+"A6 Easier To Run",
+"A7 Faint",
+"B1 Figure.09",
+"B2 Breaking The Habit",
+"B3 From The Inside",
+"B4 Nobody's Listening",
+"B5 Session",
+"B6 Numb"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Linkin Park",
+"t": "From Zero",
+"e": "Nuevo",
+"ed": "Warner Records, 2024",
+"p": null,
+"g": "Metal",
+"se": "Warner Records / Machine Shop (093624839941)",
+"pa": "Estados Unidos",
+"an": "15 de noviembre de 2024",
+"fo": "LP, vinilo azul translúcido",
+"bc": "093624839941",
+"nt": "El regreso de la banda, con Emily Armstrong en la voz.",
+"dg": "https://www.discogs.com/release/32312319",
+"im": [
+"img/linkin-park-from-zero.jpg"
+],
+"tl": [
+"A1 From Zero (Intro)",
+"A2 The Emptiness Machine",
+"A3 Cut The Bridge",
+"A4 Heavy Is The Crown",
+"A5 Over Each Other",
+"A6 Casualty",
+"B1 Overflow",
+"B2 Two Faced",
+"B3 Stained",
+"B4 IGYEIH",
+"B5 Good Things Go"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lauryn Hill",
+"t": "The Miseducation Of Lauryn Hill",
+"e": "Nuevo",
+"ed": "Ruffhouse / Columbia, reedición",
+"p": null,
+"g": "Hip hop",
+"se": "Ruffhouse / Columbia / Legacy (88875194221)",
+"pa": "Hecho en la UE",
+"an": "2016 (disco original de 1998)",
+"fo": "2 LP, reedición",
+"bc": "888751942219",
+"nt": "Su único disco de estudio, ganador de cinco Grammy.",
+"dg": "https://www.discogs.com/release/8632319",
+"im": [
+"img/lauryn-hill-the-miseducation-of-lauryn-hill.jpg"
+],
+"tl": [
+"A1 Intro",
+"A2 Lost Ones",
+"A3 Ex-Factor",
+"A4 To Zion",
+"A5 Doo Wop (That Thing)",
+"B1 Superstar",
+"B2 Final Hour",
+"B3 When It Hurts So Bad",
+"B4 I Used To Love Him",
+"C1 Forgive Them Father",
+"C2 Every Ghetto, Every City",
+"C3 Nothing Even Matters",
+"D1 Everything Is Everything",
+"D2 The Miseducation Of Lauryn Hill",
+"D3 Can't Take My Eyes Off You",
+"D4 Tell Him"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Linkin Park",
+"t": "Minutes To Midnight",
+"e": "Nuevo",
+"ed": "Warner Records, reedición",
+"p": null,
+"g": "Metal",
+"se": "Warner Records / Machine Shop (093624998105)",
+"pa": "Hecho en Alemania",
+"an": "2020 (disco original de 2007)",
+"fo": "LP, tapa doble, reedición",
+"bc": "093624998105",
+"nt": "El tercer disco, con What I've Done y Bleed It Out.",
+"dg": "https://www.discogs.com/release/16098379",
+"im": [
+"img/linkin-park-minutes-to-midnight.jpg"
+],
+"tl": [
+"A1 Wake",
+"A2 Given Up",
+"A3 Leave Out All The Rest",
+"A4 Bleed It Out",
+"A5 Shadow Of The Day",
+"A6 What I've Done",
+"B1 Hands Held High",
+"B2 No More Sorrow",
+"B3 Valentine's Day",
+"B4 In Between",
+"B5 In Pieces",
+"B6 The Little Things Give You Away"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lady Gaga",
+"t": "Chromatica",
+"e": "Nuevo",
+"ed": "Interscope, edición deluxe",
+"p": null,
+"g": "Pop",
+"se": "Interscope Records (00602435824932)",
+"pa": "Hecho en Canadá",
+"an": "Reedición (disco original de 2020)",
+"fo": "LP, edición deluxe, reedición",
+"bc": "602435824932",
+"nt": "El disco de Rain On Me y Stupid Love, con los temas extra de la edición deluxe.",
+"dg": "https://www.discogs.com/release/38716449",
+"im": [
+"img/lady-gaga-chromatica.jpg"
+],
+"tl": [
+"A1 Chromatica I",
+"A2 Alice",
+"A3 Stupid Love",
+"A4 Rain On Me",
+"A5 Free Woman",
+"A6 Fun Tonight",
+"A7 Chromatica II",
+"A8 911",
+"B1 Plastic Doll",
+"B2 Sour Candy",
+"B3 Enigma",
+"B4 Replay",
+"B5 Chromatica III",
+"B6 Sine From Above",
+"B7 1000 Doves",
+"B8 Babylon"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Level 42",
+"t": "Collected",
+"e": "Nuevo",
+"ed": "Music On Vinyl, recopilación",
+"p": null,
+"g": "Soul y funk",
+"se": "Music On Vinyl / Universal (MOVLP1789)",
+"pa": "Hecho en Países Bajos",
+"an": "2016",
+"fo": "2 LP, recopilación remasterizada",
+"bc": "0602557110241",
+"nt": "25 temas, de Love Games a Lessons In Love y Running In The Family.",
+"dg": "https://www.discogs.com/release/9274579",
+"im": [
+"img/level-42-collected.jpg"
+],
+"tl": [
+"A1 Love Games",
+"A2 Love Meeting Love",
+"A3 (Flying On The) Wings Of Love",
+"A4 Turn It On",
+"A5 Starchild",
+"A6 Weave Your Spell",
+"B1 The Chinese Way",
+"B2 The Sun Goes Down (Living It Up)",
+"B3 Micro-Kid",
+"B4 Hot Water",
+"B5 The Chant Has Begun",
+"B6 Something About You",
+"B7 Leaving Me Now",
+"C1 Lessons In Love",
+"C2 Running In The Family",
+"C3 To Be With You Again",
+"C4 It's Over",
+"C5 Children Say",
+"C6 Heaven In My Hands",
+"D1 The Way Back Home",
+"D2 Tracie",
+"D3 Take Care Of Yourself",
+"D4 Guaranteed",
+"D5 Forever Now",
+"D6 Take A Look"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lady Gaga",
+"t": "Mayhem",
+"e": "Nuevo",
+"ed": "Interscope / Streamline, 2025",
+"p": null,
+"g": "Pop",
+"se": "Interscope / Streamline (602475451082)",
+"pa": "Hecho en Chequia",
+"an": "7 de marzo de 2025",
+"fo": "2 LP (el segundo de una sola cara, grabado)",
+"bc": "602475451082",
+"nt": "Su disco de 2025, con Abracadabra y Die With A Smile.",
+"dg": "https://www.discogs.com/release/33337262",
+"im": [
+"img/lady-gaga-mayhem.jpg"
+],
+"tl": [
+"A1 Disease",
+"A2 Abracadabra",
+"A3 Garden Of Eden",
+"A4 Perfect Celebrity",
+"A5 Vanish Into You",
+"B1 Killah",
+"B2 Zombieboy",
+"B3 Lovedrug",
+"B4 How Bad Do U Want Me",
+"B5 Don't Call Tonight",
+"C1 Shadow Of A Man",
+"C2 The Beast",
+"C3 Blade Of Grass",
+"C4 Die With A Smile"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Live",
+"t": "Throwing Copper",
+"e": "Nuevo",
+"ed": "Radioactive / UMe, edición 25 aniversario 180 g",
+"p": null,
+"g": "Rock",
+"se": "Radioactive / UMe (00602577532597)",
+"pa": "Europa",
+"an": "4 de octubre de 2019 (disco original de 1994)",
+"fo": "2 LP, 180 gramos, tapa doble, remasterizado",
+"bc": "602577532597",
+"nt": "Edición 25 aniversario, con Lightning Crashes, I Alone y Selling The Drama.",
+"dg": "https://www.discogs.com/release/14242026",
+"im": [
+"img/live-throwing-copper.jpg"
+],
+"tl": [
+"A1 The Dam At Otter Creek",
+"A2 Selling The Drama",
+"A3 I Alone",
+"A4 Iris",
+"B1 Lightning Crashes",
+"B2 Top",
+"B3 All Over You",
+"B4 Shit Towne",
+"B5 T.B.D.",
+"C1 Stage",
+"C2 Waitress",
+"C3 Pillar Of Davidson",
+"C4 White, Discussion",
+"D1 Horse",
+"D2 Hold Me Up",
+"D3 We Deal In Dreams",
+"D4 Susquehanna"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Lightning Seeds",
+"t": "Dizzy Heights",
+"e": "Nuevo",
+"ed": "Sony Music, reedición remasterizada 2024",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Sony Music (19802829031)",
+"pa": "Hecho en la UE",
+"an": "6 de setiembre de 2024 (disco original de 1996)",
+"fo": "LP, reedición remasterizada",
+"bc": "198028290319",
+"nt": "El disco de 1996 con Ready Or Not y What If...",
+"dg": "https://www.discogs.com/release/31667564",
+"im": [
+"img/the-lightning-seeds-dizzy-heights.jpg"
+],
+"tl": [
+"A1 Imaginary Friends",
+"A2 You Bet Your Life",
+"A3 Waiting For Today To Happen",
+"A4 What If...",
+"A5 Sugar Coated Iceberg",
+"A6 Touch And Go",
+"B1 Like You Do",
+"B2 Wishaway",
+"B3 Fingers And Thumbs",
+"B4 You Showed Me",
+"B5 Ready Or Not",
+"B6 Fishes On The Line"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Lana Del Rey",
+"t": "Ultraviolence",
+"e": "Nuevo",
+"ed": "Interscope / Polydor",
+"p": null,
+"g": "Pop",
+"se": "Interscope / Polydor (B0020950-01)",
+"pa": "Estados Unidos",
+"an": "2014",
+"fo": "2 LP",
+"bc": "602537864836",
+"nt": "Su segundo disco, producido por Dan Auerbach, con West Coast y Brooklyn Baby.",
+"dg": "https://www.discogs.com/release/5801778",
+"im": [
+"img/lana-del-rey-ultraviolence.jpg"
+],
+"tl": [
+"A1 Cruel World",
+"A2 Ultraviolence",
+"B1 Shades Of Cool",
+"B2 Brooklyn Baby",
+"B3 West Coast",
+"C1 Sad Girl",
+"C2 Pretty When You Cry",
+"C3 Money Power Glory",
+"D1 Fucked My Way Up To The Top",
+"D2 Old Money",
+"D3 The Other Woman"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Living Colour",
+"t": "Time's Up",
+"e": "Nuevo",
+"ed": "Music On Vinyl, reedición",
+"p": null,
+"g": "Rock",
+"se": "Music On Vinyl (MOVLP553)",
+"pa": "Hecho en Países Bajos",
+"an": "2024 (disco original de 1990)",
+"fo": "LP, reedición",
+"bc": "8719262036055",
+"nt": "El segundo disco, ganador del Grammy, con Type y Love Rears Its Ugly Head.",
+"dg": "https://www.discogs.com/release/31145579",
+"im": [
+"img/living-colour-time-s-up.jpg"
+],
+"tl": [
+"A1 Time's Up",
+"A2 History Lesson",
+"A3 Pride",
+"A4 Love Rears Its Ugly Head",
+"A5 New Jack Theme",
+"A6 Someone Like You",
+"A7 Elvis Is Dead",
+"A8 Type",
+"B1 Information Overload",
+"B2 Under Cover Of Darkness",
+"B3 Ology",
+"B4 Fight The Fight",
+"B5 Tag Team Partners",
+"B6 Solace Of You",
+"B7 This Is The Life"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "L7",
+"t": "L7",
+"e": "Nuevo",
+"ed": "Epitaph, reedición",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Epitaph (86401-1)",
+"pa": "Estados Unidos",
+"an": "2018 (disco original de 1988)",
+"fo": "LP, reedición",
+"bc": "045778640119",
+"nt": "El debut de 1988 de la banda de Los Ángeles.",
+"dg": "https://www.discogs.com/release/13870405",
+"im": [
+"img/l7-l7.jpg"
+],
+"tl": [
+"A1 Bite The Wax Tadpole",
+"A2 Cat O' Nine Tails",
+"A3 Metal Stampede",
+"A4 Let's Rock",
+"A5 Uncle Bob",
+"B1 Snake Handler",
+"B2 Runnin' From The Law",
+"B3 Cool Out",
+"B4 It's Not You",
+"B5 I Drink",
+"B6 Ms. 45"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Lightning Seeds",
+"t": "Sense",
+"e": "Nuevo",
+"ed": "Sony Music, reedición remasterizada 2024",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Sony Music (19802816071)",
+"pa": "Hecho en la UE",
+"an": "9 de agosto de 2024 (disco original de 1992)",
+"fo": "LP, reedición remasterizada",
+"bc": "198028160711",
+"nt": "El disco de 1992 con The Life Of Riley.",
+"dg": "https://www.discogs.com/release/31501526",
+"im": [
+"img/the-lightning-seeds-sense.jpg"
+],
+"tl": [
+"A1 Sense",
+"A2 The Life Of Riley",
+"A3 Blowing Bubbles",
+"A4 A Cool Place",
+"A5 Where Flowers Fade",
+"B1 A Small Slice Of Heaven",
+"B2 Tingle Tangle",
+"B3 Happy",
+"B4 Marooned",
+"B5 Thinking Up, Looking Down"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Morrissey",
+"t": "Viva Hate",
+"e": "Nuevo",
+"ed": "Parlophone / Liberty, remaster 2012, 180 g",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Liberty / Parlophone (LBG 30357)",
+"pa": "Hecho en la UE",
+"an": "2012 (disco original de 1988)",
+"fo": "LP, 180 gramos, tapa doble, remasterizado",
+"bc": "5099908216915",
+"nt": "Su debut solista, con Suedehead y Everyday Is Like Sunday.",
+"dg": "https://www.discogs.com/release/3545196",
+"im": [
+"img/morrissey-viva-hate.jpg"
+],
+"tl": [
+"A1 Alsatian Cousin",
+"A2 Little Man, What Now?",
+"A3 Everyday Is Like Sunday",
+"A4 Bengali In Platforms",
+"A5 Angel, Angel, Down We Go Together",
+"A6 Late Night, Maudlin Street",
+"B1 Suedehead",
+"B2 Break Up The Family",
+"B3 Treat Me Like A Human Being",
+"B4 I Don't Mind If You Forget Me",
+"B5 Dial-A-Cliché",
+"B6 Margaret On The Guillotine"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Michael Jackson",
+"t": "Off The Wall",
+"e": "Nuevo",
+"ed": "Epic / Legacy, reedición",
+"p": null,
+"g": "Pop",
+"se": "Epic / MJJ Productions / Legacy (88875189421)",
+"pa": "Europa",
+"an": "2016 (disco original de 1979)",
+"fo": "LP, tapa doble, reedición",
+"bc": "888751894211",
+"nt": "El disco de 1979 con Don't Stop 'Til You Get Enough y Rock With You.",
+"dg": "https://www.discogs.com/release/8488182",
+"im": [
+"img/michael-jackson-off-the-wall.jpg"
+],
+"tl": [
+"A1 Don't Stop 'Til You Get Enough",
+"A2 Rock With You",
+"A3 Working Day And Night",
+"A4 Get On The Floor",
+"B1 Off The Wall",
+"B2 Girlfriend",
+"B3 She's Out Of My Life",
+"B4 I Can't Help It",
+"B5 It's The Falling In Love",
+"B6 Burn This Disco Out"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Michael Jackson",
+"t": "Number Ones",
+"e": "Nuevo",
+"ed": "Epic / Legacy, reedición 2026",
+"p": null,
+"g": "Pop",
+"se": "Epic / MJJ Music / Legacy (19802999591)",
+"pa": "Europa",
+"an": "30 de enero de 2026 (recopilación original de 2003)",
+"fo": "2 LP, recopilación remasterizada",
+"bc": "198029995916",
+"nt": "Sus números uno, de Billie Jean y Thriller a Earth Song.",
+"dg": "https://www.discogs.com/release/36343489",
+"im": [
+"img/michael-jackson-number-ones.jpg"
+],
+"tl": [
+"A1 Don't Stop 'Til You Get Enough",
+"A2 Rock With You",
+"A3 Billie Jean",
+"A4 Beat It",
+"A5 Thriller",
+"B1 Human Nature",
+"B2 I Just Can't Stop Loving You",
+"B3 Bad",
+"B4 The Way You Make Me Feel",
+"B5 Dirty Diana",
+"C1 Smooth Criminal",
+"C2 Black Or White",
+"C3 You Are Not Alone",
+"C4 Earth Song",
+"D1 Blood On The Dance Floor",
+"D2 You Rock My World",
+"D3 Break Of Dawn",
+"D4 One More Chance"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Motörhead",
+"t": "Overkill",
+"e": "Nuevo",
+"ed": "BMG / Sanctuary, reedición",
+"p": null,
+"g": "Metal",
+"se": "Sanctuary / Bronze / BMG (BMGRM022LP)",
+"pa": "Hecho en Francia",
+"an": "2015 (disco original de 1979)",
+"fo": "LP, reedición",
+"bc": "5414939852510",
+"nt": "El segundo disco de Motörhead, de 1979.",
+"dg": "https://www.discogs.com/release/22915754",
+"im": [
+"img/motorhead-overkill.jpg"
+],
+"tl": [
+"A1 Overkill",
+"A2 Stay Clean",
+"A3 (I Won't) Pay Your Price",
+"A4 I'll Be Your Sister",
+"A5 Capricorn",
+"B1 No Class",
+"B2 Damage Case",
+"B3 Tear Ya Down",
+"B4 Metropolis",
+"B5 Limb From Limb"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Midnight Oil",
+"t": "The Makarrata Project",
+"e": "Nuevo",
+"ed": "Sony Music, 2020",
+"p": null,
+"g": "Rock",
+"se": "Sony Music (19439809971)",
+"pa": "Hecho en la UE",
+"an": "30 de octubre de 2020",
+"fo": "Mini LP, vinilo amarillo",
+"bc": "194398099712",
+"nt": "Disco dedicado a la reconciliación con los pueblos originarios de Australia.",
+"dg": "https://www.discogs.com/release/16143295",
+"im": [
+"img/midnight-oil-the-makarrata-project.jpg"
+],
+"tl": [
+"A1 First Nation",
+"A2 Gadigal Land",
+"A3 Change The Date",
+"A4 Terror Australia",
+"B1 Desert Man, Desert Woman",
+"B2 Wind In My Head (Makarrata Version)",
+"B3 Uluru Statement From The Heart / Come On Down"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Muse",
+"t": "Will Of The People",
+"e": "Nuevo",
+"ed": "Warner Records / Helium 3, 2022",
+"p": null,
+"g": "Rock",
+"se": "Helium 3 / Warner Records (0190296383861)",
+"pa": "Europa",
+"an": "26 de agosto de 2022",
+"fo": "LP",
+"bc": "190296383861",
+"nt": "Su noveno disco de estudio.",
+"dg": "https://www.discogs.com/release/24246320",
+"im": [
+"img/muse-will-of-the-people.jpg"
+],
+"tl": [
+"A1 Will Of The People",
+"A2 Compliance",
+"A3 Liberation",
+"A4 Won't Stand Down",
+"A5 Ghosts (How Can I Move On)",
+"B1 You Make Me Feel Like It's Halloween",
+"B2 Kill Or Be Killed",
+"B3 Verona",
+"B4 Euphoria",
+"B5 We Are Fucking Fucked"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Motown con la Royal Philharmonic Orchestra",
+"t": "A Symphony Of Soul",
+"e": "Nuevo",
+"ed": "Island / UMC, 2022",
+"p": null,
+"g": "Soul y funk",
+"se": "Island Records / UMC (3878932)",
+"pa": "Hecho en Alemania",
+"an": "4 de marzo de 2022",
+"fo": "LP",
+"bc": "602438789320",
+"nt": "Las voces originales de Motown con arreglos nuevos de la Royal Philharmonic Orchestra.",
+"dg": "https://www.discogs.com/release/22359055",
+"im": [
+"img/motown-con-la-royal-philharmonic-orchestra-a-symphony-of-soul.jpg"
+],
+"tl": [
+"A1 Dancing In The Street",
+"A2 Reach Out I'll Be There",
+"A3 I Heard It Through The Grapevine",
+"A4 What Becomes Of The Brokenhearted",
+"A5 The Tears Of A Clown",
+"A6 I'll Be There",
+"B1 I Hear A Symphony",
+"B2 Abraham, Martin & John",
+"B3 My Girl",
+"B4 Just My Imagination (Running Away With Me)",
+"B5 With You I'm Born Again"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Marvin Gaye",
+"t": "What's Going On",
+"e": "Nuevo",
+"ed": "Tamla / Motown, reedición",
+"p": null,
+"g": "Soul y funk",
+"se": "Tamla / Motown (530 022-1)",
+"pa": "Hecho en México",
+"an": "Reedición (disco original de 1971)",
+"fo": "LP, reedición remasterizada",
+"bc": "731453002210",
+"nt": "Uno de los grandes discos del soul, de 1971.",
+"dg": "https://www.discogs.com/release/1576940",
+"im": [
+"img/marvin-gaye-what-s-going-on.jpg"
+],
+"tl": [
+"A1 What's Going On",
+"A2 What's Happening Brother",
+"A3 Flyin' High (In The Friendly Sky)",
+"A4 Save The Children",
+"A5 God Is Love",
+"A6 Mercy Mercy Me (The Ecology)",
+"B1 Right On",
+"B2 Wholy Holy",
+"B3 Inner City Blues (Make Me Wanna Holler)"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Megadeth",
+"t": "Countdown To Extinction",
+"e": "Nuevo",
+"ed": "Capitol / UMe, reedición 2026",
+"p": null,
+"g": "Metal",
+"se": "Capitol Records / UMe (199957311267)",
+"pa": "Hecho en México",
+"an": "2026 (disco original de 1992)",
+"fo": "2 LP, reedición remasterizada",
+"bc": "199957311267",
+"nt": "El disco de 1992 con Symphony Of Destruction y Sweating Bullets.",
+"dg": "https://www.discogs.com/release/37471341",
+"im": [
+"img/megadeth-countdown-to-extinction.jpg"
+],
+"tl": [
+"A1 Skin O' My Teeth",
+"A2 Symphony Of Destruction",
+"A3 Architecture Of Aggression",
+"B1 Foreclosure Of A Dream",
+"B2 Sweating Bullets",
+"B3 This Was My Life",
+"C1 Countdown To Extinction",
+"C2 High Speed Dirt",
+"C3 Psychotron",
+"D1 Captive Honour",
+"D2 Ashes In Your Mouth"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Black Sabbath",
+"t": "Master Of Reality",
+"e": "Nuevo",
+"ed": "Warner / Rhino, reedición 2022",
+"p": null,
+"g": "Metal",
+"se": "Warner Records (RR1 2562)",
+"pa": "Estados Unidos y Canadá",
+"an": "2022 (disco original de 1971)",
+"fo": "LP, reedición, tapa doble",
+"bc": "081227946739",
+"nt": "El tercero de Black Sabbath, con Sweet Leaf y Children Of The Grave.",
+"dg": "https://www.discogs.com/release/25086505",
+"im": [
+"img/sabbath-master.jpg"
+],
+"tl": [
+"A1 Sweet Leaf",
+"A2 After Forever (Including The Elegy)",
+"A3 Embryo",
+"A4 Children Of The Grave",
+"B1 Orchid",
+"B2 Lord Of This World",
+"B3 Solitude",
+"B4 Into The Void"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruce Springsteen",
+"t": "Best Of",
+"e": "Nuevo",
+"ed": "Columbia / Legacy, 2024",
+"p": null,
+"g": "Rock",
+"se": "Columbia (19658862451) / Legacy (19658862451)",
+"pa": "Estados Unidos",
+"an": "2024",
+"fo": "2 LP, compilado",
+"bc": "196588624513",
+"nt": "Recopilación de 2024 con lo mejor de toda su carrera.",
+"dg": "https://www.discogs.com/release/30658210",
+"im": [
+"img/springsteen-bestof.jpg"
+],
+"tl": [
+"A1 Growing Up",
+"A2 Rosalita (Come Out Tonight)",
+"A3 Born To Run",
+"A4 Thunder Road",
+"B1 Badlands",
+"B2 Hungry Heart",
+"B3 Atlantic City",
+"B4 Dancing In The Dark",
+"B5 Born In The U.S.A.",
+"C1 Brilliant Disguise",
+"C2 Human Touch",
+"C3 Streets Of Philadelphia",
+"C4 The Ghost Of Tom Joad",
+"D1 Secret Garden",
+"D2 The Rising",
+"D3 Girls In Their Summer Clothes",
+"D4 Hello Sunshine",
+"D5 Letter To You"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Bon Jovi",
+"t": "Greatest Hits",
+"e": "Nuevo",
+"ed": "Universal, reedición 2024",
+"p": null,
+"g": "Rock",
+"se": "Universal Music (0602465647358)",
+"pa": "Europa",
+"an": "2024 (compilado original de 2010)",
+"fo": "2 LP, compilado, tapa doble",
+"bc": "0602465647358",
+"nt": "Los grandes éxitos: Livin' On A Prayer, It's My Life, Always y más.",
+"dg": "https://www.discogs.com/release/31725839",
+"im": [
+"img/bonjovi-greatest.jpg"
+],
+"tl": [
+"A1 Livin' On A Prayer",
+"A2 You Give Love A Bad Name",
+"A3 It's My Life",
+"A4 Have A Nice Day",
+"A5 Wanted Dead Or Alive",
+"B1 Bad Medicine",
+"B2 We Weren't Born To Follow",
+"B3 I'll Be There For You",
+"C1 Born To Be My Baby",
+"C2 Blaze of Glory",
+"C3 Who Says You Can't Go Home",
+"C4 Lay Your Hands On Me",
+"D1 Always",
+"D2 Runaway",
+"D3 What Do You Got?",
+"D4 No Apologies"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The B-52's",
+"t": "Time Capsule: Songs For A Future Generation",
+"e": "Nuevo",
+"ed": "Reprise, edición limitada 2023",
+"p": null,
+"g": "Rock",
+"se": "Reprise Records (RCV1 46920/0812278)",
+"pa": "Estados Unidos",
+"an": "2023 (compilado original de 1998)",
+"fo": "LP rosa + LP violeta, edición limitada",
+"bc": "081227819354",
+"nt": "Los éxitos de The B-52's en vinilo de colores: Love Shack, Roam, Rock Lobster.",
+"dg": "https://www.discogs.com/release/28373563",
+"im": [
+"img/b52s-timecapsule.jpg"
+],
+"tl": [
+"A1 Planet Claire",
+"A2 52 Girls",
+"A3 Rock Lobster",
+"A4 Party Out Of Bounds",
+"A5 Strobe Light",
+"B1 Private Idaho",
+"B2 Quiche Lorraine",
+"B3 Mesopotamia",
+"B4 Song For A Future Generation",
+"B5 Summer Of Love",
+"C1 Channel Z",
+"C2 Deadbeat Club",
+"C3 Love Shack",
+"C4 Roam",
+"D1 Good Stuff",
+"D2 Is That You Mo-Dean?",
+"D3 Debbie",
+"D4 Hallucinating Pluto"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Britney Spears",
+"t": "Oops!...I Did It Again",
+"e": "Nuevo",
+"ed": "Jive / Legacy, reedición",
+"p": null,
+"g": "Pop",
+"se": "Jive (88985398991) / Legacy (88985398991)",
+"pa": "Estados Unidos",
+"an": "2023 (disco original de 2000)",
+"fo": "LP, reedición",
+"bc": "196587738518",
+"nt": "Su segundo disco, con Oops!... I Did It Again y Lucky.",
+"dg": "https://www.discogs.com/release/26617748",
+"im": [
+"img/britney-oops.jpg"
+],
+"tl": [
+"A1 Oops!...I Did It Again",
+"A2 Stronger",
+"A3 Don't Go Knockin' On My Door",
+"A4 (I Can't Get No) Satisfaction",
+"A5 Don't Let Me Be The Last To Know",
+"A6 What U See (Is What U Get)",
+"A7 Lucky",
+"B8 One Kiss From You",
+"B9 Where Are You Now",
+"B10 Can't Make You Love Me",
+"B11 When Your Eyes Say It",
+"B12 Dear Diary"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Black Sabbath",
+"t": "Black Sabbath Vol 4",
+"e": "Nuevo",
+"ed": "Rhino, reedición 180 g",
+"p": null,
+"g": "Metal",
+"se": "Rhino Records (RR1 2602) / Warner Records (081227946609)",
+"pa": "Estados Unidos",
+"an": "2022 (disco original de 1972)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "081227946609",
+"nt": "Vol. 4, con Changes, Supernaut y Snowblind.",
+"dg": "https://www.discogs.com/release/23692466",
+"im": [
+"img/sabbath-vol4.jpg"
+],
+"tl": [
+"A1 Wheels Of Confusion",
+"A2 Tomorrow's Dream",
+"A3 Changes",
+"A4 FX",
+"A5 Supernaut",
+"B1 Snowblind",
+"B2 Cornucopia",
+"B3 Laguna Sunrise",
+"B4 St. Vitus' Dance",
+"B5 Under The Sun"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Black Pumas",
+"t": "Black Pumas",
+"e": "Nuevo",
+"ed": "ATO Records, vinilo crema",
+"p": null,
+"g": "Soul y funk",
+"se": "ATO Records (ATO0503)",
+"pa": "Estados Unidos",
+"an": "2019",
+"fo": "LP, vinilo color crema",
+"bc": "880882358716",
+"nt": "El debut de Black Pumas, con Colors.",
+"dg": "https://www.discogs.com/release/14297380",
+"im": [
+"img/blackpumas.jpg"
+],
+"tl": [
+"A1 Black Moon Rising",
+"A2 Colors",
+"A3 Know You Better",
+"A4 Fire",
+"A5 OCT 33",
+"B1 Stay Gold",
+"B2 Old Man",
+"B3 Confines",
+"B4 Touch The Sky",
+"B5 Sweet Conversations"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bryan Ferry",
+"t": "Boys And Girls",
+"e": "Nuevo",
+"ed": "Virgin / UMC, 180 g remasterizado",
+"p": null,
+"g": "Pop",
+"se": "Virgin (BFLP6) / UMC (BFLP6)",
+"pa": "Estados Unidos y Europa",
+"an": "2021 (disco original de 1985)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "602508750687",
+"nt": "Su disco solista más exitoso, con Slave To Love y Don't Stop The Dance.",
+"dg": "https://www.discogs.com/release/19689604",
+"im": [
+"img/ferry-boysgirls.jpg"
+],
+"tl": [
+"A1 Sensation",
+"A2 Slave To Love",
+"A3 Don't Stop The Dance",
+"A4 A Waste Land",
+"A5 Windswept",
+"B1 The Chosen One",
+"B2 Valentine",
+"B3 Stone Woman",
+"B4 Boys And Girls"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bob Dylan",
+"t": "MTV Unplugged",
+"e": "Nuevo",
+"ed": "Columbia / Legacy, reedición 2026",
+"p": null,
+"g": "Rock",
+"se": "Columbia (19802991301) / Legacy (19802991301)",
+"pa": "Edición internacional",
+"an": "2026 (disco original de 1995)",
+"fo": "2 LP, reedición",
+"bc": "198029913019",
+"nt": "El MTV Unplugged de Bob Dylan, grabado en 1994.",
+"dg": "https://www.discogs.com/release/36531523",
+"im": [
+"img/dylan-unplugged.jpg"
+],
+"tl": [
+"A1 Tombstone Blues",
+"A2 Shooting Star",
+"A3 All Along The Watchtower",
+"B1 The Times They Are A-Changin'",
+"B2 John Brown",
+"B3 Desolation Row",
+"C1 Rainy Day Women #12 & 35",
+"C2 Love Minus Zero / No Limit",
+"C3 Dignity",
+"D1 Knockin' On Heaven's Door",
+"D2 Like A Rolling Stone",
+"D3 With God On Our Side"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruce Springsteen",
+"t": "Devils & Dust",
+"e": "Nuevo",
+"ed": "Columbia, reedición 2020",
+"p": null,
+"g": "Rock",
+"se": "Columbia (19075978921) / Sony Music (19075978921)",
+"pa": "Europa",
+"an": "2020 (disco original de 2005)",
+"fo": "2 LP, reedición",
+"bc": "190759789216",
+"nt": "Disco acústico y folk de 2005.",
+"dg": "https://www.discogs.com/release/14819497",
+"im": [
+"img/springsteen-devils.jpg"
+],
+"tl": [
+"A1 Devils + Dust",
+"A2 All The Way Home",
+"A3 Reno",
+"B1 Long Time Comin'",
+"B2 Black Cowboys",
+"B3 Maria's Bed",
+"C1 Silver Palomino",
+"C2 Jesus Was An Only Son",
+"C3 Leah",
+"D1 The Hitter",
+"D2 All I'm Thinkin' About",
+"D3 Matamoros Banks"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Billy Idol",
+"t": "Vital Idol : Revitalized",
+"e": "Nuevo",
+"ed": "Capitol, 180 g",
+"p": null,
+"g": "Rock",
+"se": "Capitol Records (00602567862826) / Universal Music Group (00602567862826)",
+"pa": "Europa",
+"an": "2018",
+"fo": "2 LP, 180 gramos",
+"bc": "602567862826",
+"nt": "Remixes nuevos de sus clásicos: White Wedding, Rebel Yell, Mony Mony.",
+"dg": "https://www.discogs.com/release/12865695",
+"im": [
+"img/idol-vital.jpg"
+],
+"tl": [
+"A1 White Wedding (Cray Remix)",
+"A2 Dancing With Myself (Rac Remix)",
+"A3 Eyes Without A Face  (Tropkillaz Remix)",
+"B1 Rebel Yell (The Crystal Method Remix)",
+"B2 (Do Not) Stand In The Shadows (Moby Remix)",
+"C1 Flesh For Fantasy (St Francis Hotel Remix)",
+"C2 Catch My Fall (Juan Mclean Remix)",
+"C3 One Breath Away (Paul Oakenfold Remix)",
+"D1 To Be A Lover (DJDS Remix)",
+"D2 Don't Need A Gun (Shiba San Remix)",
+"D3 Hot In The City (Shotgun Mike Remix)"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Blur",
+"t": "The Great Escape",
+"e": "Nuevo",
+"ed": "Food / Parlophone, edición especial 180 g",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Food (FOODLPX14) / Parlophone (5099962484510)",
+"pa": "Reino Unido y Europa",
+"an": "2012 (disco original de 1995)",
+"fo": "2 LP, 180 gramos, remasterizado",
+"bc": "5099962484510",
+"nt": "El disco de Country House y The Universal.",
+"dg": "https://www.discogs.com/release/3786596",
+"im": [
+"img/blur-greatescape.jpg"
+],
+"tl": [
+"A1 Stereotypes",
+"A2 Country House",
+"A3 Best Days",
+"B1 Charmless Man",
+"B2 Fade Away",
+"B3 Top Man",
+"B4 The Universal",
+"C1 Mr. Robinson's Quango",
+"C2 He Thought Of Cars",
+"C3 It Could Be You",
+"C4 Ernold Same",
+"D1 Globe Alone",
+"D2 Dan Abnormal",
+"D3 Entertain Me",
+"D4 Yuko & Hiro"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Blur",
+"t": "Modern Life Is Rubbish",
+"e": "Nuevo",
+"ed": "Food / Parlophone, edición especial 180 g",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Food (FOODLPX9) / Parlophone (5099962483919)",
+"pa": "Europa",
+"an": "2012 (disco original de 1993)",
+"fo": "2 LP, 180 gramos, remasterizado, tapa doble",
+"bc": "5099962483919",
+"nt": "El segundo de Blur, con For Tomorrow y Chemical World.",
+"dg": "https://www.discogs.com/release/3773519",
+"im": [
+"img/blur-modernlife.jpg"
+],
+"tl": [
+"A1 For Tomorrow",
+"A2 Advert",
+"A3 Colin Zeal",
+"A4 Pressure On Julian",
+"B5 Star Shaped",
+"B6 Blue Jeans",
+"B7.1 Chemical World",
+"B7.2 Intermission",
+"C8 Sunday Sunday",
+"C9 Oily Water",
+"C10 Miss America",
+"C11 Villa Rosie",
+"D12 Coping",
+"D13 Turn It Up",
+"D14.1 Resigned",
+"D14.2 Commercial Break"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Billie Eilish",
+"t": "Hit Me Hard And Soft",
+"e": "Nuevo",
+"ed": "Darkroom / Interscope",
+"p": null,
+"g": "Pop",
+"se": "Darkroom (602465223651) / Interscope Records (602465223651)",
+"pa": "Europa (prensado en Francia)",
+"an": "2024",
+"fo": "LP",
+"bc": "602465223651",
+"nt": "Su tercer disco, con Birds Of A Feather y Lunch.",
+"dg": "https://www.discogs.com/release/30694534",
+"im": [
+"img/eilish-hmhas.jpg"
+],
+"tl": [
+"A1 Skinny",
+"A2 Lunch",
+"A3 Chihiro",
+"A4 Birds Of A Feather",
+"A5 Wildflower",
+"A6 The Greatest",
+"B7 L'Amour De Ma Vie",
+"B8 The Diner",
+"B9 Bittersuite",
+"B10 Blue"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Beastie Boys",
+"t": "Licensed To Ill",
+"e": "Nuevo",
+"ed": "Def Jam, 30 aniversario 180 g",
+"p": null,
+"g": "Hip hop",
+"se": "Def Jam Recordings (06025 478 207-5 (4))",
+"pa": "Europa",
+"an": "2016 (disco original de 1986)",
+"fo": "LP, 180 gramos, tapa doble",
+"bc": "602547820754",
+"nt": "El debut de los Beastie Boys, con (You Gotta) Fight For Your Right y No Sleep Till Brooklyn.",
+"dg": "https://www.discogs.com/release/9200786",
+"im": [
+"img/beastie-licensed.jpg"
+],
+"tl": [
+"A1 Rhymin & Stealin",
+"A2 The New Style",
+"A3 She’s Crafty",
+"A4 Posse In Effect",
+"A5 Slow Ride",
+"A6 Girls",
+"A7 Fight For Your Right",
+"B1 No Sleep Till Brooklyn",
+"B2 Paul Revere",
+"B3 Hold It Now, Hit It",
+"B4 Brass Monkey",
+"B5 Slow And Low",
+"B6 Time To Get Ill"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruce Springsteen",
+"t": "Magic",
+"e": "Nuevo",
+"ed": "Columbia, edición original",
+"p": null,
+"g": "Rock",
+"se": "Columbia (88697 17060 1) / Sony BMG Music Entertainment (88697 17060 1)",
+"pa": "Europa",
+"an": "2007",
+"fo": "LP",
+"bc": "886971706017",
+"nt": "Disco de 2007 con la E Street Band, con Radio Nowhere y Girls In Their Summer Clothes.",
+"dg": "https://www.discogs.com/release/1845881",
+"im": [
+"img/springsteen-magic.jpg"
+],
+"tl": [
+"A1 Radio Nowhere",
+"A2 You'll Be Comin' Down",
+"A3 Livin' In The Future",
+"A4 Your Own Worst Enemy",
+"A5 Gypsy Biker",
+"A6 Girls In Their Summer Clothes",
+"B1 I'll Work For Your Love",
+"B2 Magic",
+"B3 Last To Die",
+"B4 Long Walk Home",
+"B5 Devil's Arcade",
+"B6 Terry's Song"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Billy Joel",
+"t": "Storm Front",
+"e": "Nuevo",
+"ed": "Columbia, reedición 2025",
+"p": null,
+"g": "Rock",
+"se": "Columbia (19658700831)",
+"pa": "Reino Unido, Europa y EE.UU.",
+"an": "2025 (disco original de 1989)",
+"fo": "LP, reedición",
+"bc": "196587008314",
+"nt": "El disco de We Didn't Start The Fire.",
+"dg": "https://www.discogs.com/release/34510708",
+"im": [
+"img/joel-stormfront.jpg"
+],
+"tl": [
+"A1 That's Not Her Style",
+"A2 We Didn't Start The Fire",
+"A3 The Downeaster \"Alexa\"",
+"A4 I Go To Extremes",
+"A5 Shameless",
+"B1 Storm Front",
+"B2 Leningrad",
+"B3 State Of Grace",
+"B4 When In Rome",
+"B5 And So It Goes"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Brandi Carlile",
+"t": "The Firewatcher's Daughter",
+"e": "Nuevo",
+"ed": "ATO Records, vinilo blanco",
+"p": null,
+"g": "Indie y alternativo",
+"se": "ATO Records (ATO0261)",
+"pa": "Estados Unidos",
+"an": "2020 (disco original de 2015)",
+"fo": "2 LP, vinilo blanco",
+"bc": "880882421311",
+"nt": "Su quinto disco, con The Eye y Wherever Is Your Heart.",
+"dg": "https://www.discogs.com/release/16183151",
+"im": [
+"img/carlile-firewatcher.jpg"
+],
+"tl": [
+"A1 Wherever Is Your Heart",
+"A2 The Eye",
+"A3 The Things I Regret",
+"B1 Mainstream Kid",
+"B2 Beginning To Feel The Years",
+"B3 Wilder (We're Chained)",
+"C1 Blood Muscle Skin & Bone",
+"C2 I Belong To You",
+"C3 Alibi",
+"D1 The Stranger At My Door",
+"D2 Heroes And Songs",
+"D3 Murder In The City"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruce Springsteen",
+"t": "Nebraska",
+"e": "Nuevo",
+"ed": "Columbia, remasterizado 180 g",
+"p": null,
+"g": "Rock",
+"se": "Columbia (QC 38358)",
+"pa": "Europa (prensado en Francia)",
+"an": "2014 (disco original de 1982)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "888750142719",
+"nt": "El disco acústico grabado solo en su casa, en un 4 pistas.",
+"dg": "https://www.discogs.com/release/14571189",
+"im": [
+"img/springsteen-nebraska.jpg"
+],
+"tl": [
+"A1 Nebraska",
+"A2 Atlantic City",
+"A3 Mansion On The Hill",
+"A4 Johnny 99",
+"A5 Highway Patrolman",
+"B1 State Trooper",
+"B2 Used Cars",
+"B3 Open All Night",
+"B4 My Father's House",
+"B5 Reason To Believe"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruce Springsteen",
+"t": "Only The Strong Survive (Covers Vol. 1)",
+"e": "Nuevo",
+"ed": "Columbia, 2022",
+"p": null,
+"g": "Soul y funk",
+"se": "Columbia (19658745361)",
+"pa": "Europa",
+"an": "2022",
+"fo": "LP + LP de un solo lado grabado al ácido",
+"bc": "0196587453619",
+"nt": "Versiones de clásicos del soul de Motown y Stax.",
+"dg": "https://www.discogs.com/release/25130173",
+"im": [
+"img/springsteen-strong.jpg"
+],
+"tl": [
+"A1 Only The Strong Survive",
+"A2 Soul Days",
+"A3 Nightshift",
+"A4 Do I Love You (Indeed I Do)",
+"A5 The Sun Ain't Gonna Shine Anymore",
+"B1 Turn Back The Hands Of Time",
+"B2 When She Was My Girl",
+"B3 Hey, Western Union Man",
+"B4 I Wish It Would Rain",
+"B5 Don't Play That Song",
+"C1 Any Other Way",
+"C2 I Forgot To Be Your Lover",
+"C3 7 Rooms Of Gloom",
+"C4 What Becomes Of The Brokenhearted",
+"C5 Someday We'll Be Together"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruce Springsteen",
+"t": "High Hopes",
+"e": "Nuevo",
+"ed": "Columbia, 180 g con CD",
+"p": null,
+"g": "Rock",
+"se": "Columbia (88843015461) / Sony Music (88843015461)",
+"pa": "Europa",
+"an": "2014",
+"fo": "2 LP, 180 gramos, con CD",
+"bc": "888430154612",
+"nt": "Disco de 2014 con Tom Morello en guitarra.",
+"dg": "https://www.discogs.com/release/5276533",
+"im": [
+"img/springsteen-highhopes.jpg"
+],
+"tl": [
+"A1 High Hopes",
+"A2 Harry's Place",
+"A3 American Skin (41 Shots)",
+"B1 Just Like Fire Would",
+"B2 Down In The Hole",
+"B3 Heaven's Wall",
+"C1 Frankie Fell In Love",
+"C2 This Is Your Sword",
+"C3 Hunter Of Invisible Game",
+"D1 The Ghost Of Tom Joad",
+"D2 The Wall",
+"D3 Dream Baby Dream",
+"CD-1 High Hopes",
+"CD-2 Harry's Place",
+"CD-3 American Skin (41 Shots)",
+"CD-4 Just Like Fire Would",
+"CD-5 Down In The Hole",
+"CD-6 Heaven's Wall",
+"CD-7 Frankie Fell In Love",
+"CD-8 This Is Your Sword",
+"CD-9 Hunter Of Invisible Game",
+"CD-10 The Ghost Of Tom Joad",
+"CD-11 The Wall",
+"CD-12 Dream Baby Dream"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bruno Mars",
+"t": "The Romantic",
+"e": "Nuevo",
+"ed": "Atlantic, vinilo rojo translúcido",
+"p": null,
+"g": "Pop",
+"se": "Atlantic (075678590511)",
+"pa": "Estados Unidos y Europa",
+"an": "2026",
+"fo": "LP, vinilo rojo translúcido, edición limitada",
+"bc": "075678590610",
+"nt": "El disco nuevo de Bruno Mars.",
+"dg": "https://www.discogs.com/release/36618445",
+"im": [
+"img/brunomars-romantic.jpg"
+],
+"tl": [
+"A1 Risk It All",
+"A2 Cha Cha Cha",
+"A3 I Just Might",
+"A4 God Was Showing Off",
+"A5 Why You Wanna Fight?",
+"B1 On My Soul",
+"B2 Something Serious",
+"B3 Nothing Left",
+"B4 Dance With Me"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bon Jovi",
+"t": "7800° Fahrenheit",
+"e": "Nuevo",
+"ed": "Mercury, reedición 180 g",
+"p": null,
+"g": "Rock",
+"se": "Mercury (06025 470 292-0(1))",
+"pa": "Europa",
+"an": "2016 (disco original de 1985)",
+"fo": "LP, 180 gramos, reedición",
+"bc": "602547029201",
+"nt": "Su segundo disco, con In And Out Of Love.",
+"dg": "https://www.discogs.com/release/9302624",
+"im": [
+"img/bonjovi-7800.jpg"
+],
+"tl": [
+"A1 In And Out Of Love",
+"A2 Price Of Love",
+"A3 Only Lonely",
+"A4 King Of The Mountain",
+"A5 Silent Night",
+"B1 Tokyo Road",
+"B2 Hardest Part Is The Night",
+"B3 Always Run To You",
+"B4 To The Fire",
+"B5 Secret Dreams"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Buena Vista Social Club",
+"t": "Buena Vista Social Club",
+"e": "Nuevo",
+"ed": "World Circuit, reedición 180 g",
+"p": null,
+"g": "Latino",
+"se": "World Circuit (WCV050)",
+"pa": "Europa",
+"an": "2015 (disco original de 1997)",
+"fo": "2 LP, 180 gramos, tapa doble",
+"bc": "075597951684",
+"nt": "El disco que hizo famosos a Compay Segundo, Ibrahim Ferrer y compañía. Con Chan Chan.",
+"dg": "https://www.discogs.com/release/7631931",
+"im": [
+"img/buenavista.jpg"
+],
+"tl": [
+"A1 Chan Chan",
+"A2 De Camino A La Vereda",
+"A3 El Cuarto De Tula",
+"B1 Pueblo Nuevo",
+"B2 Dos Gardenias",
+"B3 ¿Y Tú Qué Has Hecho?",
+"C1 Veinte Años",
+"C2 El Carretero",
+"C3 Candela",
+"C4 Amor De Loca Juventud",
+"D1 Orgullecida",
+"D2 Murmullo",
+"D3 Buena Vista Social Club",
+"D4 La Bayamesa"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Bon Jovi",
+"t": "Slippery When Wet",
+"e": "Nuevo",
+"ed": "Mercury, reedición 180 g",
+"p": null,
+"g": "Rock",
+"se": "Mercury (06025 470 292-1 (8)) / Universal Music Group (06025 470 292-1 (8))",
+"pa": "Europa",
+"an": "2016 (disco original de 1986)",
+"fo": "LP, 180 gramos, reedición",
+"bc": "602547029218",
+"nt": "El disco de Livin' On A Prayer, You Give Love A Bad Name y Wanted Dead Or Alive.",
+"dg": "https://www.discogs.com/release/9307146",
+"im": [
+"img/bonjovi-slippery.jpg"
+],
+"tl": [
+"A1 Let It Rock",
+"A2 You Give Love A Bad Name",
+"A3 Livin' On A Prayer",
+"A4 Social Disease",
+"A5 Wanted Dead Or Alive",
+"B1 Raise Your Hands",
+"B2 Without Love",
+"B3 I'd Die For You",
+"B4 Never Say Goodbye",
+"B5 Wild In The Streets"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Concrete Blonde",
+"t": "Bloodletting",
+"e": "Nuevo",
+"ed": "I.R.S. / Capitol, reedición 2024",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Capitol Records (B0027013-01) / I.R.S. Records (B0027013-01)",
+"pa": "Edición internacional",
+"an": "2024 (disco original de 1990)",
+"fo": "LP, reedición",
+"bc": "602557746815",
+"nt": "Su disco más conocido, con Joey.",
+"dg": "https://www.discogs.com/release/30985858",
+"im": [
+"img/concreteblonde-bloodletting.jpg"
+],
+"tl": [
+"A1 Bloodletting (The Vampire Song)",
+"A2 The Sky Is A Poisonous Garden",
+"A3 Caroline",
+"A4 Darkening Of The Light",
+"A5 I Don't Need A Hero",
+"B1 Days And Days",
+"B2 The Beast",
+"B3 Lullabye",
+"B4 Joey",
+"B5 Tomorrow, Wendy"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Crash Test Dummies",
+"t": "God Shuffled His Feet",
+"e": "Nuevo",
+"ed": "Arista / Sony, 180 g",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Arista (19075889911) / Sony Music (19075889911)",
+"pa": "Europa",
+"an": "2019 (disco original de 1993)",
+"fo": "LP, 180 gramos",
+"bc": "190758899114",
+"nt": "El disco de Mmm Mmm Mmm Mmm.",
+"dg": "https://www.discogs.com/release/13806375",
+"im": [
+"img/ctd-godshuffled.jpg"
+],
+"tl": [
+"A1 God Shuffled His Feet",
+"A2 Afternoons & Coffeespoons",
+"A3 Mmm Mmm Mmm Mmm",
+"A4 In The Days Of The Caveman",
+"A5 Swimming In Your Ocean",
+"A6 Here I Stand Before Me",
+"B1 I Think I'll Disappear Now",
+"B2 How Does A Duck Know?",
+"B3 When I Go Out With Artists",
+"B4 The Psychic",
+"B5 Two Knights & Maidens",
+"B6 Untitled"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Connells",
+"t": "Ring",
+"e": "Nuevo",
+"ed": "Craft Recordings, reedición",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Craft Recordings (00888072419773)",
+"pa": "Europa",
+"an": "2023 (disco original de 1993)",
+"fo": "LP, reedición, tapa doble",
+"bc": "888072419773",
+"nt": "El disco de '74–'75.",
+"dg": "https://www.discogs.com/release/27944175",
+"im": [
+"img/connells-ring.jpg"
+],
+"tl": [
+"A1 Slackjawed",
+"A2 Carry My Picture",
+"A3 '74-'75",
+"A4 Doin' You",
+"A5 Find Out",
+"A6 Eyes On The Ground",
+"A7 Spiral",
+"B1 Hey You",
+"B2 New Boy",
+"B3 Disappointed",
+"B4 Burden",
+"B5 Any Day Now",
+"B6 Running Mary"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Cypress Hill",
+"t": "Cypress Hill",
+"e": "Nuevo",
+"ed": "Ruffhouse / Columbia, 180 g",
+"p": null,
+"g": "Hip hop",
+"se": "Ruffhouse Records (88985434401) / Columbia (88985434401)",
+"pa": "Europa",
+"an": "2017 (disco original de 1991)",
+"fo": "LP, 180 gramos, reedición",
+"bc": "889854344016",
+"nt": "El debut de Cypress Hill, con How I Could Just Kill A Man.",
+"dg": "https://www.discogs.com/release/11059108",
+"im": [
+"img/cypresshill.jpg"
+],
+"tl": [
+"A1 Pigs",
+"A2 How I Could Just Kill A Man",
+"A3  Hand On The Pump",
+"A4 Hole In The Head",
+"A5 Ultraviolet Dreams",
+"A6 Light Another",
+"A7 The Phunky Feel One",
+"A8  Break It Up",
+"B1 Real Estate",
+"B2 Stoned Is The Way Of The Walk",
+"B3 Psycobetabuckdown",
+"B4 Something For The Blunted",
+"B5 Latin Lingo",
+"B6 The Funky Cypress Hill Shit",
+"B7 Tres Equis",
+"B8 Born To Get Busy"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Creedence Clearwater Revival",
+"t": "At The Royal Albert Hall (April 14, 1970)",
+"e": "Nuevo",
+"ed": "Craft Recordings, vinilo verde 180 g",
+"p": null,
+"g": "Rock",
+"se": "Craft Recordings (CCR-4) / Fantasy (CCR-4)",
+"pa": "Estados Unidos y Canadá",
+"an": "2022 (grabado en vivo en 1970)",
+"fo": "LP, 180 gramos, verde translúcido marmolado, edición limitada",
+"bc": "888072437265",
+"nt": "CCR en vivo en el Royal Albert Hall de Londres, abril de 1970.",
+"dg": "https://www.discogs.com/release/24526181",
+"im": [
+"img/ccr-royalalbert.jpg"
+],
+"tl": [
+"A1 Born On The Bayou",
+"A2 Green River",
+"A3 Tombstone Shadow",
+"A4 Travelin' Band",
+"A5 Fortunate Son",
+"A6 Commotion",
+"A7 Midnight Special",
+"B1 Bad Moon Rising",
+"B2 Proud Mary",
+"B3 The Night Time Is The Right Time",
+"B4 Good Golly Miss Molly",
+"B5 Keep On Chooglin'"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Crowded House",
+"t": "The Very Very Best Of Crowded House",
+"e": "Nuevo",
+"ed": "Universal, reedición 2019",
+"p": null,
+"g": "Pop",
+"se": "Universal Music (00602557847581)",
+"pa": "Europa (prensado en Chequia)",
+"an": "2019 (compilado original de 2010)",
+"fo": "2 LP, compilado",
+"bc": "602557847581",
+"nt": "The Very Very Best Of: Don't Dream It's Over, Weather With You y más.",
+"dg": "https://www.discogs.com/release/13869670",
+"im": [
+"img/crowdedhouse-best.jpg"
+],
+"tl": [
+"A1 Something So Strong",
+"A2 Weather With You",
+"A3 It's Only Natural",
+"A4 Chocolate Cake",
+"A5 Fall At Your Feet",
+"B1 Distant Sun",
+"B2 Better Be Home Soon",
+"B3 Four Seasons In One Day",
+"B4 Don't Dream It's Over",
+"B5 Mean To Me",
+"C1 Locked Out",
+"C2 Don't Stop Now",
+"C3 Pineapple Head",
+"C4 Instinct",
+"C5 Fingers Of Love",
+"D1 Private Universe",
+"D2 Not The Girl You Think You Are",
+"D3 Nails In My Feet",
+"D4 Pour Le Monde"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 3
+},
+{
+"a": "The Chameleons",
+"t": "What Does Anything Mean? Basically",
+"e": "Nuevo",
+"ed": "Blue Apple Music, vinilo transparente",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Blue Apple Music (BAMLP17)",
+"pa": "Reino Unido",
+"an": "2018 (disco original de 1985)",
+"fo": "LP, vinilo transparente, remasterizado, edición limitada",
+"bc": "5024545825114",
+"nt": "Su segundo disco, un clásico del post-punk de Manchester.",
+"dg": "https://www.discogs.com/release/12269487",
+"im": [
+"img/chameleons-whatdoes.jpg"
+],
+"tl": [
+"A1 Silence, Sea And Sky",
+"A2 Perfume Garden",
+"A3 Intrigue In Tangiers",
+"A4 Return Of The Roughnecks",
+"A5 Singing Rule Britannia (While The Walls Close In)",
+"B1 On The Beach",
+"B2 Looking Inwardly",
+"B3 One Flesh",
+"B4 Home Is Where The Heart Is",
+"B5 P.S. Goodbye"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Coldplay",
+"t": "A Rush Of Blood To The Head",
+"e": "Nuevo",
+"ed": "Parlophone, Ecorecord 2024",
+"p": null,
+"g": "Rock",
+"se": "Parlophone (5021732267375)",
+"pa": "Edición internacional",
+"an": "2024 (disco original de 2002)",
+"fo": "LP, Ecorecord 140 g (vinilo reciclado)",
+"bc": "5021732267375",
+"nt": "El disco de Clocks, The Scientist e In My Place.",
+"dg": "https://www.discogs.com/release/31736624",
+"im": [
+"img/coldplay-rush.jpg"
+],
+"tl": [
+"A1 Politik",
+"A2 In My Place",
+"A3 God Put A Smile Upon Your Face",
+"A4 The Scientist",
+"A5 Clocks",
+"B1 Daylight",
+"B2 Green Eyes",
+"B3 Warning Sign",
+"B4 A Whisper",
+"B5 A Rush Of Blood To The Head",
+"B6 Amsterdam"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "Radio Sessions 1992-1994",
+"e": "Nuevo",
+"ed": "Mind Control",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Mind Control (MIND826)",
+"pa": "Europa",
+"an": "2023 (grabaciones de 1992 a 1994)",
+"fo": "LP, edición no oficial",
+"bc": "0634438905790",
+"nt": "Sesiones de radio de los primeros años de la banda.",
+"dg": "https://www.discogs.com/release/26114215",
+"im": [
+"img/cranberries-radiosessions.jpg"
+],
+"tl": [
+"A1 Waltzing Back",
+"A2 Linger",
+"A3 Want",
+"A4 I Will Always",
+"A5 Dreaming My Dreams",
+"A6 Ode To My Family",
+"A7 Empty",
+"B1 Linger",
+"B2 False",
+"B3 Zombie",
+"B4 Sunday (acoustic)",
+"B5 Zombie (acoustic)",
+"B6 Linger (acoustic)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Clash",
+"t": "London Calling",
+"e": "Nuevo",
+"ed": "Columbia / Sony, 180 g remasterizado",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Columbia (88875112701) / Sony Music (88875112701)",
+"pa": "Europa",
+"an": "2015 (disco original de 1979)",
+"fo": "2 LP, 180 gramos, remasterizado",
+"bc": "888751127012",
+"nt": "Uno de los discos más importantes del rock. Con London Calling y Train In Vain.",
+"dg": "https://www.discogs.com/release/7407271",
+"im": [
+"img/clash-londoncalling.jpg"
+],
+"tl": [
+"A1 London Calling",
+"A2 Brand New Cadillac",
+"A3 Jimmy Jazz",
+"A4 Hateful",
+"A5 Rudie Can't Fail",
+"B1 Spanish Bombs",
+"B2 The Right Profile",
+"B3 Lost In The Supermarket",
+"B4 Clampdown",
+"B5 The Guns Of Brixton",
+"C1 Wrong 'Em Boyo",
+"C2 Death Or Glory",
+"C3 Koka Kola",
+"C4 The Card Cheat",
+"D1 Lover's Rock",
+"D2 Four Horsemen",
+"D3 I'm Not Down",
+"D4 Revolution Rock",
+"D5 Train In Vain"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "Remembering Dolores",
+"e": "Nuevo",
+"ed": "UMe, Record Store Day 2022",
+"p": null,
+"g": "Indie y alternativo",
+"se": "UMe (4524845) / UMC (4524845)",
+"pa": "Europa",
+"an": "2022",
+"fo": "2 LP, compilado, edición limitada Record Store Day",
+"bc": "602445248452",
+"nt": "Homenaje a Dolores O'Riordan con sus canciones más queridas.",
+"dg": "https://www.discogs.com/release/22943021",
+"im": [
+"img/cranberries-remembering.jpg"
+],
+"tl": [
+"A1 Never Grow Old",
+"A2 Schizophrenic Playboy",
+"A3 The Glory",
+"A4 What You Were",
+"A5 The Rebels",
+"B1 Daffodil Lament",
+"B2 I Will Always",
+"B3 This Is The Day",
+"B4 Astral Projections",
+"C1 Joe",
+"C2 Pretty",
+"C3 I'm Still Remembering",
+"C4 You And Me",
+"C5 Waiting In Walthamstow",
+"D1 Everything I Said",
+"D2 Why",
+"D3 Twenty One",
+"D4 Warchild"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "No Need To Argue",
+"e": "Nuevo",
+"ed": "Island, deluxe 2020",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (5391295) / UMC (5391295)",
+"pa": "Europa",
+"an": "2020 (disco original de 1994)",
+"fo": "2 LP, edición deluxe, remasterizado",
+"bc": "0600753912959",
+"nt": "La edición deluxe por los 25 años, con temas extra.",
+"dg": "https://www.discogs.com/release/25772155",
+"im": [
+"img/cranberries-noneed-deluxe.jpg"
+],
+"tl": [
+"A1 Ode To My Family",
+"A2 I Can't Be With You",
+"A3 Twenty One",
+"A4 Zombie",
+"B1 Empty",
+"B2 Everything I Said",
+"B3 The Icicle Melts",
+"B4 Disappointment",
+"B5 Ridiculous Thoughts",
+"C1 Dreaming My Dreams",
+"C2 Yeats' Grave",
+"C3 Daffodil Lament",
+"C4 No Need To Argue",
+"D1 Yesterday's Gone (MTV Unplugged)",
+"D2 Away",
+"D3 I Don't Need",
+"D4 So Cold In Ireland",
+"D5 (They Long To Be) Close To You"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "No Need To Argue",
+"e": "Nuevo",
+"ed": "Island / UMe, 30 aniversario",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (602475914754) / UMe (602475914754)",
+"pa": "Hecho en México",
+"an": "2025 (disco original de 1994)",
+"fo": "LP, remasterizado, 30 aniversario",
+"bc": "602475914754",
+"nt": "El disco de Zombie y Ode To My Family. Edición 30 aniversario, prensada en México.",
+"dg": "https://www.discogs.com/release/34927865",
+"im": [
+"img/cranberries-noneed-2025.jpg"
+],
+"tl": [
+"A1 Ode To My Family",
+"A2 I Can't Be With You",
+"A3 Twenty One",
+"A4 Zombie",
+"A5 Empty",
+"A6 Everything I Said",
+"A7 The Icicle Melts",
+"B1 Disappointment",
+"B2 Ridiculous Thoughts",
+"B3 Dreaming My Dreams",
+"B4 Yeats' Grave",
+"B5 Daffodil Lament",
+"B6 No Need To Argue"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "MTV Unplugged",
+"e": "Nuevo",
+"ed": "Island / UMe, vinilo transparente",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (00602478707537) / UMe (00602478707537)",
+"pa": "Europa",
+"an": "2025 (grabado en 1999)",
+"fo": "LP, vinilo transparente, edición limitada",
+"bc": "602478707537",
+"nt": "Su MTV Unplugged, editado en vinilo por primera vez en 2025.",
+"dg": "https://www.discogs.com/release/35597458",
+"im": [
+"img/cranberries-unplugged-clear.jpg"
+],
+"tl": [
+"A1 Intro/Dreaming My Dreams",
+"A2 Ode To My Family",
+"A3 Linger",
+"A4 Free To Decide",
+"B1 I'm Still Remembering",
+"B2 Empty",
+"B3 Zombie",
+"B4 Yesterday's Gone",
+"B5 No Need To Argue"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "The Cranberries",
+"t": "MTV Unplugged",
+"e": "Nuevo",
+"ed": "Island / MTV, vinilo negro",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (00602478707520) / MTV Music Television (00602478707520)",
+"pa": "Edición internacional",
+"an": "2025 (grabado en 1999)",
+"fo": "LP",
+"bc": "602478707520",
+"nt": "Su MTV Unplugged, editado en vinilo por primera vez en 2025.",
+"dg": "https://www.discogs.com/release/35650051",
+"im": [
+"img/cranberries-unplugged.jpg"
+],
+"tl": [
+"A1 Intro / Dreaming My Dreams",
+"A2 Ode To My Family",
+"A3 Linger",
+"A4 Free To Decide",
+"B1 I'm Still Remembering",
+"B2 Empty",
+"B3 Zombie",
+"B4 Yesterday's Gone",
+"B5 No Need To Argue"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "Everybody Else Is Doing It, So Why Can't We?",
+"e": "Nuevo",
+"ed": "Island, 25 aniversario",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (6750577) / UMC (6750577)",
+"pa": "Europa",
+"an": "2018 (disco original de 1993)",
+"fo": "LP, remasterizado, tapa doble",
+"bc": "602567505778",
+"nt": "Su debut, con Linger y Dreams.",
+"dg": "https://www.discogs.com/release/12657197",
+"im": [
+"img/cranberries-everybody.jpg"
+],
+"tl": [
+"A1 I Still Do",
+"A2 Dreams",
+"A3 Sunday",
+"A4 Pretty",
+"A5 Waltzing Back",
+"A6 Not Sorry",
+"B1 Linger",
+"B2 Wanted",
+"B3 Still Can't...",
+"B4 I Will Always",
+"B5 How",
+"B6 Put Me Down"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "Bury The Hatchet",
+"e": "Nuevo",
+"ed": "Island, Record Store Day 2024",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Island Records (00602465050707)",
+"pa": "Europa",
+"an": "2024 (disco original de 1999)",
+"fo": "2 LP, remasterizado, edición limitada Record Store Day",
+"bc": "602465050707",
+"nt": "El disco de Promises y Animal Instinct.",
+"dg": "https://www.discogs.com/release/30433295",
+"im": [
+"img/cranberries-bury.jpg"
+],
+"tl": [
+"A1 Animal Instinct",
+"A2 Loud And Clear",
+"A3 Promises",
+"A4 You And Me",
+"B1 Just My Imagination",
+"B2 Shattered",
+"B3 Desperate Andy",
+"B4 Saving Grace",
+"B5 Copycat",
+"C1 What's On My Mind",
+"C2 Delilah",
+"C3 Fee Fi Fo",
+"C4 Dying In The Sun",
+"C5 Sorry Son",
+"D1 Baby Blues",
+"D2 Sweetest Thing",
+"D3 Woman Without Pride",
+"D4 Such A Shame",
+"D5 Paparazzi On Mopeds"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "The Cranberries",
+"t": "Uncertain",
+"e": "Nuevo",
+"ed": "Island / UMe, reedición 2026",
+"p": null,
+"g": "Rock",
+"se": "Island Records (602488207430) / UMe (602488207430)",
+"pa": "Estados Unidos",
+"an": "2026 (EP original de 1991)",
+"fo": "LP, EP, remasterizado",
+"bc": "602488207430",
+"nt": "El primer EP de The Cranberries, de 1991.",
+"dg": "https://www.discogs.com/release/37427889",
+"im": [
+"img/cranberries-uncertain.jpg"
+],
+"tl": [
+"A1 Uncertain",
+"A2 Nothing Left At All",
+"B1 Pathetic Senses",
+"B2 Them"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cranberries",
+"t": "To The Faithful Departed",
+"e": "Nuevo",
+"ed": "Island / UMe, reedición 2023",
+"p": null,
+"g": "Rock",
+"se": "Island Records (5570946) / Universal Music Recordings (00602455709462)",
+"pa": "Hecho en Alemania",
+"an": "2023 (disco original de 1996)",
+"fo": "LP, reedición",
+"bc": "602455709462",
+"nt": "Su tercer disco, con Salvation y When You're Gone.",
+"dg": "https://www.discogs.com/release/28587163",
+"im": [
+"img/cranberries-faithful.jpg"
+],
+"tl": [
+"A1 Hollywood",
+"A2 Salvation",
+"A3 When You're Gone",
+"A4 Free To Decide",
+"A5 War Child",
+"A6 Forever Yellow Skies",
+"A7 The Rebels",
+"B1 I Just Shot John Lennon",
+"B2 Electric Blue",
+"B3 I'm Still Remembering",
+"B4 Will You Remember?",
+"B5 Joe",
+"B6 Bosnia"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Crash Test Dummies",
+"t": "The Ghosts That Haunt Me",
+"e": "Nuevo",
+"ed": "BMG / Arista",
+"p": null,
+"g": "Rock",
+"se": "Arista (19075941611) / Sony Music (19075941611)",
+"pa": "Hecho en Canadá",
+"an": "Reedición (disco original de 1991)",
+"fo": "LP, reedición",
+"bc": "190759416112",
+"nt": "El debut de Crash Test Dummies, con Superman's Song.",
+"dg": "https://www.discogs.com/release/13901727",
+"im": [
+"img/ctd-ghosts.jpg"
+],
+"tl": [
+"A1 Winter Song",
+"A2 Comin' Back Soon (The Bereft Man's Song)",
+"A3 Superman's Song",
+"A4 The Country Life",
+"A5 Here On Earth (I'll Have My Cake)",
+"B1 The Ghosts That Haunt Me",
+"B2 Thick-Necked Man",
+"B3 Androgynous",
+"B4 The Voyage",
+"B5 At My Funeral"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Cheap Trick",
+"t": "Authorized Greatest Hits",
+"e": "Nuevo",
+"ed": "Epic / Legacy, reedición 2022",
+"p": null,
+"g": "Rock",
+"se": "Epic (19439967201) / Legacy (19439967201)",
+"pa": "Europa",
+"an": "2022 (compilado original de 1996)",
+"fo": "2 LP, compilado",
+"bc": "0194399672013",
+"nt": "Los grandes éxitos de Cheap Trick: I Want You To Want Me, Surrender, The Flame.",
+"dg": "https://www.discogs.com/release/26528858",
+"im": [
+"img/cheaptrick-agh.jpg"
+],
+"tl": [
+"A1 I Want You To Want Me",
+"A2 Ain't That A Shame",
+"A3 Southern Girls (Single Version)",
+"A4 California Man",
+"B1 Surrender",
+"B2 Stop This Game (Single Version)",
+"B3 Voices",
+"B4 Dream Police",
+"B5 If You Want My Love (Alternate Version)",
+"C1 Tonight It's You",
+"C2 Everything Works If You Let It (Long Version)",
+"C3 Mandocello",
+"C4 I Can't Take It",
+"D1 She's Tight",
+"D2 That '70s Song",
+"D3 Walk Away",
+"D4 Can't Stop Fallin' Into Love",
+"D5 The Flame (Single Version)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cardigans",
+"t": "The Rest Of The Best – Vol. 2",
+"e": "Nuevo",
+"ed": "Universal Music, 2024",
+"p": null,
+"g": "Pop",
+"se": "Universal Music AB (060255722179)",
+"pa": "Hecho en Chequia",
+"an": "2024",
+"fo": "2 LP, compilado",
+"bc": "602557221794",
+"nt": "Segundo volumen de rarezas, lados B y temas sueltos de The Cardigans.",
+"dg": "https://www.discogs.com/release/31666703",
+"im": [
+"img/cardigans-rest2.jpg"
+],
+"tl": [
+"A1 War",
+"A2 Deuce",
+"A3 Das Model ('00)",
+"A4 For What It's Worth (Polar Session '01)",
+"A5 Communication (Polar Session '01)",
+"B1 If There Is A Chance",
+"B2 Hold Me (Mini Version)",
+"B3 Hold Me",
+"B4 The Road",
+"C1 You're The Storm (Sandkvie Version)",
+"C2 You're The Storm (First Demo)",
+"C3 For The Boys",
+"C4 (If You Were) Less Like Me",
+"D1 Slowdown Town",
+"D2 Give Me Your Eyes",
+"D3 Slow"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cardigans",
+"t": "The Rest Of The Best – Vol. 1",
+"e": "Nuevo",
+"ed": "Universal Music, 2024",
+"p": null,
+"g": "Pop",
+"se": "Universal Music AB (060255722174)",
+"pa": "Hecho en Chequia",
+"an": "2024",
+"fo": "2 LP, compilado",
+"bc": "602557221749",
+"nt": "Primer volumen de rarezas y lados B de The Cardigans.",
+"dg": "https://www.discogs.com/release/31666676",
+"im": [
+"img/cardigans-rest1.jpg"
+],
+"tl": [
+"A1 Pooh Song",
+"A2 I Figured Out (Demo '93)",
+"A3 After All... (Demo '93)",
+"A4 Plain Parade",
+"A5 Laika",
+"A6 The Boys Are Back In Town",
+"A7 Mr. Crowley",
+"B1 Rise & Shine (UK Life Version)",
+"B2 Carnival (Puck Version)",
+"B3 Happy Meal I",
+"B4 Nasty Sunny Beam",
+"B5 Iron Man (First Try)",
+"B6 Emmerdale",
+"C1 Blah Blah Blah",
+"C2 Losers (First Try)",
+"C3 Lovefool (Puck Version)",
+"C4 Country Hell",
+"C5 Great Divide (Demo '96)",
+"D1 War (First Try)",
+"D2 Cocktail Party Bloody Cocktail Party"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Collective Soul",
+"t": "Hints Allegations And Things Left Unsaid",
+"e": "Nuevo",
+"ed": "Craft Recordings, reedición",
+"p": null,
+"g": "Rock",
+"se": "Craft Recordings (CR02559)",
+"pa": "Estados Unidos",
+"an": "Reedición (disco original de 1993)",
+"fo": "LP, reedición",
+"bc": "888072168398",
+"nt": "El debut de Collective Soul, de 1993, con Shine.",
+"dg": "https://www.discogs.com/release/15718066",
+"im": [
+"img/collectivesoul.jpg"
+],
+"tl": [
+"A1 Shine",
+"A2 Goodnight, Good Guy",
+"A3 Wasting Time",
+"A4 Sister Don't Cry",
+"A5 Love Lifted Me",
+"A6 In A Moment",
+"B1 Heaven's Already Here",
+"B2 Pretty Donna (Instrumental)",
+"B3 Reach",
+"B4 Breathe",
+"B5 Scream",
+"B6 Burning Bridges",
+"B7 All"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Colin Hay",
+"t": "Man @ Work Volume 2",
+"e": "Nuevo",
+"ed": "Compass Records, 2025",
+"p": null,
+"g": "Pop",
+"se": "Compass Records (7 4840 1)",
+"pa": "Estados Unidos",
+"an": "2025",
+"fo": "LP",
+"bc": "766397484013",
+"nt": "Segundo volumen de Man @ Work, de Colin Hay, la voz de Men At Work.",
+"dg": "https://www.discogs.com/release/34561036",
+"im": [
+"img/colinhay-manwork2.jpg"
+],
+"tl": [
+"A1 Into My Life",
+"A2 Blue For You",
+"A3 Come Tumblin' Down",
+"A4 Oh California",
+"A5 Frozen Fields Of Snow",
+"B1 We The People",
+"B2 Catch A Star",
+"B3 No Sign Of Yesterday",
+"B4 Here In My Hometown",
+"B5 Next Year People"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Colin Hay",
+"t": "Man @ Work",
+"e": "Nuevo",
+"ed": "Compass Records, 2014",
+"p": null,
+"g": "Pop",
+"se": "Compass Records (7 4628 1) / Lazy Eye Records (7 4628 1)",
+"pa": "Estados Unidos",
+"an": "2014",
+"fo": "LP, vinilo naranja",
+"bc": "766397462813",
+"nt": "Colin Hay, de Men At Work, regraba sus clásicos: Down Under, Who Can It Be Now?, Overkill.",
+"dg": "https://www.discogs.com/release/6218189",
+"im": [
+"img/colinhay-manwork.jpg"
+],
+"tl": [
+"A1 Beautiful World (Alternate Mix)",
+"A2 Down Under (Acoustic Version)",
+"A3 Love Is Innocent (Re-release)",
+"A4 It's A Mistake (Acoustic Version / New Recording)",
+"A5 Waiting For My Real Life To Begin (Re-release)",
+"B1 Who Can It Be Now (Acoustic Version)",
+"B2 Overkill (Acoustic Version)",
+"B3 I Can See It In Your Eyes (Acoustic Version / New Recording)",
+"B4 I Just Don't Think I'll Ever Get Over You (Radio Edit)",
+"B5 Down By The Sea (Acoustic Version)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Charlatans",
+"t": "Some Friendly",
+"e": "Nuevo",
+"ed": "Beggars Banquet, edición expandida 2026",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Beggars Banquet (BBQ2700LP)",
+"pa": "Europa",
+"an": "2026 (disco original de 1990)",
+"fo": "2 LP, edición expandida",
+"bc": "607618270018",
+"nt": "El debut de The Charlatans, con The Only One I Know.",
+"dg": "https://www.discogs.com/release/36907626",
+"im": [
+"img/charlatans-somefriendly.jpg"
+],
+"tl": [
+"A1 You're Not Very Well",
+"A2 White Shirt",
+"A3 The Only One I Know",
+"A4 Opportunity",
+"A5 Then",
+"A6 109 Pt. 2",
+"B1 Polar Bear",
+"B2 Believe You Me",
+"B3 Flower",
+"B4 Sonic",
+"B5 Sproston Green",
+"C1 Then - 7\" Mix",
+"C2 Taurus Moaner",
+"C3 Then - Alternate Take",
+"C4 Taurus Moaner - Instrumental",
+"C5 Over Rising",
+"D1 Happen To Die - Edit",
+"D2 Way Up There",
+"D3 Opportunity Three",
+"D4 Happen To Die - Full Length"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Chris Cornell",
+"t": "Carry On",
+"e": "Nuevo",
+"ed": "Interscope / UMe, reedición 2026",
+"p": null,
+"g": "Rock",
+"se": "Interscope Records (19995733795) / Suretone (19995733795)",
+"pa": "Hecho en México",
+"an": "2026 (disco original de 2007)",
+"fo": "2 LP, reedición",
+"bc": "199957337953",
+"nt": "Su segundo disco solista, con You Know My Name (la de James Bond).",
+"dg": "https://www.discogs.com/release/37806795",
+"im": [
+"img/cornell-carryon.jpg"
+],
+"tl": [
+"A1 No Such Thing",
+"A2 Poison Eye",
+"A3 Arms Around Your Love",
+"A4 Safe And Sound",
+"B1 She'll Never Be Your Man",
+"B2 Ghosts",
+"B3 Killing Birds",
+"B4 Billie Jean",
+"C1 Scar On The Sky",
+"C2 Your Soul Today",
+"C3 Finally Forever",
+"C4 Silence The Voices",
+"D1 Disappearing Act",
+"D2 Today (Bonus Track)",
+"D3 Roads We Choose (Bonus Track)",
+"D4 You Know My Name"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Cowboy Junkies",
+"t": "The Trinity Session",
+"e": "Nuevo",
+"ed": "Music On Vinyl",
+"p": null,
+"g": "Rock",
+"se": "RCA (MOVLP1070) / Latent Recordings (MOVLP1070)",
+"pa": "Hecho en Holanda",
+"an": "Reedición (disco original de 1988)",
+"fo": "2 LP, remasterizado",
+"bc": "8718469535606",
+"nt": "Grabado en una iglesia de Toronto con un solo micrófono. Con Sweet Jane.",
+"dg": "https://www.discogs.com/release/10311734",
+"im": [
+"img/cowboyjunkies-trinity.jpg"
+],
+"tl": [
+"A1 Mining For Gold",
+"A2 Misguided Angel",
+"A3 Blue Moon Revisited (Song For Elvis)",
+"B1 I Don't Get It",
+"B2 I'm So Lonesome I Could Cry",
+"B3 To Love Is To Bury",
+"C1 200 More Miles",
+"C2 Dreaming My Dreams With You",
+"C3 Working On A Building",
+"D1 Sweet Jane",
+"D2 Postcard Blues",
+"D3 Walking After Midnight"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Coldplay",
+"t": "Viva La Vida Or Death And All His Friends",
+"e": "Nuevo",
+"ed": "Parlophone, 2008",
+"p": null,
+"g": "Pop",
+"se": "Parlophone (50999 212114 1 6)",
+"pa": "Hecho en Alemania",
+"an": "2008",
+"fo": "LP",
+"bc": "5099921211416",
+"nt": "El disco de Viva La Vida y Violet Hill.",
+"dg": "https://www.discogs.com/release/1373719",
+"im": [
+"img/coldplay-vivalavida.jpg"
+],
+"tl": [
+"A1 Life In Technicolor",
+"A2 Cemeteries Of London",
+"A3 Lost!",
+"A4 42",
+"A5 Lovers In Japan / Reign Of Love",
+"B1.1 Yes",
+"B1.2 Chinese Sleep Chant",
+"B2 Viva La Vida",
+"B3 Violet Hill",
+"B4 Strawberry Swing",
+"B5.1 Death And All His Friends",
+"B5.2 The Escapist"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Cowboy Junkies",
+"t": "Lay It Down",
+"e": "Nuevo",
+"ed": "Real Gone Music / Geffen, 2023",
+"p": null,
+"g": "Rock",
+"se": "Real Gone Music (RGM-1571) / Geffen Records (RGM-1571)",
+"pa": "Estados Unidos",
+"an": "2023 (disco original de 1996)",
+"fo": "LP, primera edición en vinilo",
+"bc": "848064015710",
+"nt": "Primera vez en vinilo de este disco de 1996, con A Common Disaster.",
+"dg": "https://www.discogs.com/release/28505545",
+"im": [
+"img/cowboyjunkies-laydown.jpg"
+],
+"tl": [
+"A1 Something More Beside You",
+"A2 A Common Disaster",
+"A3 Lay It Down",
+"A4 Hold On To Me",
+"A5 Come Calling (His Song)",
+"A6 Just Want To See",
+"A7 Lonely Sinking Feeling",
+"B1 Angel Mine",
+"B2 Bea's Song (River Song Trilogy: Part II)",
+"B3 Musical Key",
+"B4 Speaking Confidentially",
+"B5 Come Calling (Her Song)",
+"B6 Now I Know"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Coldplay",
+"t": "Music Of The Spheres",
+"e": "Nuevo",
+"ed": "Parlophone, 2021",
+"p": null,
+"g": "Pop",
+"se": "Parlophone (0190296666964) / Atlantic (0190296666964)",
+"pa": "Estados Unidos",
+"an": "2021",
+"fo": "LP",
+"bc": "0190296666964",
+"nt": "Music Of The Spheres, con My Universe y Higher Power.",
+"dg": "https://www.discogs.com/release/20602591",
+"im": [
+"img/coldplay-mots.jpg"
+],
+"tl": [
+"A1 Music Of The Spheres",
+"A2 Higher Power",
+"A3 Humankind",
+"A4 Alien Choir",
+"A5 Let Somebody Go",
+"A6 Human Heart",
+"A7 People Of The Pride",
+"B1 Biutyful",
+"B2 Music Of The Spheres II",
+"B3 My Universe",
+"B4 Infinity Sign",
+"B5 Coloratura"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Carole King",
+"t": "Tapestry",
+"e": "Nuevo",
+"ed": "Ode / Epic / Legacy, reedición 2021",
+"p": null,
+"g": "Pop",
+"se": "Ode Records (PE 34949) / Epic (19439840701)",
+"pa": "Hecho en Francia",
+"an": "2021 (disco original de 1971)",
+"fo": "LP, reedición",
+"bc": "194398407012",
+"nt": "Uno de los discos más vendidos de la historia: It's Too Late, You've Got A Friend.",
+"dg": "https://www.discogs.com/release/17580748",
+"im": [
+"img/caroleking-tapestry.jpg"
+],
+"tl": [
+"A1 I Feel The Earth Move",
+"A2 So Far Away",
+"A3 It's Too Late",
+"A4 Home Again",
+"A5 Beautiful",
+"A6 Way Over Yonder",
+"B1 You've Got A Friend",
+"B2 Where You Lead",
+"B3 Will You Love Me Tomorrow?",
+"B4 Smackwater Jack",
+"B5 Tapestry",
+"B6 (You Make Me Feel Like) A Natural Woman"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Creedence Clearwater Revival",
+"t": "Bayou Country",
+"e": "Nuevo",
+"ed": "Fantasy / Craft Recordings, 2025",
+"p": null,
+"g": "Rock",
+"se": "Fantasy (CR00829)",
+"pa": "Estados Unidos",
+"an": "2025 (disco original de 1969)",
+"fo": "LP, vinilo naranja",
+"bc": "888072639928",
+"nt": "El disco de Proud Mary y Born On The Bayou.",
+"dg": "https://www.discogs.com/release/33141516",
+"im": [
+"img/ccr-bayou.jpg"
+],
+"tl": [
+"A1 Born On The Bayou",
+"A2 Bootleg",
+"A3 Graveyard Train",
+"B1 Good Golly Miss Molly",
+"B2 Penthouse Pauper",
+"B3 Proud Mary",
+"B4 Keep On Chooglin’"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cult",
+"t": "Sonic Temple",
+"e": "Nuevo",
+"ed": "Beggars Banquet",
+"p": null,
+"g": "Rock",
+"se": "Beggars Banquet (BBQ 2151 LP) / Beggars Arkive (BBQ2151LP)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 1989)",
+"fo": "2 LP, remasterizado",
+"bc": "607618215118",
+"nt": "El disco de Fire Woman y Edie (Ciao Baby).",
+"dg": "https://www.discogs.com/release/34168420",
+"im": [
+"img/cult-sonictemple.jpg"
+],
+"tl": [
+"A1 Sun King",
+"A2 Fire Woman",
+"A3 American Horse",
+"A4 Edie (Ciao Baby)",
+"B1 Sweet Soul Sister",
+"B2 Soul Asylum",
+"B3 New York City",
+"B4 Automatic Blues",
+"C1 Soldier Blue",
+"C2 Wake Up Time For Freedom",
+"C3 Medicine Train",
+"C4 The River",
+"D1 Bleeding Heart Graffiti",
+"D2 Messin' Up The Blues",
+"D3 Fire Woman (NYC Rock Mix)",
+"D4 Edie (Ciao Baby) (Acoustic)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Chris Cornell",
+"t": "No One Sings Like You Anymore",
+"e": "Nuevo",
+"ed": "UMe, 180 g",
+"p": null,
+"g": "Rock",
+"se": "UMe (B0033225-01)",
+"pa": "Hecho en Canadá",
+"an": "2020",
+"fo": "LP, 180 gramos, vinilo negro",
+"bc": "602435451220",
+"nt": "Disco de versiones grabado antes de su muerte: Nothing Compares 2 U, Patience.",
+"dg": "https://www.discogs.com/release/17871496",
+"im": [
+"img/cornell-noslya.jpg"
+],
+"tl": [
+"A1 Get It While You Can",
+"A2 Jump Into The Fire",
+"A3 Sad Sad City",
+"A4 Patience",
+"A5 Nothing Compares 2 U",
+"B1 Watching The Wheels",
+"B2 You Don't Know Nothing About Love",
+"B3 Showdown",
+"B4 To Be Treated Rite",
+"B5 Stay With Me Baby"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cult",
+"t": "Electric",
+"e": "Nuevo",
+"ed": "Beggars Banquet",
+"p": null,
+"g": "Rock",
+"se": "Beggars Arkive (BBQ 2298 LPE) / Beggars Banquet (BBQ 2298 LP)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 1987)",
+"fo": "LP, reedición",
+"bc": "607618229801",
+"nt": "El disco de Love Removal Machine y Lil' Devil, producido por Rick Rubin.",
+"dg": "https://www.discogs.com/release/28554328",
+"im": [
+"img/cult-electric.jpg"
+],
+"tl": [
+"A1 Wild Flower",
+"A2 Peace Dog",
+"A3 Lil' Devil",
+"A4 Aphrodisiac Jacket",
+"A5 Electric Ocean",
+"A6 Bad Fun",
+"B1 King Contrary Man",
+"B2 Love Removal Machine",
+"B3 Born To Be Wild",
+"B4 Outlaw",
+"B5 Memphis Hip Shake"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cult",
+"t": "The Cult",
+"e": "Nuevo",
+"ed": "Beggars Banquet",
+"p": null,
+"g": "Rock",
+"se": "Beggars Arkive (BBQ 2299 LP)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 1994)",
+"fo": "2 LP, edición limitada",
+"bc": "607618229900",
+"nt": "El disco homónimo de 1994.",
+"dg": "https://www.discogs.com/release/27064311",
+"im": [
+"img/cult-thecult.jpg"
+],
+"tl": [
+"A1 Gone",
+"A2 Coming Down (Drug Tongue)",
+"A3 Real Grrrl",
+"B1 Black Sun",
+"B2 Naturally High",
+"B3 Joy",
+"C1 Star",
+"C2 Sacred Life",
+"C3 Be Free",
+"D1 Universal You",
+"D2 Emperor's New Horse",
+"D3 Saints Are Down"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cult",
+"t": "Dreamtime",
+"e": "Nuevo",
+"ed": "Beggars Banquet",
+"p": null,
+"g": "Rock",
+"se": "Beggars Banquet (BBQ 2296 LP)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 1984)",
+"fo": "LP, reedición",
+"bc": "607618229610",
+"nt": "El primer disco de The Cult.",
+"dg": "https://www.discogs.com/release/29881051",
+"im": [
+"img/cult-dreamtime.jpg"
+],
+"tl": [
+"A1 Horse Nation",
+"A2 Spiritwalker",
+"A3 83rd Dream",
+"A4 Butterflies",
+"A5 Go West",
+"B1 Gimmick",
+"B2 A Flower In The Desert",
+"B3 Dreamtime",
+"B4 Rider In The Snow",
+"B5 Bad Medicine Waltz"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Johnny Cash",
+"t": "American III: Solitary Man",
+"e": "Nuevo",
+"ed": "American Recordings, reedición",
+"p": null,
+"g": "Rock",
+"se": "American Recordings (0600753441701)",
+"pa": "Europa",
+"an": "Reedición (disco original de 2000)",
+"fo": "LP, 180 gramos, vinilo negro",
+"bc": "600753441701",
+"nt": "Tercero de la serie con Rick Rubin, con One y Solitary Man.",
+"dg": "https://www.discogs.com/release/15814217",
+"im": [
+"img/cash-american3.jpg"
+],
+"tl": [
+"A1 I Won't Back Down",
+"A2 Solitary Man",
+"A3 That Lucky Old Sun (Just Rolls Around Heaven All Day)",
+"A4 One",
+"A5 Nobody",
+"A6 I See A Darkness",
+"A7 The Mercy Seat",
+"B1 Would You Lay With Me (In A Field Of Stone)",
+"B2 Field Of Diamonds",
+"B3 Before My Time",
+"B4 Country Trash",
+"B5 Mary Of The Wild Moor",
+"B6 I'm Leavin' Now",
+"B7 Wayfaring Stranger"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Counting Crows",
+"t": "Somewhere Under Wonderland",
+"e": "Nuevo",
+"ed": "Capitol, edición limitada",
+"p": null,
+"g": "Rock",
+"se": "Capitol Records (B002125301)",
+"pa": "Estados Unidos",
+"an": "2014",
+"fo": "LP, edición limitada",
+"bc": "602567643265",
+"nt": "Su séptimo disco de estudio.",
+"dg": "https://www.discogs.com/release/12813777",
+"im": [
+"img/countingcrows-wonderland.jpg"
+],
+"tl": [
+"A1 Palisades Park",
+"A2 Earthquake Driver",
+"A3 Dislocation",
+"A4 God Of Ocean Tides",
+"B1 Scarecrow",
+"B2 Elvis Went To Hollywood",
+"B3 Cover Up The Sun",
+"B4 John Appleseed's Lament",
+"B5 Possibility Days"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Cigarettes After Sex",
+"t": "Cigarettes After Sex",
+"e": "Nuevo",
+"ed": "Partisan Records",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Partisan Records (PTKF2146-1)",
+"pa": "",
+"an": "2017",
+"fo": "LP",
+"bc": "720841214618",
+"nt": "El debut de Cigarettes After Sex, con Apocalypse y K.",
+"dg": "https://www.discogs.com/release/13074592",
+"im": [
+"img/cas-cas.jpg"
+],
+"tl": [
+"A1 K.",
+"A2 Each Time You Fall In Love",
+"A3 Sunsetz",
+"A4 Apocalypse",
+"A5 Flash",
+"B1 Sweet",
+"B2 Opera House",
+"B3 Truly",
+"B4 John Wayne",
+"B5 Young & Dumb"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cardigans",
+"t": "First Band On The Moon",
+"e": "Nuevo",
+"ed": "Stockholm / Universal, reedición 2019",
+"p": null,
+"g": "Pop",
+"se": "Stockholm Records (060255722169) / Universal Music (060255722169)",
+"pa": "Hecho en Chequia",
+"an": "2019 (disco original de 1996)",
+"fo": "LP, reedición",
+"bc": "602557221695",
+"nt": "El disco de Lovefool.",
+"dg": "https://www.discogs.com/release/13150914",
+"im": [
+"img/cardigans-firstband.jpg"
+],
+"tl": [
+"A1 Your New Cuckoo",
+"A2 Been It",
+"A3 Heartbreaker",
+"A4 Happy Meal II",
+"A5 Never Recover",
+"B1 Step On Me",
+"B2 Lovefool",
+"B3 Losers",
+"B4 Iron Man",
+"B5 Great Divide",
+"B6 Choke"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cure",
+"t": "Entreat Plus",
+"e": "Nuevo",
+"ed": "Fiction / Rhino",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Rhino Records (R1 526572) / Fiction Records (R1 526572)",
+"pa": "Hecho en Chequia",
+"an": "Grabado en vivo en 1989",
+"fo": "2 LP, en vivo, remasterizado",
+"bc": "081227978488",
+"nt": "Las canciones de Disintegration tocadas en vivo en Wembley, 1989.",
+"dg": "https://www.discogs.com/release/20404390",
+"im": [
+"img/cure-entreatplus.jpg"
+],
+"tl": [
+"A1 Plainsong",
+"A2 Pictures Of You",
+"A3 Closedown",
+"B1 Lovesong",
+"B2 Last Dance",
+"B3 Lullaby",
+"B4 Fascination Street",
+"C1 Prayers For Rain",
+"C2 The Same Deep Water As You",
+"D1 Disintegration",
+"D2 Homesick",
+"D3 Untitled"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "The Cure",
+"t": "The Top",
+"e": "Nuevo",
+"ed": "Fiction",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Fiction Records (0602547875549)",
+"pa": "",
+"an": "Reedición (disco original de 1984)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "0602547875549",
+"nt": "El disco de The Caterpillar.",
+"dg": "https://www.discogs.com/release/9012999",
+"im": [
+"img/cure-thetop.jpg"
+],
+"tl": [
+"A1 Shake Dog Shake",
+"A2 Bird Mad Girl",
+"A3 Wailing Wall",
+"A4 Give Me It",
+"A5 Dressing Up",
+"B1 The Caterpillar",
+"B2 Piggy In The Mirror",
+"B3 The Empty World",
+"B4 Bananafishbones",
+"B5 The Top"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cure",
+"t": "Paris",
+"e": "Nuevo",
+"ed": "Fiction / Rhino, edición 30 aniversario",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Fiction Records (603497834570) / Elektra (603497834570)",
+"pa": "Hecho en Alemania",
+"an": "2024 (en vivo original de 1993)",
+"fo": "2 LP, en vivo, remasterizado",
+"bc": "603497834570",
+"nt": "En vivo en Le Zénith de París, 1992.",
+"dg": "https://www.discogs.com/release/30177983",
+"im": [
+"img/cure-paris.jpg"
+],
+"tl": [
+"A1 Shake Dog Shake",
+"A2 The Figurehead",
+"A3 Play For Today",
+"B1 At Night",
+"B2 In Your House",
+"B3 One Hundred Years",
+"C1 Apart",
+"C2 Lovesong",
+"C3 A Letter To Elise",
+"D1 Catch",
+"D2 Charlotte Sometimes",
+"D3 Dressing Up",
+"D4 Close To Me",
+"D5 Hot Hot Hot!!!"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cure",
+"t": "Wish",
+"e": "Nuevo",
+"ed": "Fiction, reedición 2022",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Elektra (R1 61309)",
+"pa": "Hecho en Canadá",
+"an": "2022 (disco original de 1992)",
+"fo": "2 LP, reedición",
+"bc": "603497837830",
+"nt": "El disco de Friday I'm In Love y High.",
+"dg": "https://www.discogs.com/release/25822156",
+"im": [
+"img/cure-wish.jpg"
+],
+"tl": [
+"A1 Open",
+"A2 High",
+"A3 Apart",
+"B1 From The Edge Of The Deep Green Sea",
+"B2 Wendy Time",
+"B3 Doing The Unstuck",
+"C1 Friday I'm In Love",
+"C2 Trust",
+"C3 A Letter To Elise",
+"D1 Cut",
+"D2 To Wish Impossible Things",
+"D3 End"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cramps",
+"t": "Bad Music For Bad People",
+"e": "Nuevo",
+"ed": "Capitol / UMe, reedición",
+"p": null,
+"g": "Punk y post-punk",
+"se": "I.R.S. Records (00602478346491) / Capitol Records (00602478346491)",
+"pa": "Estados Unidos",
+"an": "2026 (compilado original de 1981)",
+"fo": "LP, compilado",
+"bc": "602478346491",
+"nt": "Compilado de los primeros singles de The Cramps.",
+"dg": "https://www.discogs.com/release/36887032",
+"im": [
+"img/cramps-badmusic.jpg"
+],
+"tl": [
+"A1 Garbageman",
+"A2 New Kind Of Kick",
+"A3 Love Me",
+"A4 I Can't Hardly Stand It",
+"A5 She Said",
+"B1 Goo Goo Muck (single mix)",
+"B2 Save It",
+"B3 Human Fly",
+"B4 Drug Train",
+"B5 TV Set",
+"B6 Uranium Rock"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cure",
+"t": "Songs Of A Lost World",
+"e": "Nuevo",
+"ed": "Fiction / Polydor, 2024",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Polydor (00602468089216) / Fiction Records (00602468089216)",
+"pa": "Hecho en México",
+"an": "2024",
+"fo": "LP",
+"bc": "602468089216",
+"nt": "El disco de 2024, el primero de The Cure en 16 años.",
+"dg": "https://www.discogs.com/release/32070693",
+"im": [
+"img/cure-songslostworld.jpg"
+],
+"tl": [
+"A1 Alone",
+"A2 And Nothing Is Forever",
+"A3 A Fragile Thing",
+"A4 Warsong",
+"B1 Drone: Nodrone",
+"B2 I Can Never Say Goodbye",
+"B3 All I Ever Am",
+"B4 Endsong"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Cure",
+"t": "Mixes Of A Lost World",
+"e": "Nuevo",
+"ed": "Fiction / Polydor, 2025",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Polydor (7586447) / Fiction Records (00602475864479)",
+"pa": "Europa (hecho en Alemania)",
+"an": "2025",
+"fo": "2 LP",
+"bc": "602475864479",
+"nt": "Remixes de Songs Of A Lost World.",
+"dg": "https://www.discogs.com/release/34256020",
+"im": [
+"img/cure-mixeslostworld.jpg"
+],
+"tl": [
+"A1 I Can Never Say Goodbye (Paul Oakenfold 'Cinematic' Remix)",
+"A2 Endsong (Orbital Remix)",
+"A3 Drone:Nodrone (Daniel Avery Remix)",
+"A4 All I Ever Am (Meera Remix)",
+"B1 A Fragile Thing (Âme Remix)",
+"B2 And Nothing Is Forever (Danny Briottet & Rico Conning Remix)",
+"B3 Warsong (Daybreakers Remix)",
+"B4 Alone (Four Tet Remix)",
+"C1 I Can Never Say Goodbye (Mental Overdrive Remix)",
+"C2 And Nothing is Forever (Cosmodelica Electric Eden Remix)",
+"C3 A Fragile Thing (Sally C Remix)",
+"C4 Endsong (Gregor Tresher Remix)",
+"D1 Warsong (Omid 16B Remix)",
+"D2 Drone:Nodrone (Anja Schneider Remix)",
+"D3 Alone (Shanti Celeste 'February Blues' Remix)",
+"D4 All I Ever Am (Mura Masa Remix)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Clash",
+"t": "Combat Rock",
+"e": "Nuevo",
+"ed": "Epic / Sony, reedición",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Epic (88725446971)",
+"pa": "Estados Unidos",
+"an": "Reedición (disco original de 1982)",
+"fo": "LP, reedición",
+"bc": "887254469711",
+"nt": "El disco de Should I Stay Or Should I Go y Rock The Casbah.",
+"dg": "https://www.discogs.com/release/20762410",
+"im": [
+"img/clash-combatrock.jpg"
+],
+"tl": [
+"A1 Know Your Rights",
+"A2 Car Jamming",
+"A3 Should I Stay Or Should I Go",
+"A4 Rock The Casbah",
+"A5 Red Angel Dragnet",
+"A6 Straight To Hell",
+"B1 Overpowered By Funk",
+"B2 Atom Tan",
+"B3 Sean Flynn",
+"B4 Ghetto Defendant",
+"B5 Inoculated City",
+"B6 Death Is A Star"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Chris Isaak",
+"t": "Forever Blue",
+"e": "Nuevo",
+"ed": "Sun Records, reedición 2025",
+"p": null,
+"g": "Rock",
+"se": "Sun (none) / Chris Isaak Silvertone (none)",
+"pa": "Estados Unidos",
+"an": "2025 (disco original de 1995)",
+"fo": "LP, reedición",
+"bc": "792755803066",
+"nt": "El disco de Somebody's Crying y Graduation Day.",
+"dg": "https://www.discogs.com/release/35439013",
+"im": [
+"img/isaak-foreverblue.jpg"
+],
+"tl": [
+"A1 Baby Did A Bad Bad Thing",
+"A2 Somebody's Crying",
+"A3 Graduation Day",
+"A4 Go Walking Down There",
+"A5 Don't Leave Me On My Own",
+"A6 Things Go Wrong",
+"A7 Forever Blue",
+"B1 There She Goes",
+"B2 Goin' Nowhere",
+"B3 Changed Your Mind",
+"B4 Shadows In A Mirror",
+"B5 I Believe",
+"B6 The End Of Everything"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Deee-Lite",
+"t": "World Clique",
+"e": "Nuevo",
+"ed": "Music On Vinyl",
+"p": null,
+"g": "Electrónica",
+"se": "Music On Vinyl (MOVLP1540) / Elektra (MOVLP1540)",
+"pa": "Hecho en Holanda",
+"an": "Reedición (disco original de 1990)",
+"fo": "LP, reedición",
+"bc": "8719262029958",
+"nt": "El disco de Groove Is In The Heart.",
+"dg": "https://www.discogs.com/release/35669077",
+"im": [
+"img/deeelite-worldclique.jpg"
+],
+"tl": [
+"A1 Good Beat",
+"A2 Power Of Love",
+"A3 Try Me On ... I'm Very You",
+"A4 Smile On",
+"A5 What Is Love?",
+"B1 World Clique",
+"B2 E.S.P.",
+"B3 Groove Is In The Heart",
+"B4 Who Was That?",
+"B5 Deep Ending"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Death Cab For Cutie",
+"t": "Asphalt Meadows",
+"e": "Nuevo",
+"ed": "Barsuk / Atlantic, 2022",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Atlantic (BARK206) / Barsuk Records (BARK206)",
+"pa": "Estados Unidos",
+"an": "2022",
+"fo": "LP",
+"bc": "655173120613",
+"nt": "Su décimo disco, con Roman Candles.",
+"dg": "https://www.discogs.com/release/24580427",
+"im": [
+"img/deathcab-asphalt.jpg"
+],
+"tl": [
+"A1 I Don't Know How I Survive",
+"A2 Roman Candles",
+"A3 Asphalt Meadows",
+"A4 Rand McNally",
+"A5 Here To Forever",
+"A6 Foxglove Through The Clearcut",
+"B1 Pepper",
+"B2 I Miss Strangers",
+"B3 Wheat Like Waves",
+"B4 Fragments From The Decade",
+"B5 I'll Never Give Up On You"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Dire Straits",
+"t": "Brothers In Arms",
+"e": "Nuevo",
+"ed": "Warner, 2 LP 180 g",
+"p": null,
+"g": "Rock",
+"se": "Warner Records (R1 25264) / Rhino Records (R1 25264)",
+"pa": "Hecho en Canadá",
+"an": "Reedición (disco original de 1985)",
+"fo": "2 LP, 180 gramos",
+"bc": "603497848577",
+"nt": "El disco de Money For Nothing, Walk Of Life y Brothers In Arms.",
+"dg": "https://www.discogs.com/release/17050458",
+"im": [
+"img/direstraits-bia.jpg"
+],
+"tl": [
+"A1 So Far Away",
+"A2 Money For Nothing",
+"B1 Walk Of Life",
+"B2 Your Latest Trick",
+"C1 Why Worry",
+"C2 Ride Across The River",
+"D1 The Man's Too Strong",
+"D2 One World",
+"D3 Brothers In Arms"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Daft Punk",
+"t": "Alive 2007",
+"e": "Nuevo",
+"ed": "Daft Life / Parlophone",
+"p": null,
+"g": "Electrónica",
+"se": "ADA (0190296611964)",
+"pa": "Hecho en Holanda",
+"an": "Reedición (en vivo original de 2007)",
+"fo": "2 LP, en vivo",
+"bc": "0190296611964",
+"nt": "El show en vivo de la pirámide, grabado en París en 2007.",
+"dg": "https://www.discogs.com/release/24455792",
+"im": [
+"img/daftpunk-alive2007.jpg"
+],
+"tl": [
+"A1a Robot Rock",
+"A1b Oh Yeah",
+"A2a Touch It",
+"A2b Technologic",
+"A3a Television Rules The Nation",
+"A3b Crescendolls",
+"B1a Too Long",
+"B1b Steam Machine",
+"B2a Around The World",
+"B2b Harder Better Faster Stronger",
+"B3a Burnin'",
+"B3b Too Long",
+"C1a Face To Face",
+"C1b Short Circuit",
+"C2a One More Time",
+"C2b Aerodynamic",
+"C3a Aerodynamic Beats",
+"C3b Forget About The World",
+"D1a Prime Time Of Your Life",
+"D1b Brainwasher",
+"D1c Rollin' And Scratchin'",
+"D1d Alive",
+"D2a Da Funk",
+"D2b Daftendirekt",
+"D3a Superheroes",
+"D3b Human After All",
+"D3c Rock'n Roll"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Daft Punk",
+"t": "Discovery",
+"e": "Nuevo",
+"ed": "Daft Life / Parlophone",
+"p": null,
+"g": "Electrónica",
+"se": "ADA (0190296617164)",
+"pa": "Hecho en Alemania",
+"an": "Reedición (disco original de 2001)",
+"fo": "2 LP, reedición",
+"bc": "0190296617164",
+"nt": "El disco de One More Time, Digital Love y Harder, Better, Faster, Stronger.",
+"dg": "https://www.discogs.com/release/21357955",
+"im": [
+"img/daftpunk-discovery.jpg"
+],
+"tl": [
+"A1 One More Time",
+"A2 Aerodynamic",
+"A3 Digital Love",
+"B1 Harder, Better, Faster, Stronger",
+"B2 Crescendolls",
+"B3 Nightvision",
+"B4 Superheroes",
+"C1 High Life",
+"C2 Something About Us",
+"C3 Voyager",
+"C4 Veridis Quo",
+"D1 Short Circuit",
+"D2 Face To Face",
+"D3 Too Long"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Def Leppard",
+"t": "High 'N' Dry",
+"e": "Nuevo",
+"ed": "Vertigo / UMC, reedición",
+"p": null,
+"g": "Metal",
+"se": "Vertigo (0803068) / UMC (0803068)",
+"pa": "Hecho en Alemania",
+"an": "Reedición (disco original de 1981)",
+"fo": "LP, reedición",
+"bc": "602508030680",
+"nt": "Su segundo disco, con Bringin' On The Heartbreak.",
+"dg": "https://www.discogs.com/release/14952152",
+"im": [
+"img/defleppard-highndry.jpg"
+],
+"tl": [
+"A1 Let It Go",
+"A2 Another Hit And Run",
+"A3 High 'N' Dry (Saturday Night)",
+"A4 Bringin' On The Heartbreak",
+"A5 Switch 625",
+"B1 You Got Me Runnin'",
+"B2 Lady Strange",
+"B3 On Through The Night",
+"B4 Mirror, Mirror (Look Into My Eyes)",
+"B5 No No No"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "David Byrne",
+"t": "Grown Backwards",
+"e": "Nuevo",
+"ed": "Nonesuch",
+"p": null,
+"g": "Rock",
+"se": "Nonesuch (572871-1)",
+"pa": "Estados Unidos",
+"an": "2019 (disco original de 2004)",
+"fo": "2 LP",
+"bc": "075597929577",
+"nt": "Disco solista de David Byrne de 2004.",
+"dg": "https://www.discogs.com/release/13384075",
+"im": [
+"img/byrne-grownbackwards.jpg"
+],
+"tl": [
+"A1 Glass, Concrete & Stone",
+"A2 The Man Who Loved Beer",
+"A3 Au Fond Du Temple Saint",
+"A4 Empire",
+"A5 Tiny Apocalypse",
+"B1 She Only Sleeps",
+"B2 Dialog Box",
+"B3 The Other Side Of This Life",
+"B4 Why",
+"B5 Pirates",
+"C1 Civilization",
+"C2 Astronaut",
+"C3 Glad",
+"C4 Un Di Felice, Eterea",
+"C5 Lazy",
+"D1 Strange Enough",
+"D2 50212",
+"D3 Ausencia",
+"D4 Dreamworld",
+"D5 Show And Tell",
+"D6 The Bumps"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "David Sylvian",
+"t": "Blemish",
+"e": "Nuevo",
+"ed": "Reedición 180 g",
+"p": null,
+"g": "Otros",
+"se": "Samadhisound (387 687 - 3)",
+"pa": "Hecho en Holanda",
+"an": "2022 (disco original de 2003)",
+"fo": "LP, 180 gramos",
+"bc": "602438768738",
+"nt": "Disco experimental de David Sylvian, ex Japan.",
+"dg": "https://www.discogs.com/release/24893933",
+"im": [
+"img/sylvian-blemish.jpg"
+],
+"tl": [
+"A1 Blemish",
+"A2 The Good Son",
+"A3 The Only Daughter",
+"B1 The Heart Knows Better",
+"B2 She Is Not",
+"B3 Late Night Shopping",
+"B4 How Little We Need To Be Happy",
+"B5 A Fire In The Forest",
+"B6 Trauma"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "David Byrne",
+"t": "American Utopia",
+"e": "Nuevo",
+"ed": "Todomundo / Nonesuch, 2018",
+"p": null,
+"g": "Rock",
+"se": "Nonesuch (565710-1) / Todomundo (565710-1)",
+"pa": "Hecho en Holanda",
+"an": "2018",
+"fo": "LP",
+"bc": "075597932218",
+"nt": "El disco que dio origen al show de Broadway y la película de Spike Lee.",
+"dg": "https://www.discogs.com/release/11660886",
+"im": [
+"img/byrne-americanutopia.jpg"
+],
+"tl": [
+"A1 I Dance Like This",
+"A2 Gasoline And Dirty Sheets",
+"A3 Every Day Is A Miracle",
+"A4 Dog's Mind",
+"A5 This Is That",
+"B1 It's Not Dark Up Here",
+"B2 Bullet",
+"B3 Doing The Right Thing",
+"B4 Everybody's Coming To My House",
+"B5 Here"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "David Byrne",
+"t": "Live From Austin TX",
+"e": "Nuevo",
+"ed": "New West Records",
+"p": null,
+"g": "Rock",
+"se": "New West Records (NW5162)",
+"pa": "Hecho en Francia",
+"an": "Reedición (en vivo original de 2007)",
+"fo": "2 LP, en vivo",
+"bc": "0607396516216",
+"nt": "David Byrne en vivo en Austin City Limits, con temas de Talking Heads.",
+"dg": "https://www.discogs.com/release/26105620",
+"im": [
+"img/byrne-austin.jpg"
+],
+"tl": [
+"A1 (Nothing But) Flowers",
+"A2 God's Child",
+"A3 And She Was",
+"B1 Once In A Lifetime",
+"B2 The Great Intoxication",
+"B3 Marching Through The Wilderness",
+"B4 The Revolution",
+"C1 This Must Be The Place (Naïve Melody)",
+"C2 What A Day That Was",
+"C3 Desconocido Soy",
+"D1 Like Humans Do",
+"D2 Life During Wartime",
+"D3 I Wanna Dance With Somebody"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Danzig",
+"t": "Danzig 5: Blackacidevil",
+"e": "Nuevo",
+"ed": "Edición limitada 180 g",
+"p": null,
+"g": "Metal",
+"se": "Cleopatra (CL02427) / Evilive (CL02427)",
+"pa": "Hecho en Canadá",
+"an": "2021 (disco original de 1996)",
+"fo": "LP, 180 gramos, edición limitada",
+"bc": "889466242717",
+"nt": "Danzig 5: Blackacidevil.",
+"dg": "https://www.discogs.com/release/20520874",
+"im": [
+"img/danzig-5.jpg"
+],
+"tl": [
+"A1 7th House",
+"A2 Blackacidevil",
+"A3 See All You Were",
+"A4 Sacrifice",
+"A5 Hint Of Her Blood",
+"B1 Serpentia",
+"B2 Come To Silver",
+"B3 Hand Of Doom: Version",
+"B4 Power Of Darkness",
+"B5 Ashes"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Deftones",
+"t": "Private Music",
+"e": "Nuevo",
+"ed": "Reprise, 2025",
+"p": null,
+"g": "Metal",
+"se": "Reprise Records (093624832355)",
+"pa": "",
+"an": "2025",
+"fo": "LP, vinilo transparente (primera edición)",
+"bc": "093624832355",
+"nt": "El disco nuevo de Deftones, de 2025.",
+"dg": "https://www.discogs.com/release/34888166",
+"im": [
+"img/deftones-privatemusic.jpg"
+],
+"tl": [
+"A1 My Mind Is A Mountain",
+"A2 Locked Club",
+"A3 Ecdysis",
+"A4 Infinite Source",
+"A5 Souvenir",
+"A6 CXZ",
+"B1 I Think About You All The Time",
+"B2 Milk Of The Madonna",
+"B3 Cut Hands",
+"B4 ~metal Dream",
+"B5 Departing The Body"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Def Leppard",
+"t": "Euphoria",
+"e": "Nuevo",
+"ed": "Bludgeon Riffola / Phonogram, 2022",
+"p": null,
+"g": "Metal",
+"se": "UMC (6731384) / Bludgeon Riffola (6731384)",
+"pa": "Hecho en Alemania",
+"an": "2022 (disco original de 1999)",
+"fo": "2 LP, reedición",
+"bc": "602567313847",
+"nt": "El disco de Promises.",
+"dg": "https://www.discogs.com/release/24114122",
+"im": [
+"img/defleppard-euphoria.jpg"
+],
+"tl": [
+"A1 Demolition Man",
+"A2 Promises",
+"A3 Back In Your Face",
+"A4 Goodbye",
+"B1 All Night",
+"B2 Paper Sun",
+"B3 It's Only Love",
+"C1 21st Century Sha La La La Girl",
+"C2 To Be Alive",
+"C3 Disintegrate",
+"D1 Guilty",
+"D2 Day After Day",
+"D3 Kings Of Oblivion"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "David Gilmour",
+"t": "Rattle That Lock",
+"e": "Nuevo",
+"ed": "Columbia, 2015",
+"p": null,
+"g": "Rock",
+"se": "Columbia (88875123291)",
+"pa": "Estados Unidos",
+"an": "2015",
+"fo": "LP",
+"bc": "888751232914",
+"nt": "Disco solista del guitarrista de Pink Floyd.",
+"dg": "https://www.discogs.com/release/7489321",
+"im": [
+"img/gilmour-rattle.jpg"
+],
+"tl": [
+"A1 5 A.M.",
+"A2 Rattle That Lock",
+"A3 Faces Of Stone",
+"A4 A Boat Lies Waiting",
+"A5 Dancing Right In Front Of Me",
+"B1 In Any Tongue",
+"B2 Beauty",
+"B3 The Girl In The Yellow Dress",
+"B4 Today",
+"B5 And Then…"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Frank Black",
+"t": "Teenager Of The Year (30th Anniversary Tour Edition)",
+"e": "Nuevo",
+"ed": "4AD, edición limitada 2025",
+"p": null,
+"g": "Indie y alternativo",
+"se": "4AD (4AD0761LP)",
+"pa": "Hecho en Chequia",
+"an": "2025 (disco original de 1994)",
+"fo": "2 LP, 45 rpm, edición limitada",
+"bc": "191400076105",
+"nt": "Edición 30 aniversario del disco solista del líder de Pixies.",
+"dg": "https://www.discogs.com/release/32876520",
+"im": [
+"img/frankblack-teenager.jpg"
+],
+"tl": [
+"A1 Whatever Happened To Pong?",
+"A2 Thalassocracy",
+"A3 (I Want To Live On An) Abstract Plain",
+"A4 Calistan",
+"A5 The Vanishing Spies",
+"A6 Speedy Marie",
+"B7 Headache",
+"B8 Sir Rockaby",
+"B9 Freedom Rock",
+"B10 Two Reelers",
+"B11 Fiddle Riddle",
+"C12 Olé Mulholland",
+"C13 Fazer Eyes",
+"C14 I Could Stay Here Forever",
+"C15 The Hostess With The Mostest",
+"C16 Superabound",
+"D17 Big Red",
+"D18 Space Is Gonna Do Me Good",
+"D19 White Noise Maker",
+"D20 Pure Denizen Of The Citizens Band",
+"D21 Bad, Wicked World",
+"D22 Pie In The Sky"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Frank Zappa",
+"t": "Apostrophe (')",
+"e": "Nuevo",
+"ed": "Zappa Records / UMe, 180 g",
+"p": null,
+"g": "Rock",
+"se": "Zappa Records (0824302385111) / Barking Pumpkin Records (0824302385111)",
+"pa": "Hecho en Alemania",
+"an": "Reedición (disco original de 1974)",
+"fo": "LP, 180 gramos",
+"bc": "824302385111",
+"nt": "El disco de Don't Eat The Yellow Snow.",
+"dg": "https://www.discogs.com/release/6248938",
+"im": [
+"img/zappa-apostrophe.jpg"
+],
+"tl": [
+"A1 Don't Eat The Yellow Snow",
+"A2 Nanook Rubs It",
+"A3 St. Alfonzo's Pancake Breakfast",
+"A4 Father O'Blivion",
+"A5 Cosmik Debris",
+"B1 Excentrifugal Forz",
+"B2 Apostrophe",
+"B3 Uncle Remus",
+"B4 Stink-Foot"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "George Michael & Wham!",
+"t": "Last Christmas  (The Original Motion Picture Soundtrack)",
+"e": "Nuevo",
+"ed": "Sony, 2019",
+"p": null,
+"g": "Pop",
+"se": "Sony Music (19075978831)",
+"pa": "",
+"an": "2019",
+"fo": "2 LP, banda sonora",
+"bc": "190759788318",
+"nt": "La banda sonora de la película, con canciones de George Michael y Wham!",
+"dg": "https://www.discogs.com/release/14400306",
+"im": [
+"img/lastchristmas-ost.jpg"
+],
+"tl": [
+"A1 Last Christmas",
+"A2 Too Funky",
+"A3 Fantasy",
+"A4 Praying For Time",
+"B1 Faith",
+"B2 Waiting For That Day",
+"B3 Heal The Pain",
+"B4 One More Try",
+"C1 Fastlove, Pt. 1",
+"C2 Everything She Wants",
+"C3 Wake Me Up Before You Go-Go",
+"C4 Move On",
+"D1 Freedom! '90",
+"D2 Praying For Time (Live)",
+"D3 This Is How (We Want You To Get High) (Extended)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Garbage",
+"t": "beautifulgarbage",
+"e": "Nuevo",
+"ed": "BMG, 2021",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Stun Volume (BMGCAT528DLP) / BMG (BMGCAT528DLP)",
+"pa": "Hecho en Polonia",
+"an": "2021 (disco original de 2001)",
+"fo": "2 LP, remasterizado",
+"bc": "4050538689426",
+"nt": "Su tercer disco, con Androgyny y Cherry Lips.",
+"dg": "https://www.discogs.com/release/20862571",
+"im": [
+"img/garbage-beautifulgarbage.jpg"
+],
+"tl": [
+"A1 Shut Your Mouth",
+"A2 Androgyny",
+"A3 Can't Cry These Tears",
+"A4 Til The Day I Die",
+"B1 Cup Of Coffee",
+"B2 Silence Is Golden",
+"B3 Cherry Lips (Go Baby Go!)",
+"C1 Breaking Up The Girl",
+"C2 Drive You Home",
+"C3 Parade",
+"D1 Nobody Loves You",
+"D2 Untouchable",
+"D3 So Like A Rose"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Gorillaz",
+"t": "The Mountain",
+"e": "Nuevo",
+"ed": "KONG, 2026",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Kong (KONG001LP)",
+"pa": "Hecho en Alemania",
+"an": "2026",
+"fo": "2 LP",
+"bc": "199538688146",
+"nt": "El disco nuevo de Gorillaz.",
+"dg": "https://www.discogs.com/release/36520261",
+"im": [
+"img/gorillaz-mountain.jpg"
+],
+"tl": [
+"A1 The Mountain",
+"A2 The Moon Cave",
+"A3 The Happy Dictator",
+"B4 The Hardest Thing",
+"B5 Orange County",
+"B6 The God Of Lying",
+"B7 The Empty Dream Machine",
+"C8 The Manifesto",
+"C9 The Plastic Guru",
+"C10 Delirium",
+"C11 Damascus",
+"D12 The Shadowy Light",
+"D13 Casablanca",
+"D14 The Sweet Prince",
+"D15 The Sad God"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Guns N' Roses",
+"t": "Knockin' On Marquee's Door",
+"e": "Nuevo",
+"ed": "Mind Control, edición limitada",
+"p": null,
+"g": "Rock",
+"se": "Mind Control (MIND820)",
+"pa": "Europa",
+"an": "2022",
+"fo": "LP, en vivo, edición no oficial limitada",
+"bc": "0634438140573",
+"nt": "Guns N' Roses en vivo en el Marquee de Londres, 1987. Edición no oficial.",
+"dg": "https://www.discogs.com/release/23696312",
+"im": [
+"img/gnr-marquee.jpg"
+],
+"tl": [
+"A1 Welcome To The Jungle",
+"A2 Out Ta Get Me",
+"A3 Rocket Queen",
+"A4 Nightrain",
+"A5 My Michelle",
+"B1 It's So Easy",
+"B2 Mr. Brownstone",
+"B3 You're Crazy",
+"B4 Knockin' On Heaven's Door",
+"B5 Move To The City"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Guns N' Roses",
+"t": "Use Your Illusion II",
+"e": "Nuevo",
+"ed": "Geffen / UMe, remasterizado 2022",
+"p": null,
+"g": "Rock",
+"se": "Geffen Records (B0034821-01) / UMe (B0034821-01)",
+"pa": "Estados Unidos",
+"an": "2022 (disco original de 1991)",
+"fo": "2 LP, 180 gramos, remasterizado",
+"bc": "602445117314",
+"nt": "El disco de Civil War, Knockin' On Heaven's Door y You Could Be Mine.",
+"dg": "https://www.discogs.com/release/25146217",
+"im": [
+"img/gnr-uyi2.jpg"
+],
+"tl": [
+"A1 Civil War",
+"A2 14 Years",
+"A3 Yesterdays",
+"A4 Knockin' On Heaven's Door",
+"B1 Get In The Ring",
+"B2 Shotgun Blues",
+"B3 Breakdown",
+"C1 Pretty Tied Up",
+"C2 Locomotive",
+"C3 So Fine",
+"D1 Estranged",
+"D2 You Could Be Mine",
+"D3 Don't Cry (Alt. Lyrics)",
+"D4 My World"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Guns N' Roses",
+"t": "Use Your Illusion I",
+"e": "Nuevo",
+"ed": "Geffen / UMe, remasterizado 2022",
+"p": null,
+"g": "Rock",
+"se": "Geffen Records (B0034820-01)",
+"pa": "Estados Unidos y Europa",
+"an": "2022 (disco original de 1991)",
+"fo": "2 LP, 180 gramos, remasterizado",
+"bc": "602445117307",
+"nt": "El disco de November Rain, Don't Cry y Live And Let Die.",
+"dg": "https://www.discogs.com/release/25133437",
+"im": [
+"img/gnr-uyi1.jpg"
+],
+"tl": [
+"A1 Right Next Door To Hell",
+"A2 Dust N' Bones",
+"A3 Live And Let Die",
+"A4 Don't Cry (Original)",
+"A5 Perfect Crime",
+"B1 You Ain't The First",
+"B2 Bad Obsession",
+"B3 Back Off Bitch",
+"B4 Double Talkin' Jive",
+"C1 November Rain",
+"C2 The Garden",
+"C3 Garden Of Eden",
+"C4 Don't Damn Me",
+"D1 Bad Apples",
+"D2 Dead Horse",
+"D3 Coma"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Gorillaz",
+"t": "Gorillaz",
+"e": "Nuevo",
+"ed": "Parlophone / Warner",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Parlophone (7243 531138 1 0)",
+"pa": "Hecho en Holanda",
+"an": "Reedición (disco original de 2001)",
+"fo": "2 LP",
+"bc": "724353113810",
+"nt": "El debut de Gorillaz, con Clint Eastwood y 19-2000.",
+"dg": "https://www.discogs.com/release/33101553",
+"im": [
+"img/gorillaz-gorillaz.jpg"
+],
+"tl": [
+"A1 Re-Hash",
+"A2 5/4",
+"A3 Tomorrow Comes Today",
+"A4 New Genious (Brother)",
+"B1 Clint Eastwood",
+"B2 Man Research (Clapper)",
+"B3 Punk",
+"B4 Sound Check (Gravity)",
+"C1 Double Bass",
+"C2 Rock The House",
+"C3 19-2000",
+"C4 Latin Simone (Que Pasa Contigo)",
+"D1 Starshine",
+"D2 Slow Country",
+"D3 M1A1",
+"D4 Clint Eastwood (Ed Case/Sweetie Irie Refix)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Gorillaz",
+"t": "Demon Days",
+"e": "Nuevo",
+"ed": "Parlophone / Warner Records",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Warner Records (724387383814) / Parlophone (724387383814)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 2005)",
+"fo": "2 LP",
+"bc": "724387383814",
+"nt": "El disco de Feel Good Inc. y DARE.",
+"dg": "https://www.discogs.com/release/19277239",
+"im": [
+"img/gorillaz-demondays.jpg"
+],
+"tl": [
+"A1 Intro",
+"A2 Last Living Souls",
+"A3 Kids With Guns",
+"A4 O Green World",
+"B1 Dirty Harry",
+"B2 Feel Good Inc.",
+"B3 El Mañana",
+"C1 Every Planet We Reach Is Dead",
+"C2 November Has Come",
+"C3 All Alone",
+"C4 White Light",
+"D1 Dare",
+"D2 Fire Coming Out Of The Monkey's Head",
+"D3 Don't Get Lost In Heaven",
+"D4 Demon Days"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Genesis",
+"t": "...And Then There Were Three...",
+"e": "Nuevo",
+"ed": "Charisma / UMC, 180 g, 2018",
+"p": null,
+"g": "Rock",
+"se": "Charisma (00602567489740) / UMC (00602567489740)",
+"pa": "Europa",
+"an": "2018 (disco original de 1978)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "602567489740",
+"nt": "...And Then There Were Three..., con Follow You Follow Me.",
+"dg": "https://www.discogs.com/release/12441264",
+"im": [
+"img/genesis-attwt.jpg"
+],
+"tl": [
+"A1 Down And Out",
+"A2 Undertow",
+"A3 Ballad Of Big",
+"A4 Snowbound",
+"A5 Burning Rope",
+"B1 Deep In The Motherlode",
+"B2 Many Too Many",
+"B3 Scenes From A Night's Dream",
+"B4 Say It's Alright Joe",
+"B5 The Lady Lies",
+"B6 Follow You Follow Me"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "George Michael",
+"t": "Faith",
+"e": "Nuevo",
+"ed": "Columbia / Sony, remasterizado",
+"p": null,
+"g": "Pop",
+"se": "Columbia (19802972871) / Sony Music (19802972871)",
+"pa": "",
+"an": "2026 (disco original de 1987)",
+"fo": "LP, remasterizado",
+"bc": "198029728712",
+"nt": "El disco de Faith, Father Figure y I Want Your Sex.",
+"dg": "https://www.discogs.com/release/36601672",
+"im": [
+"img/georgemichael-faith.jpg"
+],
+"tl": [
+"A1 Faith",
+"A2 Father Figure",
+"I Want Your Sex",
+"A4 One More Try",
+"B1 Hard Day",
+"B2 Hand To Mouth",
+"B3 Look At Your Hands",
+"B4 Monkey",
+"B5 Kissing A Fool"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Genesis",
+"t": "Turn It On Again (The Hits)",
+"e": "Nuevo",
+"ed": "Craft / Rhino, 2024",
+"p": null,
+"g": "Rock",
+"se": "Craft Recordings (603497826544) / Rhino Records (R1 83244)",
+"pa": "Estados Unidos",
+"an": "2024 (compilado original de 1999)",
+"fo": "2 LP, compilado",
+"bc": "603497826544",
+"nt": "Los éxitos de Genesis: Invisible Touch, Mama, Land Of Confusion, I Can't Dance.",
+"dg": "https://www.discogs.com/release/30580414",
+"im": [
+"img/genesis-turniton.jpg"
+],
+"tl": [
+"A1 Turn It On Again",
+"A2 Invisible Touch",
+"A3 Mama",
+"A4 Land Of Confusion",
+"A5 I Can't Dance",
+"B1 Follow You, Follow Me",
+"B2 Hold On My Heart",
+"B3 Abacab",
+"B4 I Know What I Like (In Your Wardrobe)",
+"C1 No Son Of Mine",
+"C2 Tonight Tonight Tonight",
+"C3 In Too Deep",
+"C4 Congo",
+"D1 Jesus He Knows Me",
+"D2 That's All",
+"D3 Misunderstanding",
+"D4 Throwing It All Away",
+"D5 The Carpet Crawlers 1999"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Guns N' Roses",
+"t": "Appetite For Destruction",
+"e": "Nuevo",
+"ed": "Geffen / UMe",
+"p": null,
+"g": "Rock",
+"se": "Geffen Records (00720642414811) / Uzi Suicide (00720642414811)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 1987)",
+"fo": "LP, reedición",
+"bc": "720642414811",
+"nt": "El debut de Guns N' Roses: Welcome To The Jungle, Sweet Child O' Mine, Paradise City.",
+"dg": "https://www.discogs.com/release/23925818",
+"im": [
+"img/gnr-appetite.jpg"
+],
+"tl": [
+"G1 Welcome To The Jungle",
+"G2 It's So Easy",
+"G3 Nightrain",
+"G4 Out Ta Get Me",
+"G5 Mr. Brownstone",
+"G6 Paradise City",
+"R1 My Michelle",
+"R2 Think About You",
+"R3 Sweet Child O' Mine",
+"R4 You're Crazy",
+"R5 Anything Goes",
+"R6 Rocket Queen"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "George Harrison",
+"t": "Wonderwall Music",
+"e": "Nuevo",
+"ed": "Apple / UMe, 180 g, 2017",
+"p": null,
+"g": "Rock",
+"se": "Apple Records (0602557090307)",
+"pa": "Hecho en Alemania",
+"an": "2017 (disco original de 1968)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "0602557090307",
+"nt": "La banda sonora instrumental que grabó George Harrison en 1968.",
+"dg": "https://www.discogs.com/release/9882386",
+"im": [
+"img/harrison-wonderwall.jpg"
+],
+"tl": [
+"A1 Microbes",
+"A2 Red Lady Too",
+"A3 Tabla And Pakavaj",
+"A4 In The Park",
+"A5 Drilling A Home",
+"A6 Guru Vandana",
+"A7 Greasy Legs",
+"A8 Ski-ing",
+"A9 Gat Kirwani",
+"A10 Dream Scene",
+"B1 Party Seacombe",
+"B2 Love Scene",
+"B3 Crying",
+"B4 Cowboy Music",
+"B5 Fantasy Sequins",
+"B6 On The Bed",
+"B7 Glass Box",
+"B8 Wonderwall To Be Here",
+"B9 Singing Om"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "George Harrison",
+"t": "Somewhere In England",
+"e": "Nuevo",
+"ed": "Dark Horse / UMe, 180 g, 2017",
+"p": null,
+"g": "Rock",
+"se": "Dark Horse Records (5713656)",
+"pa": "Hecho en Alemania",
+"an": "2017 (disco original de 1981)",
+"fo": "LP, 180 gramos, remasterizado",
+"bc": "602557136562",
+"nt": "El disco de All Those Years Ago.",
+"dg": "https://www.discogs.com/release/9882366",
+"im": [
+"img/harrison-somewhere.jpg"
+],
+"tl": [
+"A1 Blood From A Clone",
+"A2 Unconsciousness Rules",
+"A3 Life Itself",
+"A4 All Those Years Ago",
+"A5 Baltimore Oriole",
+"B1 Teardrops",
+"B2 That Which I Have Lost",
+"B3 Writing's On The Wall",
+"B4 Hong Kong Blues",
+"B5 Save The World"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Gorillaz",
+"t": "The Fall",
+"e": "Nuevo",
+"ed": "Parlophone / Warner",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Parlophone (5 86039-1) / Warner Bros. Records (5 86039-1)",
+"pa": "Hecho en Canadá",
+"an": "Reedición (disco original de 2010)",
+"fo": "LP",
+"bc": "190295491215",
+"nt": "Disco grabado por Damon Albarn en un iPad durante una gira por EE.UU.",
+"dg": "https://www.discogs.com/release/13896964",
+"im": [
+"img/gorillaz-thefall.jpg"
+],
+"tl": [
+"A1 Phoner To Arizona",
+"A2 Revolving Doors",
+"A3 Hillbilly Man",
+"A4 Detroit",
+"A5 Shy-Town",
+"A6 Little Plastic Bags",
+"A7 The Joplin Spider",
+"B8 The Parish Of Space Dust",
+"B9 The Snake In Dallas",
+"B10 Amarillo",
+"B11 The Speak It Mountains",
+"B12 Aspen Forest",
+"B13 Bobby In Phoenix",
+"B14 California & The Slipping Of The Sun",
+"B15 Seattle Yodel"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "George Michael",
+"t": "Listen Without Prejudice Vol. 1",
+"e": "Nuevo",
+"ed": "Epic / Legacy, 180 g",
+"p": null,
+"g": "Pop",
+"se": "Epic (88875145271) / Legacy (88875145271)",
+"pa": "",
+"an": "2017 (disco original de 1990)",
+"fo": "LP, 180 gramos",
+"bc": "888751452718",
+"nt": "El disco de Freedom! '90 y Praying For Time.",
+"dg": "https://www.discogs.com/release/11433616",
+"im": [
+"img/georgemichael-lwp.jpg"
+],
+"tl": [
+"A1 Praying For Time",
+"A2 Freedom 90",
+"A3 They Won't Go When I Go",
+"A4 Something To Save",
+"A5 Cowboys And Angels",
+"B1 Waiting For That Day",
+"B2 Mothers Pride",
+"B3 Heal The Pain",
+"B4 Soul Free",
+"B5 Waiting (Reprise)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Gary Moore",
+"t": "Still Got The Blues",
+"e": "Nuevo",
+"ed": "Virgin / UMe, reedición 2017",
+"p": null,
+"g": "Blues",
+"se": "Virgin (5707106)",
+"pa": "Europa",
+"an": "2017 (disco original de 1990)",
+"fo": "LP, reedición",
+"bc": "602557071061",
+"nt": "Su disco de blues, con Still Got The Blues (For You).",
+"dg": "https://www.discogs.com/release/10144841",
+"im": [
+"img/garymoore-stillgot.jpg"
+],
+"tl": [
+"A1 Moving On",
+"A2 Oh Pretty Woman",
+"A3 Walking By Myself",
+"A4 Still Got The Blues",
+"A5 Texas Strut",
+"B1 Too Tired",
+"B2 King Of The Blues",
+"B3 As The Years Go Passing By",
+"B4 Midnight Blues"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Gorillaz",
+"t": "Cracker Island",
+"e": "Nuevo",
+"ed": "Parlophone, 2023",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Parlophone (5054197199738)",
+"pa": "Hecho en Canadá",
+"an": "2023",
+"fo": "LP",
+"bc": "5054197199738",
+"nt": "Su octavo disco, con Tormenta (con Bad Bunny) y New Gold.",
+"dg": "https://www.discogs.com/release/26181902",
+"im": [
+"img/gorillaz-crackerisland.jpg"
+],
+"tl": [
+"A1 Cracker Island",
+"A2 Oil",
+"A3 The Tired Influencer",
+"A4 Tarantula",
+"A5 Silent Running",
+"B1 New Gold",
+"B2  Baby Queen",
+"B3 Tormenta",
+"B4 Skinny Ape",
+"B5 Possession Island"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Gorillaz",
+"t": "G Sides",
+"e": "Nuevo",
+"ed": "Parlophone",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Parlophone (0190295307738)",
+"pa": "Hecho en Alemania",
+"an": "Reedición (compilado original de 2001)",
+"fo": "LP, compilado, Record Store Day",
+"bc": "0190295307738",
+"nt": "Lados B de la época del primer disco.",
+"dg": "https://www.discogs.com/release/15788303",
+"im": [
+"img/gorillaz-gsides.jpg"
+],
+"tl": [
+"A1 19-2000 (Soulchild Remix)",
+"A2 Dracula",
+"A3 Rock The House (Radio Edit)",
+"A4 The Sounder (Edit)",
+"A5 Faust",
+"B1 Clint Eastwood (Phi Life Cypher Version)",
+"B2 Ghost Train",
+"B3 Hip Albatross",
+"B4 Left Hand Suzuki Method",
+"B5 12D3"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Green Day",
+"t": "Dookie",
+"e": "Nuevo",
+"ed": "Reprise",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Reprise Records (093624850434)",
+"pa": "Estados Unidos",
+"an": "Reedición (disco original de 1994)",
+"fo": "LP, reedición",
+"bc": "093624850434",
+"nt": "El disco de Basket Case, Longview y When I Come Around.",
+"dg": "https://www.discogs.com/release/28617106",
+"im": [
+"img/greenday-dookie.jpg"
+],
+"tl": [
+"A1 Burnout",
+"A2 Having A Blast",
+"A3 Chump",
+"A4 Longview",
+"A5 Welcome To Paradise",
+"A6 Pulling Teeth",
+"A7 Basket Case",
+"B1 She",
+"B2 Sassafras Roots",
+"B3 When I Come Around",
+"B4 Coming Clean",
+"B5 Emenius Sleepus",
+"B6 In The End",
+"B7 F.O.D.",
+"B8 All By Myself"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "The Grateful Dead",
+"t": "The Best Of Skeletons From The Closet",
+"e": "Nuevo",
+"ed": "Warner / Rhino, 2020",
+"p": null,
+"g": "Rock",
+"se": "Warner Records (603497847792)",
+"pa": "Europa",
+"an": "2020 (compilado original de 1974)",
+"fo": "LP, compilado",
+"bc": "603497847792",
+"nt": "El primer compilado de Grateful Dead.",
+"dg": "https://www.discogs.com/release/15896804",
+"im": [
+"img/gratefuldead-skeletons.jpg"
+],
+"tl": [
+"A1 The Golden Road (to Unlimited Devotion)",
+"A2 Truckin'",
+"A3 Rosemary",
+"A4 Sugar Magnolia",
+"A5 St. Stephen",
+"A6 Uncle John's Band",
+"B1 Casey Jones",
+"B2 Mexicali Blues",
+"B3 Turn On Your Love Light",
+"B4 One More Saturday Night",
+"B5 Friend Of The Devil"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Harry Styles",
+"t": "Harry’s House",
+"e": "Nuevo",
+"ed": "Columbia / Erskine, 2022",
+"p": null,
+"g": "Pop",
+"se": "Columbia (19439997481) / Erskine Records (19439997481)",
+"pa": "Estados Unidos",
+"an": "2022",
+"fo": "LP",
+"bc": "194399974810",
+"nt": "El disco de As It Was y Late Night Talking.",
+"dg": "https://www.discogs.com/release/23280668",
+"im": [
+"img/harrystyles-house.jpg"
+],
+"tl": [
+"A1 Music For A Sushi Restaurant",
+"A2 Late Night Talking",
+"A3 Grapejuice",
+"A4 As It Was",
+"A5 Daylight",
+"A6 Little Freak",
+"A7 Matilda",
+"B1 Cinema",
+"B2 Daydreaming",
+"B3 Keep Driving",
+"B4 Satellite",
+"B5 Boyfriends",
+"B6 Love Of My Life"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Harry Styles",
+"t": "Harry Styles",
+"e": "Nuevo",
+"ed": "Columbia / Erskine",
+"p": null,
+"g": "Pop",
+"se": "Erskine Records (88985439031) / Columbia (88985439031)",
+"pa": "Europa",
+"an": "2017",
+"fo": "LP, 180 gramos",
+"bc": "889854390310",
+"nt": "Su primer disco solista, con Sign Of The Times.",
+"dg": "https://www.discogs.com/release/10339805",
+"im": [
+"img/harrystyles-hs.jpg"
+],
+"tl": [
+"A1 Meet Me In The Hallway",
+"A2 Sign Of The Times",
+"A3 Carolina",
+"A4 Two Ghosts",
+"A5 Sweet Creature",
+"B1 Only Angel",
+"B2 Kiwi",
+"B3 Ever Since New York",
+"B4 Woman",
+"B5 From The Dining Table"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Hoobastank",
+"t": "The Reason",
+"e": "Nuevo",
+"ed": "Island / UMe, 15 aniversario 2019",
+"p": null,
+"g": "Rock",
+"se": "Island Records (778517 4) / Universal Music (778517 4)",
+"pa": "",
+"an": "2019 (disco original de 2003)",
+"fo": "LP, edición 15 aniversario",
+"bc": "602577851742",
+"nt": "El disco de The Reason.",
+"dg": "https://www.discogs.com/release/14177331",
+"im": [
+"img/hoobastank-reason.jpg"
+],
+"tl": [
+"A1 Same Direction",
+"A2 Out Of Control",
+"A3 What Happened To Us?",
+"A4 Escape",
+"A5 Just One",
+"A6 Lucky",
+"A7 From The Heart",
+"B1 The Reason",
+"B2 Let It Out",
+"B3 Unaffected",
+"B4 Never There",
+"B5 Disappear",
+"B6 The Reason (Acoustic)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Ian McCulloch",
+"t": "Slideling",
+"e": "Nuevo",
+"ed": "Demon Records, Record Store Day 2023",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Demon Records (DEMREC1075)",
+"pa": "Europa",
+"an": "2023 (disco original de 2003)",
+"fo": "LP, vinilo blanco, edición limitada",
+"bc": "5014797908314",
+"nt": "Disco solista del cantante de Echo & The Bunnymen, edición 20 aniversario.",
+"dg": "https://www.discogs.com/release/26842460",
+"im": [
+"img/mcculloch-slideling.jpg"
+],
+"tl": [
+"A1 Love In Veins",
+"A2 Playgrounds And City Parks",
+"A3 Sliding",
+"A4 Baby Hold On",
+"A5 Arthur",
+"A6 Seasons",
+"B1 Another Train",
+"B2 High Wires",
+"B3 She Sings (All My Life)",
+"B4 Kansas",
+"B5 Stake Your Claim"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Iggy Pop",
+"t": "Lust For Life",
+"e": "Nuevo",
+"ed": "Virgin / UMe, remasterizado 2017",
+"p": null,
+"g": "Punk y post-punk",
+"se": "Virgin (B0026275-01) / UMe (B0026275-01)",
+"pa": "Estados Unidos",
+"an": "2017 (disco original de 1977)",
+"fo": "LP, remasterizado",
+"bc": "602557363258",
+"nt": "El disco de Lust For Life y The Passenger, producido por David Bowie.",
+"dg": "https://www.discogs.com/release/10409488",
+"im": [
+"img/iggypop-lustforlife.jpg"
+],
+"tl": [
+"A1 Lust For Life",
+"A2 Sixteen",
+"A3 Some Weird Sin",
+"A4 The Passenger",
+"A5 Tonight",
+"B1 Success",
+"B2 Turn Blue",
+"B3 Neighborhood Threat",
+"B4 Fall In Love With Me"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "INXS",
+"t": "Listen Like Thieves",
+"e": "Nuevo",
+"ed": "Petrol / Atlantic / Rhino, 40 aniversario",
+"p": null,
+"g": "Rock",
+"se": "Petrol (R1 726935) / Atlantic (R1 726935)",
+"pa": "",
+"an": "2025 (disco original de 1985)",
+"fo": "LP, edición 40 aniversario",
+"bc": "603497822034",
+"nt": "El disco de What You Need y This Time.",
+"dg": "https://www.discogs.com/release/33874893",
+"im": [
+"img/inxs-llt.jpg"
+],
+"tl": [
+"A1 What You Need",
+"A2 Listen Like Thieves",
+"A3 Kiss The Dirt (Falling Down The Mountain)",
+"A4 Shine Like It Does",
+"A5 Good + Bad Times",
+"B1 Bitting Bullets",
+"B2 This Time",
+"B3 Three Sisters",
+"B4 Same Direction",
+"B5 One X One",
+"B6 Red Red Sun"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Iron Maiden",
+"t": "Nights Of The Dead, Legacy Of The Beast: Live In Mexico City",
+"e": "Nuevo",
+"ed": "BMG, 2020",
+"p": null,
+"g": "Metal",
+"se": "BMG (4050538625707)",
+"pa": "Estados Unidos",
+"an": "2020",
+"fo": "3 LP, en vivo",
+"bc": "4050538625707",
+"nt": "Iron Maiden en vivo en la Ciudad de México, gira Legacy Of The Beast 2019.",
+"dg": "https://www.discogs.com/release/16251340",
+"im": [
+"img/maiden-nightsofthedead.jpg"
+],
+"tl": [
+"A1 Churchill's Speech",
+"A2 Aces High",
+"A3 Where Eagles Dare",
+"A4 2 Minutes To Midnight",
+"B1 The Clansman",
+"B2 The Trooper",
+"B3 Revelations",
+"C1 For The Greater Good Of God",
+"C2 The Wicker Man",
+"D1 Sign Of The Cross",
+"D2 Flight Of Icarus",
+"E1 Fear Of The Dark",
+"E2 The Number Of The Beast",
+"E3 Iron Maiden",
+"F1 The Evil That Men Do",
+"F2 Hallowed Be Thy Name",
+"F3 Run To The Hills"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Interpol",
+"t": "El Pintor",
+"e": "Nuevo",
+"ed": "Matador",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Matador (OLE-1069-1)",
+"pa": "Hecho en Chequia",
+"an": "2014",
+"fo": "LP",
+"bc": "744861106913",
+"nt": "Su quinto disco, con All The Rage Back Home.",
+"dg": "https://www.discogs.com/release/6070624",
+"im": [
+"img/interpol-elpintor.jpg"
+],
+"tl": [
+"A1 All The Rage Back Home",
+"A2 My Desire",
+"A3 Anywhere",
+"A4 Same Town, New Story",
+"A5 My Blue Supreme",
+"B1 Everything Is Wrong",
+"B2 Breaker 1",
+"B3 Ancient Ways",
+"B4 Tidal Wave",
+"B5 Twice As Hard"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Interpol",
+"t": "Antics",
+"e": "Nuevo",
+"ed": "Matador, reedición",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Matador (OLE-616-0)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 2004)",
+"fo": "LP, reedición",
+"bc": "744861061601",
+"nt": "El disco de Evil y Slow Hands.",
+"dg": "https://www.discogs.com/release/11529300",
+"im": [
+"img/interpol-antics.jpg"
+],
+"tl": [
+"A1 Next Exit",
+"A2 Evil",
+"A3 Narc",
+"A4 Take You On A Cruise",
+"A5 Slow Hands",
+"B1 Not Even Jail",
+"B2 Public Pervert",
+"B3 C'mere",
+"B4 Length Of Love",
+"B5 A Time To Be So Small"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "INXS",
+"t": "Shabooh Shoobah Rarities",
+"e": "Nuevo",
+"ed": "Petrol / Atlantic, Record Store Day 2023",
+"p": null,
+"g": "Rock",
+"se": "Petrol (081227819255) / Atlantic (RCV1 725617)",
+"pa": "Estados Unidos",
+"an": "2023",
+"fo": "LP, compilado, edición limitada",
+"bc": "081227819255",
+"nt": "Rarezas de la época de Shabooh Shoobah (1982).",
+"dg": "https://www.discogs.com/release/29007658",
+"im": [
+"img/inxs-shabooh-rarities.jpg"
+],
+"tl": [
+"A1 The Sax Thing",
+"A2 Long In Tooth",
+"A3 The One Thing (Extended Mix)",
+"A4 Black And White (Extended Mix)",
+"A5 Here Comes II",
+"B1 Go West",
+"B2 Phantim Of The Opera",
+"B3 Soul Mistake (Live From The US Festival, 1983)",
+"B4 Here Comes (Live From The US Festival, 1983)",
+"B5 Spy Of Love (Live From The US Festival, 1983)",
+"B6 Old World New World (Live From The US Festival, 1983)"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "INXS",
+"t": "X",
+"e": "Nuevo",
+"ed": "Petrol / Atlantic / Rhino, edición limitada 2024",
+"p": null,
+"g": "Rock",
+"se": "Atlantic (RCV1 82140) / Petrol Electric (603497823789)",
+"pa": "Estados Unidos",
+"an": "2024 (disco original de 1990)",
+"fo": "LP, edición limitada",
+"bc": "603497823789",
+"nt": "El disco de Suicide Blonde y Disappear.",
+"dg": "https://www.discogs.com/release/31893412",
+"im": [
+"img/inxs-x.jpg"
+],
+"tl": [
+"A1 Suicide Blonde",
+"A2 Disappear",
+"A3 The Stairs",
+"A4 Faith In Each Other",
+"A5 By My Side",
+"B1 Lately",
+"B2 Who Pays The Price",
+"B3 Know The Difference",
+"B4 Bitter Tears",
+"B5 On My Way",
+"B6 Hear That Sound"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "INXS",
+"t": "Kick",
+"e": "Nuevo",
+"ed": "Atlantic / Rhino, 180 g",
+"p": null,
+"g": "Rock",
+"se": "Rhino Records (R1 81796) / Atlantic (603497846122)",
+"pa": "Hecho en Chequia",
+"an": "Reedición (disco original de 1987)",
+"fo": "LP, 180 gramos",
+"bc": "603497846122",
+"nt": "El disco de Need You Tonight, New Sensation y Never Tear Us Apart.",
+"dg": "https://www.discogs.com/release/16172652",
+"im": [
+"img/inxs-kick.jpg"
+],
+"tl": [
+"A1 Guns In The Sky",
+"A2 New Sensation",
+"A3 Devil Inside",
+"A4 Need You Tonight",
+"A5 Mediate",
+"A6 The Loved One",
+"B1 Wild Life",
+"B2 Never Tear Us Apart",
+"B3 Mystify",
+"B4 Kick",
+"B5 Calling All Nations",
+"B6 Tiny Daggers"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "INXS",
+"t": "Full Moon, Dirty Hearts",
+"e": "Nuevo",
+"ed": "Petrol / Atlantic / Rhino, 2024",
+"p": null,
+"g": "Rock",
+"se": "Petrol Electric (603497823819) / Atlantic (RCV1 82541)",
+"pa": "Estados Unidos",
+"an": "2024 (disco original de 1993)",
+"fo": "LP, reedición",
+"bc": "603497823819",
+"nt": "Full Moon, Dirty Hearts, con un dueto con Ray Charles.",
+"dg": "https://www.discogs.com/release/31893490",
+"im": [
+"img/inxs-fmdh.jpg"
+],
+"tl": [
+"A1 Days Of Rust",
+"A2 The Gift",
+"A3 Make Your Peace",
+"A4 Time",
+"A5 I'm Only Looking",
+"A6 Please, (You Got That...)",
+"B1 Full Moon Dirty Hearts",
+"B2 Freedom Deep",
+"B3 Kill The Pain",
+"B4 Cut Your Roses Down",
+"B5 The Messenger",
+"B6 Viking Juice"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Ian Brown",
+"t": "Unfinished Monkey Business",
+"e": "Nuevo",
+"ed": "Music On Vinyl / Polydor",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Music On Vinyl (MOVLP2180) / Universal Music (MOVLP2180)",
+"pa": "Hecho en Holanda",
+"an": "2019 (disco original de 1998)",
+"fo": "LP, reedición",
+"bc": "0600753826423",
+"nt": "El primer disco solista del cantante de The Stone Roses.",
+"dg": "https://www.discogs.com/release/13510153",
+"im": [
+"img/ianbrown-umb.jpg"
+],
+"tl": [
+"A1 Intro Under The Paving Stones: The Beach",
+"A2 My Star",
+"A3 Can't See Me",
+"A4 Ice Cold Cube",
+"A5 Sunshine",
+"A6 Lions",
+"B1 Corpses In Their Mouths",
+"B2 What Happened To Ya Part 1",
+"B3 What Happened To Ya Part 2",
+"B4 Nah Nah",
+"B5 Deep Pile Dreams",
+"B6 Unfinished Monkey Business"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "John Cougar Mellencamp",
+"t": "The Best That I Could Do (1978-1988)",
+"e": "Nuevo",
+"ed": "Mercury / UMe, 2018",
+"p": null,
+"g": "Rock",
+"se": "Mercury (B0028633-01) / UMe (B0028633-01)",
+"pa": "Estados Unidos",
+"an": "2018 (compilado original de 1997)",
+"fo": "2 LP, compilado",
+"bc": "602567720133",
+"nt": "Los éxitos de John Mellencamp 1978-1988: Jack & Diane, Pink Houses, Hurts So Good.",
+"dg": "https://www.discogs.com/release/12576116",
+"im": [
+"img/mellencamp-bestthat.jpg"
+],
+"tl": [
+"A1 I Need A Lover",
+"A2 Ain't Even Done With The Night",
+"A3 Hurts So Good",
+"A4 Jack And Diane",
+"B1 Crumblin' Down",
+"B2 Pink Houses",
+"B3 Authority Song",
+"C1 Lonely Ol' Night",
+"C2 Small Town",
+"C3 R.O.C.K. In The U.S.A.",
+"D1 Paper In Fire",
+"D2 Cherry Bomb",
+"D3 Check It Out",
+"D4 Without Expression"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jet",
+"t": "Get Born",
+"e": "Nuevo",
+"ed": "Elektra / Rhino, 180 g, edición limitada",
+"p": null,
+"g": "Rock",
+"se": "Elektra (R1 62892) / Rhino Records (R1 62892)",
+"pa": "Hecho en Canadá",
+"an": "2016 (disco original de 2003)",
+"fo": "LP, 180 gramos",
+"bc": "081227943165",
+"nt": "El disco de Are You Gonna Be My Girl.",
+"dg": "https://www.discogs.com/release/9124138",
+"im": [
+"img/jet-getborn.jpg"
+],
+"tl": [
+"A1 Last Chance",
+"A2 Are You Gonna Be My Girl",
+"A3 Rollover D.J.",
+"A4 Look What You've Done",
+"A5 Get What You Need",
+"A6 Move On",
+"A7 Radio Song",
+"B1 Get Me Outta Here",
+"B2 Cold Hard Bitch",
+"B3 Come Around Again",
+"B4 Take It Or Leave It",
+"B5 Lazy Gun",
+"B6 Timothy"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "John Cougar Mellencamp",
+"t": "Strictly A One-Eyed Jack",
+"e": "Nuevo",
+"ed": "Republic, 180 g, 2022",
+"p": null,
+"g": "Rock",
+"se": "Republic Records (B0035039-01)",
+"pa": "Hecho en Chequia",
+"an": "2022",
+"fo": "LP, 180 gramos",
+"bc": "602445369461",
+"nt": "Disco de 2022, con tres temas con Bruce Springsteen.",
+"dg": "https://www.discogs.com/release/23295980",
+"im": [
+"img/mellencamp-oneeyedjack.jpg"
+],
+"tl": [
+"A1 I Always Lie To Strangers",
+"A2 Driving In The Rain",
+"A3 I Am A Man That Worries",
+"A4 Streets Of Galilee",
+"A5 Sweet Honey Brown",
+"A6 Did You Say Such A Thing",
+"B1 Gone So Soon",
+"B2 Wasted Days",
+"B3 Simply A One-Eyed Jack",
+"B4 Chasing Rainbows",
+"B5 Lie To Me",
+"B6 A Life Full Of Rain"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Janis Joplin",
+"t": "Janis Joplin's Greatest Hits",
+"e": "Nuevo",
+"ed": "Columbia / Legacy",
+"p": null,
+"g": "Blues",
+"se": "Columbia (19075819581) / Legacy (19075819581)",
+"pa": "Europa",
+"an": "Reedición (compilado original de 1973)",
+"fo": "LP, compilado",
+"bc": "190758195810",
+"nt": "Los grandes éxitos de Janis Joplin: Piece Of My Heart, Me And Bobby McGee.",
+"dg": "https://www.discogs.com/release/12008942",
+"im": [
+"img/janis-gh.jpg"
+],
+"tl": [
+"A1 Piece Of My Heart",
+"A2 Summertime",
+"A3 Try (Just A Little Bit Harder)",
+"A4 Cry Baby",
+"A5 Me And Bobby McGee",
+"B1 Down On Me",
+"B2 Get It While You Can",
+"B3 Bye, Bye Baby",
+"B4 Move Over",
+"B5 Ball And Chain"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jack White",
+"t": "Frozen Charlotte",
+"e": "Nuevo",
+"ed": "Third Man Records, edición limitada 2026",
+"p": null,
+"g": "Rock",
+"se": "Third Man Records (TMR-1062)",
+"pa": "",
+"an": "2026",
+"fo": "LP, vinilo Ice Blue, edición limitada",
+"bc": "810074425629",
+"nt": "El disco nuevo de Jack White.",
+"dg": "https://www.discogs.com/release/37830762",
+"im": [
+"img/jackwhite-frozencharlotte.jpg"
+],
+"tl": [
+"A1 G.O.D. And The Broken Ribs",
+"A2 Derecho Demonico",
+"A3 There's Nobody There",
+"A4 Raising The Grain",
+"A5 You'll Never Fix Me",
+"A6 Nobody Knows",
+"B7 Dollar Bill",
+"B8 I Can't Believe What I'm Hearing",
+"B9 Thick As Thieves",
+"B10 All Alone Again",
+"B11 She's In A Frenzy",
+"B12 Making Contact",
+"B13 Neighbors Blues"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jesus Jones",
+"t": "Zeroes And Ones : The Best Of",
+"e": "Nuevo",
+"ed": "Demon Records, 2022",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Demon Records (DEMREC958)",
+"pa": "Reino Unido",
+"an": "2022",
+"fo": "2 LP, compilado",
+"bc": "5014797906402",
+"nt": "Lo mejor de Jesus Jones, con Right Here, Right Now e International Bright Young Thing.",
+"dg": "https://www.discogs.com/release/24975325",
+"im": [
+"img/jesusjones-zeroes.jpg"
+],
+"tl": [
+"A1 Right Here, Right Now",
+"A2 The Devil You Know",
+"A3 All The Answers",
+"A4 Caricature",
+"A5 The Next Big Thing",
+"A6 Trust Me",
+"A7 Chemistry",
+"B1 Info Freako",
+"B2 International Bright Young Thing",
+"B3 Get A Good Thing",
+"B4 Who? Where? Why?",
+"B5 Never Enough",
+"B6 Culture Vulture",
+"B7 Idiot Stare",
+"C1 Real, Real, Real",
+"C2 The Right Decision",
+"C3 Move Mountains",
+"C4 Suck It Up",
+"C5 Blissed",
+"C6 Motion",
+"D1 Zeroes & Ones",
+"D2 Bring It On Down",
+"D3 Where Are All The Dreams",
+"D4 Chemical #1",
+"D5 Song 13",
+"D6 Welcome Back Victoria",
+"D7 Run On Empty"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Jesus Jones",
+"t": "Doubt",
+"e": "Nuevo",
+"ed": "Demon Records, 2022",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Demon Records (DEMREC953)",
+"pa": "Reino Unido",
+"an": "2022 (disco original de 1991)",
+"fo": "LP",
+"bc": "5014797906358",
+"nt": "El disco de Right Here, Right Now.",
+"dg": "https://www.discogs.com/release/25144474",
+"im": [
+"img/jesusjones-doubt.jpg"
+],
+"tl": [
+"A1 Trust Me",
+"A2 Who? Where? Why?",
+"A3 International Bright Young Thing",
+"A4 I'm Burning",
+"A5 Right Here, Right Now",
+"A6 Nothing To Hold Me",
+"B1 Real, Real, Real",
+"B2 Welcome Back Victoria",
+"B3 Two And Two",
+"B4 Stripped",
+"B5 Blissed"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 2
+},
+{
+"a": "Jamiroquai",
+"t": "Emergency On Planet Earth",
+"e": "Nuevo",
+"ed": "Sony / Legacy, 30 aniversario",
+"p": null,
+"g": "Soul y funk",
+"se": "Sony Music (19658702311) / Legacy (19658702311)",
+"pa": "Europa",
+"an": "2022 (disco original de 1993)",
+"fo": "2 LP, vinilo transparente, 180 gramos",
+"bc": "196587023119",
+"nt": "El debut de Jamiroquai, con When You Gonna Learn y Blow Your Mind.",
+"dg": "https://www.discogs.com/release/24817685",
+"im": [
+"img/jamiroquai-emergency.jpg"
+],
+"tl": [
+"A1 When You Gonna Learn",
+"A2 Too Young To Die",
+"B1 Hooked Up",
+"B2 If I Like It, I Do It",
+"B3 Music Of The Mind",
+"C1 Emergency On Planet Earth",
+"C2 Whatever It Is, I Just Can't Stop",
+"C3 Blow Your Mind",
+"D1 Revolution 1993",
+"D2 Didgin' Out"
+],
+"c": [
+"#ddd",
+"#333"
+],
+"n": 3
+},
+{
+"a": "Jesus Jones",
+"t": "Perverse",
+"e": "Nuevo",
+"ed": "Demon Records, 2022",
+"p": null,
+"g": "Indie y alternativo",
+"se": "Demon Records (DEMREC954)",
+"pa": "Reino Unido",
+"an": "2022 (disco original de 1993)",
+"fo": "LP",
+"bc": "5014797906365",
+"nt": "Su tercer disco, de 1993.",
+"dg": "https://www.discogs.com/release/25037878",
+"im": [
+"img/jesusjones-perverse.jpg"
+],
+"tl": [
+"A1 Zeroes And Ones",
+"A2 The Devil You Know",
+"A3 Get A Good Thing",
+"A4 From Love To War",
+"A5 Yellow Brown",
+"A6 Magazine",
+"B1 The Right Decision",
+"B2 Your Crusade",
+"B3 Dont Believe It",
+"B4 Tongue Tied",
+"B5 Spiral",
+"B6 Idiot Stare"
+],
+"c": [
+"#ddd",
+"#333"
+]
+},
+{
+"a": "Jungle",
+"t": "Volcano",
+"e": "Nuevo",
+"ed": "Caiola Records, 2023",
+"p": null,
+"g": "Soul y funk",
+"se": "Caiola Records (CAI002LP)",
+"pa": "Hecho en Chequia",
+"an": "2023",
+"fo": "LP",
+"bc": "5056167177302",
+"nt": "Su cuarto disco, con Back On 74.",
+"dg": "https://www.discogs.com/release/27804930",
+"im": [
+"img/jungle-volcano.jpg"
+],
+"tl": [
+"A1 Us Against The World",
+"A2 Holding On",
+"A3 Candle Flame",
+"A4 Dominoes",
+"A5 I’ve Been In Love",
+"A6 Back On 74",
+"A7 You Ain’t No Celebrity",
+"B1 Coming Back",
+"B2 Don’t Play",
+"B3 Every Night",
+"B4 Problemz",
+"B5 Good At Breaking Heart",
+"B6 Palm Trees",
+"B7 Pretty Little Thing"
+],
+"c": [
+"#ddd",
+"#333"
+]
+}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const money=n=>n==null?'Consultar precio':'$'+n.toLocaleString('es-UY');
+const art=(d,i)=>{if(d.im)return `<img src="${esc(d.im[0])}" loading="lazy" referrerpolicy="no-referrer" alt="Tapa de ${esc(d.t)}" style="width:100%;height:100%;object-fit:cover;display:block">`;const[b,f]=d.c;const k=i%3;let s=`<rect width="100" height="100" fill="${b}"/>`;
+ if(k===0)s+=`<circle cx="62" cy="44" r="30" fill="${f}"/><circle cx="62" cy="44" r="12" fill="${b}"/>`;
+ else if(k===1)s+=[0,1,2,3,4].map(j=>`<rect x="0" y="${14+j*14}" width="100" height="6" fill="${f}" opacity="${1-j*.15}"/>`).join('');
+ else s+=`<path d="M0 100 L50 30 L100 100Z" fill="${f}"/><circle cx="76" cy="22" r="9" fill="${f}"/>`;
+ return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}<rect x="6" y="80" width="88" height="14" fill="#0000004d"/><text x="10" y="90.5" font-family="Archivo Black,sans-serif" font-size="8" fill="#fff">${esc(d.a.toUpperCase().slice(0,20))}</text></svg>`};
+const grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count');
+const picked=new Set();let est='todos',gen='todos';const ORDER=['Rock','Pop','Rock nacional','Indie y alternativo','Punk y post-punk','Soul y funk','Blues','Jazz','Electrónica','Metal','Hip hop','Latino','Otros'];
+const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+function render(){
+ const term=q.value.trim().toLowerCase();
+ const base=stock.map((d,i)=>({d,i})).filter(({d})=>(est==='todos'||d.e===est)&&(!term||(d.a+' '+d.t).toLowerCase().includes(term)));
+ const cnt={};base.forEach(({d})=>cnt[d.g]=(cnt[d.g]||0)+1);const gs=ORDER.filter(g=>cnt[g]).concat(Object.keys(cnt).filter(g=>!ORDER.includes(g)));
+ if(gen!=='todos'&&!cnt[gen])gen='todos';
+ document.getElementById('gens').innerHTML=`<button class="chip" data-g="todos" aria-pressed="${gen==='todos'}">Todos los géneros</button>`+gs.map(g=>`<button class="chip" data-g="${esc(g)}" aria-pressed="${gen===g}">${esc(g)}<small>${cnt[g]}</small></button>`).join('');
+ const list=base.filter(({d})=>gen==='todos'||d.g===gen);
+ count.textContent=list.length===1?'1 disco disponible':list.length+' discos disponibles';
+ grid.innerHTML=list.length?list.map(({d,i})=>`<article class="item"><div class="sleeve">${art(d,i)}<span class="tag">${d.e==='Nuevo'?'Nuevo sellado':'Usado'}</span>${d.p==null?'':`<span class="price">${money(d.p)}</span>`}</div><div><h3><button class="who" data-a="${esc(d.a)}" title="Ver todos los discos de ${esc(d.a)}">${esc(d.a)}</button></h3><p class="alb">${esc(d.t)}</p><p class="ed">${esc(d.g)} · ${esc(d.ed)}</p>${d.n>1?`<p class="cop">${d.n} disponibles</p>`:''}</div><button class="more" data-v="${i}">Ver ficha del disco</button><button class="add" data-i="${i}" aria-pressed="${picked.has(i)}">${picked.has(i)?'En tu pedido':'Lo quiero'}</button></article>`).join(''):(est==='Usado'?'<p class="empty">Por ahora no hay usados cargados. Escribinos si buscás algo en particular.</p>':'<p class="empty">No encontramos ese disco en stock. Escribinos y lo buscamos.</p>');
+}
+function cart(){
+ const c=document.getElementById('cart');const items=[...picked].map(i=>stock[i]);
+ c.classList.toggle('on',items.length>0);
+ const tot=items.reduce((s,d)=>s+(d.p||0),0);const ask=items.some(d=>d.p==null);
+ document.getElementById('carttxt').textContent=(items.length===1?'1 disco':items.length+' discos')+(tot?' · '+money(tot):'');
+ document.getElementById('cartbtn').href=waUrl('Hola Mouse Records! Quiero estos discos:\n'+items.map(d=>'- '+d.a+' - '+d.t+(d.p==null?'':' ('+money(d.p)+')')).join('\n')+(tot?'\nTotal: '+money(tot):''));
+}
+const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
+function ficha(i){const d=stock[i];const dg=d.dg||('https://www.discogs.com/search/?q='+encodeURIComponent(d.a+' '+d.t)+'&type=release');
+ const pic=d.im?`<div><div class="sleeve"><img id="fimg" referrerpolicy="no-referrer" src="${esc(d.im[0])}" alt="Tapa de ${esc(d.t)}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="flip">${d.im.map((u,k)=>`<button data-u="${esc(u)}" aria-pressed="${k===0}">${k===0?'Frente':'Dorso'}</button>`).join('')}</div></div>`:`<div class="sleeve">${art(d,i)}</div>`;
+ const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
+ sheet.innerHTML=`${pic}<div><h3 id="mt">${esc(d.a)}</h3><p class="alb">${esc(d.t)}</p>${d.nt?`<p class="nt">${esc(d.nt)}</p>`:''}<dl>${row('Estado',d.e==='Nuevo'?'Nuevo sellado':'Usado, probado y limpiado')}${row('Sello',d.se)}${row('Procedencia',d.pa)}${row('Publicado',d.an)}${row('Formato',d.fo)}${row('Código de barras',d.bc)}${row('Disponibles',d.n>1?d.n+' copias':'')}${d.p==null?'':`<dt>Precio</dt><dd>${money(d.p)}</dd>`}</dl>${d.tl?`<ul class="tl">${d.tl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<a class="btn" href="${waUrl('Hola Mouse Records! Me interesa el '+d.a+' - '+d.t+(d.p==null?'':' ('+money(d.p)+')'))}">Pedir por WhatsApp</a> <a class="btn alt" style="color:var(--ink);border-color:var(--ink)" href="${dg}">Ver en Discogs</a><p class="src">${d.dg?'Datos de la edición tomados de Discogs a partir del código de barras.':'Datos de ejemplo.'}</p></div><button class="x" aria-label="Cerrar">×</button>`;
+ modal.classList.add('on');sheet.querySelector('.x').focus()}
+sheet.addEventListener('click',e=>{const b=e.target.closest('.flip button');if(!b)return;document.getElementById('fimg').src=b.dataset.u;sheet.querySelectorAll('.flip button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))modal.classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+grid.addEventListener('click',e=>{const w=e.target.closest('.who');if(w){q.value=w.dataset.a;gen='todos';render();document.getElementById('tienda').scrollIntoView();return}const v=e.target.closest('.more');if(v){ficha(+v.dataset.v);return}const b=e.target.closest('.add');if(!b)return;const i=+b.dataset.i;picked.has(i)?picked.delete(i):picked.add(i);render();cart()});
+q.addEventListener('input',render);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{est=b.dataset.e;document.querySelectorAll('.tab').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+document.getElementById('gens').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;gen=b.dataset.g;render()});
+document.getElementById('walink').href=waUrl('Hola Mouse Records!');
+render();cart();
+}
+</script>
+</body>
+</html>
