@@ -10775,6 +10775,31 @@ const stock=[
 "#ddd",
 "#333"
 ]
+},
+{
+"a": "Atzen Paule & Nancy Sinatra feat. Rhythm & Sound",
+"t": "Microwave Harassment and Mind Control Experimentation 001",
+"e": "Usado",
+"ed": "Vinilo 12\", remix",
+"p": null,
+"g": "Electrónica",
+"nt": "Remix de “Bang Bang (My Baby Shot Me Down)”, de Nancy Sinatra. Viene en funda negra lisa, sin tapa impresa.",
+"se": "Bang Records",
+"fo": "Vinilo 12\", remix, funda negra lisa",
+"im": [
+"img/atzenpaule-microwave-ladoa.jpg",
+"img/atzenpaule-microwave-funda.jpg",
+"img/atzenpaule-microwave-ladob.jpg"
+],
+"il": [
+"Lado A",
+"Funda",
+"Lado B"
+],
+"c": [
+"#222",
+"#ddd"
+]
 }
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -10806,9 +10831,9 @@ function cart(){
 }
 const modal=document.getElementById('modal'),sheet=document.getElementById('sheet');
 function ficha(i){const d=stock[i];const dg=d.dg||('https://www.discogs.com/search/?q='+encodeURIComponent(d.a+' '+d.t)+'&type=release');
- const pic=d.im?`<div><div class="sleeve"><img id="fimg" referrerpolicy="no-referrer" src="${esc(d.im[0])}" alt="Tapa de ${esc(d.t)}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="flip">${d.im.map((u,k)=>`<button data-u="${esc(u)}" aria-pressed="${k===0}">${k===0?'Frente':'Dorso'}</button>`).join('')}</div></div>`:`<div class="sleeve">${art(d,i)}</div>`;
+ const pic=d.im?`<div><div class="sleeve"><img id="fimg" referrerpolicy="no-referrer" src="${esc(d.im[0])}" alt="Tapa de ${esc(d.t)}" style="width:100%;height:100%;object-fit:cover;display:block"></div><div class="flip">${d.im.map((u,k)=>`<button data-u="${esc(u)}" aria-pressed="${k===0}">${d.il?esc(d.il[k]):(k===0?'Frente':'Dorso')}</button>`).join('')}</div></div>`:`<div class="sleeve">${art(d,i)}</div>`;
  const row=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:'';
- sheet.innerHTML=`${pic}<div><h3 id="mt">${esc(d.a)}</h3><p class="alb">${esc(d.t)}</p>${d.nt?`<p class="nt">${esc(d.nt)}</p>`:''}<dl>${row('Estado',d.e==='Nuevo'?'Nuevo sellado':'Usado, probado y limpiado')}${row('Sello',d.se)}${row('Procedencia',d.pa)}${row('Publicado',d.an)}${row('Formato',d.fo)}${row('Código de barras',d.bc)}${row('Disponibles',d.n>1?d.n+' copias':'')}${d.p==null?'':`<dt>Precio</dt><dd>${money(d.p)}</dd>`}</dl>${d.tl?`<ul class="tl">${d.tl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<a class="btn" href="${waUrl('Hola Mouse Records! Me interesa el '+d.a+' - '+d.t+(d.p==null?'':' ('+money(d.p)+')'))}">Pedir por WhatsApp</a> <a class="btn alt" style="color:var(--ink);border-color:var(--ink)" href="${dg}">Ver en Discogs</a><p class="src">${d.dg?'Datos de la edición tomados de Discogs a partir del código de barras.':'Datos de ejemplo.'}</p></div><button class="x" aria-label="Cerrar">×</button>`;
+ sheet.innerHTML=`${pic}<div><h3 id="mt">${esc(d.a)}</h3><p class="alb">${esc(d.t)}</p>${d.nt?`<p class="nt">${esc(d.nt)}</p>`:''}<dl>${row('Estado',d.e==='Nuevo'?'Nuevo sellado':'Usado, probado y limpiado')}${row('Sello',d.se)}${row('Procedencia',d.pa)}${row('Publicado',d.an)}${row('Formato',d.fo)}${row('Código de barras',d.bc)}${row('Disponibles',d.n>1?d.n+' copias':'')}${d.p==null?'':`<dt>Precio</dt><dd>${money(d.p)}</dd>`}</dl>${d.tl?`<ul class="tl">${d.tl.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<a class="btn" href="${waUrl('Hola Mouse Records! Me interesa el '+d.a+' - '+d.t+(d.p==null?'':' ('+money(d.p)+')'))}">Pedir por WhatsApp</a> <a class="btn alt" style="color:var(--ink);border-color:var(--ink)" href="${dg}">Ver en Discogs</a><p class="src">${d.dg?'Datos de la edición tomados de Discogs a partir del código de barras.':(d.e==='Usado'?'Datos tomados de la etiqueta del disco. Las fotos son del ejemplar en venta.':'Datos de ejemplo.')}</p></div><button class="x" aria-label="Cerrar">×</button>`;
  modal.classList.add('on');sheet.querySelector('.x').focus()}
 sheet.addEventListener('click',e=>{const b=e.target.closest('.flip button');if(!b)return;document.getElementById('fimg').src=b.dataset.u;sheet.querySelectorAll('.flip button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))modal.classList.remove('on')});
