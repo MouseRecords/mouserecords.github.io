@@ -29088,7 +29088,7 @@ const art=(d,i)=>{if(d.im)return `<img src="${esc(d.im[0])}" loading="lazy" refe
  else s+=`<path d="M0 100 L50 30 L100 100Z" fill="${f}"/><circle cx="76" cy="22" r="9" fill="${f}"/>`;
  return `<svg viewBox="0 0 100 100" aria-hidden="true">${s}<rect x="6" y="80" width="88" height="14" fill="#0000004d"/><text x="10" y="90.5" font-family="Archivo Black,sans-serif" font-size="8" fill="#fff">${esc(d.a.toUpperCase().slice(0,20))}</text></svg>`};
 const grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count');
-const picked=new Set();let est='todos',gen='todos';const ORDER=['Música en español','Rock en inglés','Jazz','Japoneses','Rock en español','Hip hop y reggae','Pop, soul y electrónica','Rock','Pop','Rock nacional','Indie y alternativo','Punk y post-punk','Soul y funk','Blues','Electrónica','Metal','Hip hop','Latino','Otros'];const cats=d=>[...new Set([...(d.cs||[]),d.g].filter(Boolean))];
+const picked=new Set();let est='todos',gen='todos';const ORDER=['Música en español','Rock en inglés','Jazz','Japoneses','Rock en español','Hip hop y reggae','Pop','Indie y alternativo','Punk y post-punk','Soul y funk','Blues','Electrónica','Metal','Otros'];const CMAP={'Latino':'Música en español','Rock nacional':'Música en español','Hip hop':'Hip hop y reggae','Rock':null,'Pop, soul y electrónica':null};const cats=d=>{const s=new Set();[...(d.cs||[]),d.g].filter(Boolean).forEach(g=>{const m=g in CMAP?CMAP[g]:g;if(m)s.add(m)});if(!s.size)s.add('Otros');return[...s]};
 const waUrl=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
 function render(){
  const term=q.value.trim().toLowerCase();
