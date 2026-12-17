@@ -85,10 +85,13 @@ nav ul a:hover,nav ul a:focus-visible{background:#ffffff1f}
 .empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
 .note{font-size:13px;color:var(--soft);margin-top:18px}
 .how{background:#111414;color:#eef6f6}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:26px;list-style:none;padding:0}
-.steps li{border-top:3px solid var(--tq);padding-top:14px}
-.steps b{display:block;font:22px "Archivo Black";margin-bottom:6px}
-.steps p{margin:0;color:#c3d3d4}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,40px);margin-top:34px;list-style:none;padding:0}
+.steps li{border-top:3px solid var(--tq);padding-top:22px}
+.stop{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.steps .num{font:20px "Archivo Black";color:var(--tq);letter-spacing:.02em}
+.steps svg{width:36px;height:36px;color:var(--tq)}
+.steps b{display:block;font:22px "Archivo Black";margin-bottom:10px;color:#fff}
+.steps p{margin:0;color:#c3d3d4;font-size:16px;line-height:1.6;max-width:36ch}
 .about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
 .about p{font-size:17px;max-width:66ch;margin:0 0 16px}
 .about svg{width:100%;max-width:360px;display:block}
@@ -201,9 +204,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 <section class="band how" id="como"><div class="wrap">
  <h2>Cómo comprar</h2>
  <ol class="steps">
-  <li><b>Elegí tus discos</b><p>Tocá "Lo quiero" en todos los que te interesen. Se van sumando a tu pedido.</p></li>
-  <li><b>Mandá el pedido</b><p>Se abre WhatsApp con la lista ya escrita. Te confirmo que estén disponibles.</p></li>
-  <li><b>Pagá y recibí</b><p>Pagás en efectivo o por transferencia y coordinamos la entrega por WhatsApp: retiro (pick up), envío o entrega en Montevideo, o envío al interior.</p></li>
+  <li><div class="stop"><span class="num">01</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="1.5" fill="currentColor"/><path d="M13 17a13 13 0 0 1 5-5M35 31a13 13 0 0 1-5 5"/></svg></div><b>Elegí tus discos</b><p>Explorá nuestra tienda y tocá "Lo quiero" en los discos que más te interesen. Se van sumando a tu lista.</p></li>
+  <li><div class="stop"><span class="num">02</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M7 41l2.6-9.4A19 19 0 1 1 17 39Z"/><path fill="currentColor" stroke="none" d="M18.2 14.5c-.5-1.1-1-1.1-1.5-1.1h-1.3c-.4 0-1.2.2-1.8.9-.6.7-2.3 2.3-2.3 5.6s2.4 6.5 2.7 6.9c.3.4 4.6 7.4 11.4 10.1 5.7 2.2 6.8 1.8 8 1.7 1.2-.1 4-1.6 4.5-3.2.6-1.6.6-2.9.4-3.2-.2-.3-.6-.4-1.3-.8-.7-.3-4-2-4.6-2.2-.6-.2-1.1-.3-1.5.4-.4.7-1.7 2.2-2.1 2.6-.4.4-.8.5-1.5.2-.7-.3-2.8-1-5.4-3.3-2-1.8-3.3-4-3.7-4.6-.4-.7 0-1 .3-1.4.3-.3.7-.8 1-1.2.3-.4.5-.7.7-1.1.2-.5.1-.9-.1-1.2-.2-.4-1.5-3.6-2.1-4.9Z"/></svg></div><b>Contactanos</b><p>Contactanos por WhatsApp y enviá tu lista de discos. Te confirmaremos cuáles están disponibles.</p></li>
+  <li><div class="stop"><span class="num">03</span><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4 42 13v22L24 44 6 35V13Z"/><path d="M6 13l18 9 18-9M24 22v22M15 8.5l18 9"/></svg></div><b>Pagá y recibí tu pedido</b><p>Podés pagar en efectivo o por transferencia. Coordinamos la entrega por WhatsApp: retiro o envío en Montevideo y envíos al interior del país.</p></li>
  </ol>
 </div></section>
 
