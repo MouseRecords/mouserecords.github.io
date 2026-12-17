@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mouse Records</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday shop with a collector's warmth
    IDEA a record-store bin: sleeves you flip through, price stickers, one turntable spinning
@@ -49,6 +49,27 @@ nav ul a:hover,nav ul a:focus-visible{background:#ffffff1f}
 .why h3{font-size:20px;margin-bottom:6px}
 .why li p{margin:0;color:#c9d6d7}
 @media(max-width:700px){.why ul{grid-template-columns:1fr}.why li{padding:22px 18px}.why li svg{width:48px;height:48px}}
+.aboutx{background:#0d2a30;color:#eef6f6}
+.ax-photo{position:relative;min-height:clamp(380px,52vw,560px);display:flex;align-items:flex-end;padding:clamp(28px,5vw,72px) max(5vw,16px);background:linear-gradient(90deg,#0d2a30f2 0%,#0d2a30b3 45%,#0d2a3026 100%),linear-gradient(0deg,#0d2a30 0%,#0d2a3000 40%),url(img/sobre-tienda-vinilos.jpg) center/cover no-repeat}
+.ax-photo .wrap{width:100%}
+.ax-big{margin:0;font:clamp(38px,6.4vw,84px)/.98 "Archivo Black",sans-serif;text-transform:uppercase;letter-spacing:-.01em;color:#fff;max-width:16ch;text-wrap:balance}
+.ax-big span{color:var(--tq)}
+.ax-sub{margin:18px 0 0;font-size:clamp(17px,1.8vw,21px);color:#d7e6e7}
+.ax-story .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:center;border-top:1px solid #1aa6b74d;padding-top:clamp(28px,4vw,56px)}
+.ax-story svg{width:100%;max-width:320px;display:block;margin:0 auto}
+.ax-story h2{margin-bottom:20px;color:#fff}
+.ax-story p{font-size:17px;line-height:1.65;max-width:62ch;margin:0 0 16px;color:#c9d9da}
+.ax-story .ax-lead{font-size:19px;font-weight:600;color:#fff}
+.ax-strip{background:var(--tq);color:#0a1112;text-align:center;padding:clamp(22px,3vw,34px) 16px}
+.ax-strip p{margin:0;text-wrap:balance;font:clamp(22px,3vw,34px) "Archivo Black",sans-serif;letter-spacing:-.01em}
+@media(max-width:820px){.ax-story .wrap{grid-template-columns:minmax(0,1fr)}.ax-story svg{max-width:180px;margin:0}.ax-photo{background:linear-gradient(0deg,#0d2a30 0%,#0d2a30cc 45%,#0d2a3059 100%),url(img/sobre-tienda-vinilos.jpg) center/cover no-repeat}}
+/* tipografias de referencia */
+.ax-big{font-family:"Bebas Neue",sans-serif!important;font-weight:400!important;font-size:clamp(56px,8.6vw,124px)!important;line-height:.9!important;letter-spacing:.01em!important}
+.ax-story h2{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(36px,4.6vw,56px);letter-spacing:0}
+.ax-strip p{font-family:"DM Serif Display",serif!important;font-style:italic;font-weight:400!important;font-size:clamp(26px,3.6vw,42px)!important;letter-spacing:0!important}
+.cx h2{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:-.02em}
+.cx-card h3{font-family:Poppins,sans-serif;font-weight:700;letter-spacing:0}
+.cx-num{font-family:Poppins,sans-serif!important;font-weight:600!important}
 .tt{width:100%;aspect-ratio:1/0.82;display:block}
 .disc{transform-origin:212px 208px;animation:spin 6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -210,14 +231,25 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
  </ol>
 </div></section>
 
-<section class="band about" id="sobre"><div class="wrap">
- <svg viewBox="0 0 100 100" role="img" aria-label="Logo de Mouse Records"><circle cx="50" cy="50" r="50" fill="#1aa6b7"/><use href="#mouse" x="14" y="12" width="72" height="72"/></svg>
- <div>
-  <h2 style="margin-bottom:20px">Sobre Mouse Records</h2>
-  <p>Mouse Records nació en 2023 de la mano de Andrés Myszka, un coleccionista al que la música lo acompañó toda la vida. Más de una vez se llevó una mala experiencia comprando discos: ediciones que sonaban mal, vinilos que llegaban en mal estado y nadie que supiera decirle qué estaba comprando. De ahí surgió la idea de crear una forma distinta de comprar vinilos.</p>
-  <p>Cada disco se prueba antes de entregarse y los usados pasan por una limpieza con ultrasonido, porque la calidad no se negocia. Traemos vinilos nuevos de Estados Unidos, ediciones argentinas y joyas usadas de Europa, siempre al mejor precio. Y, sobre todo, apostamos al vínculo con cada comprador: escuchar lo que busca y acompañarlo hasta que el disco llega a sus manos. Así se fue formando una comunidad que comparte recomendaciones, reseñas y la misma pasión por los vinilos.</p>
+<section class="aboutx" id="sobre">
+ <div class="ax-photo" role="img" aria-label="Interior de una disquería con bateas de vinilos y luz cálida">
+  <div class="wrap">
+   <p class="ax-big">More than vinyl.<br><span>A place for music lovers.</span></p>
+   <p class="ax-sub">Un espacio para compartir la pasión por la música.</p>
+  </div>
  </div>
-</div></section>
+ <div class="band ax-story"><div class="wrap">
+  <svg viewBox="0 0 100 100" role="img" aria-label="Logo de Mouse Records"><circle cx="50" cy="50" r="50" fill="#1aa6b7"/><use href="#mouse" x="14" y="12" width="72" height="72"/></svg>
+  <div>
+   <h2>Sobre Mouse Records</h2>
+   <p class="ax-lead">Mouse Records nació en 2023 de la mano de Andrés Myszka, coleccionista y apasionado por la música desde siempre.</p>
+   <p>Después de algunas experiencias poco satisfactorias al comprar vinilos, surgió la idea de crear una tienda diferente, donde cada disco reciba el cuidado y la calidad que merece.</p>
+   <p>Ofrecemos una selección de discos nuevos y usados de distintas partes del mundo, buscando siempre combinar variedad, calidad y buenos precios.</p>
+   <p>Pero Mouse Records es mucho más que vender discos: queremos acompañar a cada comprador y construir una comunidad que comparta recomendaciones, experiencias y, sobre todo, la pasión por la música.</p>
+  </div>
+ </div></div>
+ <div class="ax-strip"><p>More than records. A community.</p></div>
+</section>
 
 <section class="band contact" id="contacto"><div class="wrap" style="display:block">
  <h2>Contacto</h2>
